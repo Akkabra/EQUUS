@@ -158,17 +158,17 @@ export const DashboardPage: React.FC = () => {
   const currency = me?.settings?.currency || 'COP';
 
   return (
-    <div className="space-y-6 sm:space-y-7">
+    <div className="space-y-7">
       {/* Executive Welcome Header */}
-      <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-5 pb-5 sm:pb-6 border-b border-[#173C32]/15">
+      <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-6 border-b border-[#173C32]/15">
         <div>
           <p className="text-xs font-medium text-[#465850] capitalize">
             {me?.school.name || 'EQUUS'} · {formatLongToday()}
           </p>
-          <h1 className="mt-1 font-serif text-2xl sm:text-4xl font-semibold tracking-tight text-[#102B25] text-balance leading-tight">
+          <h1 className="mt-1 font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#102B25] text-balance">
             {getGreeting()}, {firstName}
           </h1>
-          <p className="mt-1 text-xs sm:text-sm text-[#252A28]">
+          <p className="mt-1 text-sm text-[#252A28]">
             Resumen ejecutivo de la operación en escuela, caballeriza y administración.
           </p>
         </div>
@@ -177,7 +177,7 @@ export const DashboardPage: React.FC = () => {
           {isAdmin && (
             <Link
               to="/estudiantes"
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-lg border border-[#173C32]/25 bg-white px-4 py-2.5 text-sm font-medium text-[#102B25] hover:bg-[#EFE9DA] hover:border-[#173C32]/40 transition-all duration-150 active:scale-[0.98] whitespace-nowrap min-h-[44px]"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#173C32]/25 bg-white px-4 py-2.5 text-sm font-medium text-[#102B25] hover:bg-[#EFE9DA] hover:border-[#173C32]/40 transition-all duration-150 active:scale-[0.98] whitespace-nowrap min-h-[42px]"
             >
               <UserPlus className="w-4 h-4 text-[#7A5E26]" />
               <span>Nuevo estudiante</span>
@@ -185,7 +185,7 @@ export const DashboardPage: React.FC = () => {
           )}
           <Link
             to="/agenda"
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-lg bg-[#173C32] px-4 py-2.5 text-sm font-medium text-[#FAF8F3] hover:bg-[#102B25] transition-all duration-150 active:scale-[0.98] whitespace-nowrap min-h-[44px] shadow-xs"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#173C32] px-4 py-2.5 text-sm font-medium text-[#FAF8F3] hover:bg-[#102B25] transition-all duration-150 active:scale-[0.98] whitespace-nowrap min-h-[42px] shadow-xs"
           >
             <Plus className="w-4 h-4 text-[#D4B46A]" />
             <span>{isAdmin ? 'Programar clase' : 'Ver agenda'}</span>
@@ -286,36 +286,36 @@ export const DashboardPage: React.FC = () => {
       {/* Dark Deep-Forest Operational Pulse Strip */}
       <section
         style={{ '--stagger-index': 3 } as React.CSSProperties}
-        className="equus-stagger-item rounded-xl bg-[#102B25] text-[#FAF8F3] px-4 sm:px-6 py-4 border border-[#B89A5A]/30 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-3 lg:gap-0 lg:divide-x lg:divide-[#B89A5A]/20"
+        className="equus-stagger-item rounded-xl bg-[#102B25] text-[#FAF8F3] px-6 py-4 border border-[#B89A5A]/30 grid grid-cols-2 lg:grid-cols-4 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-[#B89A5A]/20"
       >
-        <div className="lg:pr-4">
+        <div className="sm:pr-4">
           <p className="text-xs text-[#D4B46A]">Estudiantes activos</p>
           <p className="mt-1 text-lg font-semibold tabular-nums text-[#FAF8F3]">
             {kpis.activeStudents}
           </p>
         </div>
-        <div className="lg:px-4">
+        <div className="pt-2 sm:pt-0 sm:px-4">
           <p className="text-xs text-[#D4B46A]">Instructores activos</p>
           <p className="mt-1 text-lg font-semibold tabular-nums text-[#FAF8F3]">
             {kpis.activeInstructors}
           </p>
         </div>
         {me?.role !== 'instructor' ? (
-          <div className="pt-3 border-t border-[#B89A5A]/20 lg:border-t-0 lg:pt-0 lg:px-4">
+          <div className="pt-2 sm:pt-0 sm:px-4">
             <p className="text-xs text-[#D4B46A]">Ingresos del mes</p>
-            <p className="mt-1 text-base sm:text-lg font-semibold tabular-nums text-[#FAF8F3] truncate">
+            <p className="mt-1 text-lg font-semibold tabular-nums text-[#FAF8F3]">
               {formatCurrency(kpis.monthlyRevenueCents, currency)}
             </p>
           </div>
         ) : (
-          <div className="pt-3 border-t border-[#B89A5A]/20 lg:border-t-0 lg:pt-0 lg:px-4">
+          <div className="pt-2 sm:pt-0 sm:px-4">
             <p className="text-xs text-[#D4B46A]">Reservas confirmadas hoy</p>
             <p className="mt-1 text-lg font-semibold tabular-nums text-[#FAF8F3]">
               {kpis.confirmedBookingsToday}
             </p>
           </div>
         )}
-        <div className="pt-3 border-t border-[#B89A5A]/20 lg:border-t-0 lg:pt-0 lg:pl-4">
+        <div className="pt-2 sm:pt-0 sm:pl-4">
           <p className="text-xs text-[#D4B46A]">Alertas operativas</p>
           <p className="mt-1 text-lg font-semibold tabular-nums text-[#FAF8F3]">
             {kpis.alertsCount}{' '}
@@ -329,12 +329,12 @@ export const DashboardPage: React.FC = () => {
       {/* Main Content Split: Today's Schedule + Operational Alerts */}
       <section
         style={{ '--stagger-index': 4 } as React.CSSProperties}
-        className="equus-stagger-item grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start"
+        className="equus-stagger-item grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
       >
         <SurfaceCard className="lg:col-span-7 overflow-hidden">
-          <div className="px-4 sm:px-6 py-4 border-b border-[#173C32]/12 flex items-center justify-between gap-4">
+          <div className="px-6 py-4 border-b border-[#173C32]/12 flex items-center justify-between gap-4">
             <div>
-              <h2 className="font-serif text-lg sm:text-xl font-semibold text-[#102B25]">
+              <h2 className="font-serif text-xl font-semibold text-[#102B25]">
                 Agenda del día
               </h2>
               <p className="text-xs text-[#465850]">
@@ -343,7 +343,7 @@ export const DashboardPage: React.FC = () => {
             </div>
             <Link
               to="/agenda"
-              className="text-xs font-medium text-[#173C32] hover:underline inline-flex items-center gap-1 whitespace-nowrap min-h-[36px]"
+              className="text-xs font-medium text-[#173C32] hover:underline inline-flex items-center gap-1 whitespace-nowrap"
             >
               <span>Ver calendario</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -351,7 +351,7 @@ export const DashboardPage: React.FC = () => {
           </div>
 
           {todaySchedule.length === 0 ? (
-            <div className="px-4 sm:px-6 py-10 sm:py-12 text-center space-y-3">
+            <div className="px-6 py-12 text-center space-y-3">
               <p className="text-sm text-[#465850]">
                 No hay sesiones programadas para la jornada de hoy.
               </p>
@@ -368,9 +368,9 @@ export const DashboardPage: React.FC = () => {
               {todaySchedule.map((lesson) => (
                 <div
                   key={lesson.id}
-                  className="px-4 sm:px-6 py-3.5 sm:py-4 flex items-center gap-3.5 sm:gap-4 hover:bg-[#EFE9DA]/60 transition-colors"
+                  className="px-6 py-4 flex items-center gap-4 hover:bg-[#EFE9DA]/60 transition-colors"
                 >
-                  <div className="w-[4.5rem] sm:w-20 shrink-0 rounded-lg bg-[#EFE9DA]/80 border border-[#173C32]/15 px-2 py-2 text-center">
+                  <div className="w-20 shrink-0 rounded-lg bg-[#EFE9DA]/80 border border-[#173C32]/15 px-2.5 py-2 text-center">
                     <p className="text-sm font-semibold text-[#102B25] tabular-nums">
                       {formatTime(lesson.startAt)}
                     </p>
@@ -385,7 +385,6 @@ export const DashboardPage: React.FC = () => {
                     </p>
                     <p className="text-xs text-[#465850] mt-0.5 truncate">
                       {lesson.instructorName}
-                      <span className="sm:hidden"> · Cupo {lesson.capacity}</span>
                     </p>
                   </div>
 
@@ -404,9 +403,9 @@ export const DashboardPage: React.FC = () => {
         </SurfaceCard>
 
         <SurfaceCard className="lg:col-span-5 overflow-hidden">
-          <div className="px-4 sm:px-6 py-4 border-b border-[#173C32]/12 flex items-center justify-between gap-4">
+          <div className="px-6 py-4 border-b border-[#173C32]/12 flex items-center justify-between gap-4">
             <div>
-              <h2 className="font-serif text-lg sm:text-xl font-semibold text-[#102B25]">
+              <h2 className="font-serif text-xl font-semibold text-[#102B25]">
                 Alertas y vencimientos
               </h2>
               <p className="text-xs text-[#465850]">
@@ -416,7 +415,7 @@ export const DashboardPage: React.FC = () => {
             {me?.role !== 'instructor' && (
               <Link
                 to="/pagos"
-                className="text-xs font-medium text-[#173C32] hover:underline whitespace-nowrap min-h-[36px] inline-flex items-center"
+                className="text-xs font-medium text-[#173C32] hover:underline whitespace-nowrap"
               >
                 Ver pagos
               </Link>
@@ -424,7 +423,7 @@ export const DashboardPage: React.FC = () => {
           </div>
 
           {alerts.length === 0 ? (
-            <div className="px-4 sm:px-6 py-10 sm:py-12 text-center space-y-2">
+            <div className="px-6 py-12 text-center space-y-2">
               <CheckCircle2 className="w-6 h-6 text-[#173C32]/75 mx-auto" />
               <p className="text-sm font-medium text-[#102B25]">Operación al día</p>
               <p className="text-xs text-[#465850]">
@@ -437,7 +436,7 @@ export const DashboardPage: React.FC = () => {
                 <Link
                   key={alert.id}
                   to={alert.href}
-                  className="group px-4 sm:px-6 py-3.5 flex items-start gap-3 hover:bg-[#EFE9DA]/60 transition-colors min-h-[52px]"
+                  className="group px-6 py-3.5 flex items-start gap-3 hover:bg-[#EFE9DA]/60 transition-colors"
                 >
                   <AlertCircle
                     className={`w-4 h-4 shrink-0 mt-0.5 ${
@@ -460,10 +459,10 @@ export const DashboardPage: React.FC = () => {
       {/* Revenue Chart + Upcoming Events */}
       <section
         style={{ '--stagger-index': 5 } as React.CSSProperties}
-        className="equus-stagger-item grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start"
+        className="equus-stagger-item grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
       >
         {me?.role !== 'instructor' && (
-          <SurfaceCard className="lg:col-span-7 p-4 sm:p-6">
+          <SurfaceCard className="lg:col-span-7 p-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
               <div>
                 <h2 className="font-serif text-xl font-semibold text-[#102B25]">
@@ -539,29 +538,29 @@ export const DashboardPage: React.FC = () => {
         )}
 
         <SurfaceCard className={me?.role !== 'instructor' ? 'lg:col-span-5 overflow-hidden' : 'lg:col-span-12 overflow-hidden'}>
-          <div className="px-4 sm:px-6 py-4 border-b border-[#173C32]/12 flex items-center justify-between gap-4">
+          <div className="px-6 py-4 border-b border-[#173C32]/12 flex items-center justify-between gap-4">
             <div>
-              <h2 className="font-serif text-lg sm:text-xl font-semibold text-[#102B25]">
+              <h2 className="font-serif text-xl font-semibold text-[#102B25]">
                 Próximos 7 días
               </h2>
               <p className="text-xs text-[#465850]">Calendario de sesiones próximas</p>
             </div>
             <Link
               to="/agenda"
-              className="text-xs font-medium text-[#173C32] hover:underline whitespace-nowrap min-h-[36px] inline-flex items-center"
+              className="text-xs font-medium text-[#173C32] hover:underline whitespace-nowrap"
             >
               Agenda completa
             </Link>
           </div>
 
           {upcomingLessons.length === 0 ? (
-            <div className="px-4 sm:px-6 py-10 sm:py-12 text-center text-sm text-[#465850]">
+            <div className="px-6 py-12 text-center text-sm text-[#465850]">
               No hay clases programadas para los próximos 7 días.
             </div>
           ) : (
             <div className="divide-y divide-[#173C32]/10">
               {upcomingLessons.map((ev) => (
-                <div key={ev.id} className="px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3 hover:bg-[#EFE9DA]/60 transition-colors">
+                <div key={ev.id} className="px-6 py-3.5 flex items-center justify-between gap-3 hover:bg-[#EFE9DA]/60 transition-colors">
                   <div className="min-w-0">
                     <p className="text-sm font-medium text-[#102B25] truncate">{ev.title}</p>
                     <p className="text-xs text-[#465850] truncate">

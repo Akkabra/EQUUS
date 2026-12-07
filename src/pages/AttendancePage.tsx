@@ -109,11 +109,11 @@ export const AttendancePage: React.FC = () => {
       )}
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-1 p-1 rounded-lg border border-[#173C32]/15 bg-[#EFE9DA]/80 max-w-full overflow-x-auto equus-scrollbar-none">
+        <div className="inline-flex items-center gap-1 p-1 rounded-md border border-[#173C32]/15 bg-[#EFE9DA]/80 self-start">
           <button
             type="button"
             onClick={() => setPeriod('today')}
-            className={`px-3 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 min-h-[38px] ${
+            className={`px-3 py-1.5 text-xs font-medium rounded transition-colors ${
               period === 'today' ? 'bg-[#173C32] text-[#FAF8F3]' : 'text-[#465850] hover:text-[#102B25]'
             }`}
           >
@@ -122,7 +122,7 @@ export const AttendancePage: React.FC = () => {
           <button
             type="button"
             onClick={() => setPeriod('week')}
-            className={`px-3 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 min-h-[38px] ${
+            className={`px-3 py-1.5 text-xs font-medium rounded transition-colors ${
               period === 'week' ? 'bg-[#173C32] text-[#FAF8F3]' : 'text-[#465850] hover:text-[#102B25]'
             }`}
           >
@@ -131,7 +131,7 @@ export const AttendancePage: React.FC = () => {
           <button
             type="button"
             onClick={() => setPeriod('all')}
-            className={`px-3 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 min-h-[38px] ${
+            className={`px-3 py-1.5 text-xs font-medium rounded transition-colors ${
               period === 'all' ? 'bg-[#173C32] text-[#FAF8F3]' : 'text-[#465850] hover:text-[#102B25]'
             }`}
           >
@@ -139,14 +139,14 @@ export const AttendancePage: React.FC = () => {
           </button>
         </div>
 
-        <div className="relative flex-1 sm:max-w-sm">
-          <Search className="w-4 h-4 text-[#465850] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <div className="relative flex-1 max-w-sm">
+          <Search className="w-4 h-4 text-[#465850] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Filtrar por estudiante o instructor..."
-            className="w-full min-h-[44px] rounded-lg border border-[#252A28]/25 bg-white pl-9 pr-3 py-2 text-sm text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
+            className="w-full rounded-md border border-[#252A28]/25 bg-white pl-9 pr-3 py-2 text-sm text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
           />
         </div>
       </div>
@@ -187,7 +187,7 @@ export const AttendancePage: React.FC = () => {
                       observationsMap[b.id] !== (b.attendanceObservations || '');
 
                     return (
-                      <div key={b.id} className="p-4 sm:p-5 space-y-3">
+                      <div key={b.id} className="p-5 space-y-3">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                           <div>
                             <p className="text-sm font-semibold text-[#102B25]">{b.studentName}</p>
@@ -199,7 +199,7 @@ export const AttendancePage: React.FC = () => {
                             </p>
                           </div>
 
-                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2">
+                          <div className="grid grid-cols-4 gap-2">
                             <button
                               type="button"
                               disabled={markMutation.isPending}
@@ -210,7 +210,7 @@ export const AttendancePage: React.FC = () => {
                                   observations: obsValue,
                                 })
                               }
-                              className={`min-h-[46px] sm:min-h-[44px] px-3 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 border transition-colors ${
+                              className={`min-h-[44px] px-3 rounded-md text-xs font-medium flex items-center justify-center gap-1 border transition-colors ${
                                 currentStatus === 'present'
                                   ? 'bg-[#173C32] text-[#FAF8F3] border-[#173C32]'
                                   : 'bg-white border-[#252A28]/20 text-[#252A28] hover:border-[#173C32] hover:bg-[#EFE9DA]/50'
@@ -229,7 +229,7 @@ export const AttendancePage: React.FC = () => {
                                   observations: obsValue,
                                 })
                               }
-                              className={`min-h-[46px] sm:min-h-[44px] px-3 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 border transition-colors ${
+                              className={`min-h-[44px] px-3 rounded-md text-xs font-medium flex items-center justify-center gap-1 border transition-colors ${
                                 currentStatus === 'late'
                                   ? 'bg-[#B89A5A] text-[#102B25] border-[#B89A5A] font-semibold'
                                   : 'bg-white border-[#252A28]/20 text-[#252A28] hover:border-[#173C32] hover:bg-[#EFE9DA]/50'
@@ -248,7 +248,7 @@ export const AttendancePage: React.FC = () => {
                                   observations: obsValue,
                                 })
                               }
-                              className={`min-h-[46px] sm:min-h-[44px] px-3 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 border transition-colors ${
+                              className={`min-h-[44px] px-3 rounded-md text-xs font-medium flex items-center justify-center gap-1 border transition-colors ${
                                 currentStatus === 'excused'
                                   ? 'bg-[#465850] text-[#FAF8F3] border-[#465850]'
                                   : 'bg-white border-[#252A28]/20 text-[#252A28] hover:border-[#173C32] hover:bg-[#EFE9DA]/50'
@@ -267,7 +267,7 @@ export const AttendancePage: React.FC = () => {
                                   observations: obsValue,
                                 })
                               }
-                              className={`min-h-[46px] sm:min-h-[44px] px-3 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 border transition-colors ${
+                              className={`min-h-[44px] px-3 rounded-md text-xs font-medium flex items-center justify-center gap-1 border transition-colors ${
                                 currentStatus === 'absent'
                                   ? 'bg-[#9E2A2B] text-[#FAF8F3] border-[#9E2A2B]'
                                   : 'bg-white border-[#252A28]/20 text-[#252A28] hover:border-[#173C32] hover:bg-[#EFE9DA]/50'
@@ -279,7 +279,7 @@ export const AttendancePage: React.FC = () => {
                           </div>
                         </div>
 
-                        <div className="flex flex-col sm:flex-row gap-2">
+                        <div className="flex gap-2">
                           <input
                             type="text"
                             value={obsValue}
@@ -287,7 +287,7 @@ export const AttendancePage: React.FC = () => {
                               setObservationsMap((prev) => ({ ...prev, [b.id]: e.target.value }))
                             }
                             placeholder="Observación rápida de la sesión (opcional)..."
-                            className="flex-1 min-h-[42px] rounded-lg border border-[#252A28]/25 bg-white px-3 py-2 text-xs text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
+                            className="flex-1 rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-xs text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
                           />
                           {currentStatus && obsChanged && (
                             <button
@@ -300,7 +300,7 @@ export const AttendancePage: React.FC = () => {
                                   observations: obsValue,
                                 })
                               }
-                              className="min-h-[42px] rounded-lg bg-[#173C32] px-4 py-2 text-xs font-medium text-[#FAF8F3] hover:bg-[#102B25] whitespace-nowrap"
+                              className="rounded-md bg-[#173C32] px-3 py-2 text-xs font-medium text-[#FAF8F3] hover:bg-[#102B25] whitespace-nowrap"
                             >
                               Guardar nota
                             </button>

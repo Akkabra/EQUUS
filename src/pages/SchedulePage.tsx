@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import FullCalendar from '@fullcalendar/react';
 import breezyThemePlugin from '@fullcalendar/react/themes/breezy';
 import dayGridPlugin from '@fullcalendar/react/daygrid';
@@ -353,15 +353,7 @@ export const SchedulePage: React.FC = () => {
     setLessonModalOpen(true);
   };
 
-  const [isMobileViewport, setIsMobileViewport] = useState(
-    () => typeof window !== 'undefined' && window.innerWidth < 640
-  );
-
-  useEffect(() => {
-    const handleResize = () => setIsMobileViewport(window.innerWidth < 640);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  const isMobileViewport = typeof window !== 'undefined' && window.innerWidth < 768;
 
   return (
     <div className="space-y-6">
@@ -429,26 +421,18 @@ export const SchedulePage: React.FC = () => {
       {isLoading ? (
         <SkeletonRows rows={6} />
       ) : (
-        <SurfaceCard className="p-3 sm:p-6 equus-calendar min-w-0">
-          <div className="min-w-0">
+        <SurfaceCard className="p-4 sm:p-6 equus-calendar min-w-0">
+          <div className="overflow-x-auto min-w-0">
             <FullCalendar
               plugins={[breezyThemePlugin, dayGridPlugin, timeGridPlugin, listPlugin, interactionPlugin]}
               initialView={isMobileViewport ? 'listWeek' : 'timeGridWeek'}
               locale={esLocale}
               firstDay={1}
-              headerToolbar={
-                isMobileViewport
-                  ? {
-                      left: 'prev,next today',
-                      center: 'title',
-                      right: 'listWeek,timeGridDay,dayGridMonth',
-                    }
-                  : {
-                      left: 'prev,next today',
-                      center: 'title',
-                      right: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek',
-                    }
-              }
+              headerToolbar={{
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek',
+              }}
               height="auto"
               slotMinTime="06:00:00"
               slotMaxTime="21:00:00"
@@ -599,10 +583,9 @@ export const SchedulePage: React.FC = () => {
             placeholder="Indicaciones técnicas o de material..."
           />
 
-          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-4 border-t border-[#173C32]/12">
+          <div className="flex justify-end gap-3 pt-4 border-t border-[#173C32]/12">
             <Button
               variant="secondary"
-              className="w-full sm:w-auto min-h-[44px]"
               onClick={() => {
                 setLessonModalOpen(false);
                 setEditingLessonId(null);
@@ -612,7 +595,6 @@ export const SchedulePage: React.FC = () => {
             </Button>
             <Button
               variant="primary"
-              className="w-full sm:w-auto min-h-[44px]"
               loading={saveLessonMutation.isPending}
               disabled={
                 !lessonForm.lessonTypeId ||
@@ -643,11 +625,11 @@ export const SchedulePage: React.FC = () => {
         {selectedLesson && (
           <div className="space-y-6">
             {canCreateLesson && selectedLesson.status !== 'cancelled' && (
-              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center sm:justify-end gap-2">
+              <div className="flex flex-wrap items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => openEditLessonModal(selectedLesson)}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[40px] rounded-lg border border-[#173C32]/25 bg-white px-3 py-1.5 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#173C32]/25 bg-white px-3 py-1.5 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] transition-colors"
                 >
                   <Pencil className="w-3.5 h-3.5" />
                   <span>Editar / Reprogramar</span>
@@ -655,7 +637,7 @@ export const SchedulePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setCancelLessonConfirmId(selectedLesson.id)}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[40px] rounded-lg border border-[#9E2A2B]/30 bg-white px-3 py-1.5 text-xs font-medium text-[#9E2A2B] hover:bg-[#9E2A2B]/10 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#9E2A2B]/30 bg-white px-3 py-1.5 text-xs font-medium text-[#9E2A2B] hover:bg-[#9E2A2B]/10 transition-colors"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>Cancelar clase</span>
@@ -809,27 +791,27 @@ export const SchedulePage: React.FC = () => {
               )}
 
               {canAddLessonNote && (
-                <div className="space-y-2.5 pt-1">
+                <div className="space-y-2 pt-1">
                   <input
                     type="text"
                     value={noteForm.summary}
                     onChange={(e) => setNoteForm({ ...noteForm, summary: e.target.value })}
                     placeholder="Resumen técnico de la sesión..."
-                    className="w-full min-h-[42px] rounded-lg border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
+                    className="w-full rounded-md border border-[#252A28]/25 bg-white px-3 py-1.5 text-xs text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
                   />
-                  <div className="flex flex-col sm:flex-row gap-2">
+                  <div className="flex gap-2">
                     <input
                       type="text"
                       value={noteForm.horseNotes}
                       onChange={(e) => setNoteForm({ ...noteForm, horseNotes: e.target.value })}
                       placeholder="Novedades de caballos (opcional)"
-                      className="flex-1 min-h-[42px] rounded-lg border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
+                      className="flex-1 rounded-md border border-[#252A28]/25 bg-white px-3 py-1.5 text-xs text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
                     />
                     <button
                       type="button"
                       disabled={noteForm.summary.trim().length < 2 || addLessonNoteMutation.isPending}
                       onClick={() => addLessonNoteMutation.mutate()}
-                      className="min-h-[42px] rounded-lg bg-[#173C32] px-4 py-2 text-xs font-medium text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50 whitespace-nowrap"
+                      className="rounded-md bg-[#173C32] px-3 py-1.5 text-xs font-medium text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50 whitespace-nowrap"
                     >
                       {addLessonNoteMutation.isPending ? 'Guardando...' : 'Guardar nota'}
                     </button>

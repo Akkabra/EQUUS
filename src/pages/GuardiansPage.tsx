@@ -246,7 +246,7 @@ export const GuardiansPage: React.FC = () => {
           {guardians.map((g) => {
             const linkState = linkInputs[g.id] || { studentId: '', relationship: 'Madre / Padre' };
             return (
-              <SurfaceCard key={g.id} className="p-4 sm:p-6 space-y-4">
+              <SurfaceCard key={g.id} className="p-6 space-y-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3.5 min-w-0">
                     <ProfileMonogram name={`${g.firstName} ${g.lastName}`} />
@@ -254,7 +254,7 @@ export const GuardiansPage: React.FC = () => {
                       <h2 className="font-serif text-xl font-semibold text-[#102B25] truncate">
                         {g.firstName} {g.lastName}
                       </h2>
-                      <p className="text-xs text-[#465850] mt-0.5 tabular-nums break-words">
+                      <p className="text-xs text-[#465850] mt-0.5 tabular-nums">
                         {g.phone} · {g.email || 'Sin correo'}
                       </p>
                       {g.documentId && (
@@ -267,7 +267,7 @@ export const GuardiansPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => openEditModal(g)}
-                      className="inline-flex items-center justify-center gap-1.5 min-h-[38px] rounded-lg border border-[#173C32]/25 bg-white px-3 py-1.5 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] shrink-0 transition-colors"
+                      className="inline-flex items-center gap-1 rounded-md border border-[#173C32]/25 bg-white px-2.5 py-1 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] shrink-0 transition-colors"
                     >
                       <Pencil className="w-3 h-3" />
                       <span>Editar</span>
@@ -307,10 +307,10 @@ export const GuardiansPage: React.FC = () => {
                                     guardianId: g.id,
                                   })
                                 }
-                                className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-md text-[#465850] hover:text-[#9E2A2B] hover:bg-[#9E2A2B]/8"
+                                className="p-1 text-[#465850] hover:text-[#9E2A2B]"
                                 title="Desvincular estudiante"
                               >
-                                <Trash2 className="w-4 h-4" />
+                                <Trash2 className="w-3.5 h-3.5" />
                               </button>
                             )}
                           </div>
@@ -320,7 +320,7 @@ export const GuardiansPage: React.FC = () => {
                   )}
 
                   {canManage && allStudents.length > 0 && (
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-2 pt-2">
+                    <div className="flex flex-wrap items-center gap-2 pt-2">
                       <select
                         value={linkState.studentId}
                         onChange={(e) =>
@@ -329,7 +329,7 @@ export const GuardiansPage: React.FC = () => {
                             [g.id]: { ...linkState, studentId: e.target.value },
                           }))
                         }
-                        className="w-full sm:flex-1 min-h-[42px] rounded-lg border border-[#252A28]/25 bg-white px-3 py-2 text-xs text-[#1B221F] focus:outline-none focus:border-[#173C32]"
+                        className="flex-1 min-w-[140px] rounded-md border border-[#252A28]/25 bg-white px-2.5 py-1.5 text-xs text-[#1B221F] focus:outline-none focus:border-[#173C32]"
                       >
                         <option value="">Vincular estudiante...</option>
                         {allStudents.map((st) => (
@@ -348,7 +348,7 @@ export const GuardiansPage: React.FC = () => {
                           }))
                         }
                         placeholder="Parentesco"
-                        className="w-full sm:w-28 min-h-[42px] rounded-lg border border-[#252A28]/25 bg-white px-3 py-2 text-xs text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
+                        className="w-28 rounded-md border border-[#252A28]/25 bg-white px-2.5 py-1.5 text-xs text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
                       />
                       <button
                         type="button"
@@ -360,9 +360,9 @@ export const GuardiansPage: React.FC = () => {
                             relationship: linkState.relationship,
                           })
                         }
-                        className="w-full sm:w-auto min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#173C32] px-3.5 py-2 text-xs font-medium text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50 whitespace-nowrap"
+                        className="inline-flex items-center gap-1 rounded-md bg-[#173C32] px-2.5 py-1.5 text-xs font-medium text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
                       >
-                        <UserPlus className="w-3.5 h-3.5 text-[#D4B46A]" />
+                        <UserPlus className="w-3 h-3 text-[#D4B46A]" />
                         <span>Asociar</span>
                       </button>
                     </div>
@@ -442,21 +442,21 @@ export const GuardiansPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-4 border-t border-[#173C32]/12">
+          <div className="flex justify-end gap-3 pt-4 border-t border-[#173C32]/12">
             <button
               type="button"
               onClick={() => {
                 setModalOpen(false);
                 setEditingGuardianId(null);
               }}
-              className="w-full sm:w-auto min-h-[44px] px-4 py-2 text-sm rounded-lg border border-[#173C32]/25 bg-white text-[#102B25] hover:bg-[#EFE9DA]"
+              className="px-4 py-2 text-sm rounded-md border border-[#173C32]/25 bg-white text-[#102B25] hover:bg-[#EFE9DA]"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={saveMutation.isPending}
-              className="w-full sm:w-auto min-h-[44px] px-5 py-2 text-sm font-medium rounded-lg bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-60"
+              className="px-5 py-2 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-60"
             >
               {saveMutation.isPending
                 ? 'Guardando...'

@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, Plus, Search, FileText, UserPlus, Trash2, Pencil, ExternalLink } from 'lucide-react';
+import { Plus, Search, FileText, UserPlus, Trash2, Pencil, ExternalLink } from 'lucide-react';
 import { apiRequest } from '../lib/api.ts';
 import { useAuth } from '../context/AuthContext.tsx';
 import {
@@ -381,45 +381,43 @@ export const StudentsPage: React.FC = () => {
       )}
 
       {/* Search & Filter Toolbar */}
-      <div className={`flex-col sm:flex-row gap-2.5 sm:gap-3 ${selectedId ? 'hidden lg:flex' : 'flex'}`}>
+      <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-[#465850] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#465850] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Buscar por nombre o correo..."
-            className="w-full min-h-[44px] rounded-lg border border-[#252A28]/25 bg-white pl-9 pr-3 py-2 text-sm text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
+            className="w-full rounded-md border border-[#252A28]/25 bg-white pl-9 pr-3 py-2 text-sm text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
           />
         </div>
-        <div className="grid grid-cols-2 sm:flex gap-2.5">
-          <select
-            value={levelFilter}
-            onChange={(e) => setLevelFilter(e.target.value)}
-            className="min-h-[44px] rounded-lg border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F] focus:outline-none focus:border-[#173C32]"
-          >
-            <option value="">Todos los niveles</option>
-            {levels.map((lvl) => (
-              <option key={lvl} value={lvl}>
-                {lvl}
-              </option>
-            ))}
-          </select>
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            className="min-h-[44px] rounded-lg border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F] focus:outline-none focus:border-[#173C32]"
-          >
-            <option value="">Todos los estados</option>
-            <option value="active">Activos</option>
-            <option value="inactive">Inactivos</option>
-            <option value="suspended">Suspendidos</option>
-          </select>
-        </div>
+        <select
+          value={levelFilter}
+          onChange={(e) => setLevelFilter(e.target.value)}
+          className="rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F] focus:outline-none focus:border-[#173C32]"
+        >
+          <option value="">Todos los niveles</option>
+          {levels.map((lvl) => (
+            <option key={lvl} value={lvl}>
+              {lvl}
+            </option>
+          ))}
+        </select>
+        <select
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+          className="rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F] focus:outline-none focus:border-[#173C32]"
+        >
+          <option value="">Todos los estados</option>
+          <option value="active">Activos</option>
+          <option value="inactive">Inactivos</option>
+          <option value="suspended">Suspendidos</option>
+        </select>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className={selectedId ? 'hidden lg:block lg:col-span-5' : 'lg:col-span-12'}>
+        <div className={selectedId ? 'lg:col-span-5' : 'lg:col-span-12'}>
           {isLoading ? (
             <SkeletonRows rows={5} />
           ) : students.length === 0 ? (
@@ -483,31 +481,23 @@ export const StudentsPage: React.FC = () => {
 
         {/* Student Dossier Panel */}
         {selectedId && (
-          <SurfaceCard className="lg:col-span-7 p-4 sm:p-6 space-y-6">
-            <button
-              type="button"
-              onClick={() => setSearchParams({})}
-              className="lg:hidden inline-flex items-center gap-2 min-h-[42px] px-3 -ml-1 rounded-lg text-xs font-semibold text-[#173C32] bg-[#EFE9DA]/80 hover:bg-[#EFE9DA] transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Volver a estudiantes</span>
-            </button>
+          <SurfaceCard className="lg:col-span-7 p-6 space-y-6">
             {detailLoading || !detailData ? (
               <SkeletonRows rows={4} />
             ) : (
               <>
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#173C32]/14 pb-5">
-                  <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#173C32]/14 pb-5">
+                  <div className="flex items-center gap-4">
                     <ProfileMonogram
                       name={`${detailData.student.firstName} ${detailData.student.lastName}`}
                       photoUrl={detailData.student.photoUrl}
                       size="lg"
                     />
-                    <div className="min-w-0">
-                      <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#102B25] truncate">
+                    <div>
+                      <h2 className="font-serif text-2xl font-semibold text-[#102B25]">
                         {detailData.student.firstName} {detailData.student.lastName}
                       </h2>
-                      <p className="text-xs text-[#465850] mt-1 leading-relaxed">
+                      <p className="text-xs text-[#465850] mt-1">
                         Nivel {detailData.student.level} ·{' '}
                         {STUDENT_STATUS_LABELS[detailData.student.status] || detailData.student.status} · Ingreso{' '}
                         {formatDate(detailData.student.enrolledAt)}
@@ -515,12 +505,12 @@ export const StudentsPage: React.FC = () => {
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2.5 shrink-0">
+                  <div className="flex items-center gap-3">
                     {canManage && (
                       <button
                         type="button"
                         onClick={() => openEditModal(detailData.student)}
-                        className="inline-flex items-center justify-center gap-1.5 min-h-[40px] rounded-lg border border-[#173C32]/25 bg-white px-3.5 py-2 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 rounded-md border border-[#173C32]/25 bg-white px-3 py-1.5 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] whitespace-nowrap"
                       >
                         <Pencil className="w-3.5 h-3.5" />
                         <span>Editar perfil</span>
@@ -529,7 +519,7 @@ export const StudentsPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setSearchParams({})}
-                      className="hidden lg:inline-flex items-center min-h-[40px] px-2 text-xs text-[#465850] hover:text-[#102B25]"
+                      className="text-xs text-[#465850] hover:text-[#102B25]"
                     >
                       Cerrar ficha
                     </button>
@@ -588,10 +578,10 @@ export const StudentsPage: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => unlinkGuardianMutation.mutate(g.guardianId)}
-                              className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-md text-[#465850] hover:text-[#9E2A2B] hover:bg-[#9E2A2B]/8"
+                              className="p-1 text-[#465850] hover:text-[#9E2A2B]"
                               title="Desvincular acudiente"
                             >
-                              <Trash2 className="w-4 h-4" />
+                              <Trash2 className="w-3.5 h-3.5" />
                             </button>
                           )}
                         </div>
@@ -600,11 +590,11 @@ export const StudentsPage: React.FC = () => {
                   )}
 
                   {canManage && guardiansList && guardiansList.guardians.length > 0 && (
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-2 pt-1">
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
                       <select
                         value={linkGuardianId}
                         onChange={(e) => setLinkGuardianId(e.target.value)}
-                        className="w-full sm:flex-1 min-h-[42px] rounded-lg border border-[#252A28]/25 bg-white px-3 py-2 text-xs text-[#1B221F]"
+                        className="rounded-md border border-[#252A28]/25 bg-white px-2.5 py-1.5 text-xs text-[#1B221F]"
                       >
                         <option value="">Vincular acudiente...</option>
                         {guardiansList.guardians.map((g) => (
@@ -618,13 +608,13 @@ export const StudentsPage: React.FC = () => {
                         value={linkRelationship}
                         onChange={(e) => setLinkRelationship(e.target.value)}
                         placeholder="Parentesco"
-                        className="w-full sm:w-36 min-h-[42px] rounded-lg border border-[#252A28]/25 bg-white px-3 py-2 text-xs text-[#1B221F] placeholder:text-[#55665E]"
+                        className="rounded-md border border-[#252A28]/25 bg-white px-2.5 py-1.5 text-xs w-32 text-[#1B221F] placeholder:text-[#55665E]"
                       />
                       <button
                         type="button"
                         disabled={!linkGuardianId || linkGuardianMutation.isPending}
                         onClick={() => linkGuardianMutation.mutate()}
-                        className="w-full sm:w-auto min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#173C32] px-4 py-2 text-xs font-medium text-[#FAF8F3] disabled:opacity-50 whitespace-nowrap"
+                        className="inline-flex items-center gap-1 rounded-md bg-[#173C32] px-3 py-1.5 text-xs font-medium text-[#FAF8F3] disabled:opacity-50"
                       >
                         <UserPlus className="w-3.5 h-3.5" />
                         <span>Asociar</span>
@@ -751,12 +741,12 @@ export const StudentsPage: React.FC = () => {
                         value={docTitle}
                         onChange={(e) => setDocTitle(e.target.value)}
                         placeholder="Título documento"
-                        className="min-h-[42px] rounded-lg border border-[#252A28]/25 bg-white px-3 py-2 text-xs text-[#1B221F] placeholder:text-[#55665E]"
+                        className="rounded-md border border-[#252A28]/25 bg-white px-2.5 py-1.5 text-xs text-[#1B221F] placeholder:text-[#55665E]"
                       />
                       <select
                         value={docType}
                         onChange={(e) => setDocType(e.target.value)}
-                        className="min-h-[42px] rounded-lg border border-[#252A28]/25 bg-white px-3 py-2 text-xs text-[#1B221F]"
+                        className="rounded-md border border-[#252A28]/25 bg-white px-2.5 py-1.5 text-xs text-[#1B221F]"
                       >
                         {DOC_TYPES.map((t) => (
                           <option key={t} value={t}>
@@ -769,13 +759,13 @@ export const StudentsPage: React.FC = () => {
                         value={docUrl}
                         onChange={(e) => setDocUrl(e.target.value)}
                         placeholder="https://... archivo"
-                        className="min-h-[42px] rounded-lg border border-[#252A28]/25 bg-white px-3 py-2 text-xs text-[#1B221F] placeholder:text-[#55665E]"
+                        className="rounded-md border border-[#252A28]/25 bg-white px-2.5 py-1.5 text-xs text-[#1B221F] placeholder:text-[#55665E]"
                       />
                       <button
                         type="button"
                         disabled={!docTitle.trim() || !docUrl.trim() || addDocumentMutation.isPending}
                         onClick={() => addDocumentMutation.mutate()}
-                        className="min-h-[42px] rounded-lg border border-[#173C32]/30 bg-white px-3 py-2 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] disabled:opacity-50 whitespace-nowrap"
+                        className="rounded-md border border-[#173C32]/30 bg-white px-3 py-1.5 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] disabled:opacity-50 whitespace-nowrap"
                       >
                         {addDocumentMutation.isPending ? 'Guardando...' : 'Agregar doc.'}
                       </button>
@@ -801,21 +791,21 @@ export const StudentsPage: React.FC = () => {
                         </div>
                       ))
                     )}
-                    <div className="flex flex-col sm:flex-row gap-2.5 pt-1 sm:items-center">
+                    <div className="flex flex-wrap gap-2 pt-1 items-center">
                       <input
                         type="text"
                         value={newNote}
                         onChange={(e) => setNewNote(e.target.value)}
                         placeholder="Registrar observación del estudiante..."
-                        className="w-full sm:flex-1 min-h-[42px] rounded-lg border border-[#252A28]/25 bg-white px-3 py-2 text-xs text-[#1B221F] placeholder:text-[#55665E]"
+                        className="flex-1 min-w-[200px] rounded-md border border-[#252A28]/25 bg-white px-3 py-1.5 text-xs text-[#1B221F] placeholder:text-[#55665E]"
                       />
                       {canManage && (
-                        <label className="flex items-center gap-2 text-xs text-[#465850] min-h-[38px] cursor-pointer">
+                        <label className="flex items-center gap-1.5 text-xs text-[#465850]">
                           <input
                             type="checkbox"
                             checked={noteConfidential}
                             onChange={(e) => setNoteConfidential(e.target.checked)}
-                            className="h-4 w-4 accent-[#173C32]"
+                            className="accent-[#173C32]"
                           />
                           <span>Confidencial</span>
                         </label>
@@ -824,7 +814,7 @@ export const StudentsPage: React.FC = () => {
                         type="button"
                         disabled={!newNote.trim() || addNoteMutation.isPending}
                         onClick={() => addNoteMutation.mutate()}
-                        className="w-full sm:w-auto min-h-[42px] rounded-lg bg-[#173C32] px-4 py-2 text-xs font-medium text-[#FAF8F3] disabled:opacity-50"
+                        className="rounded-md bg-[#173C32] px-3 py-1.5 text-xs font-medium text-[#FAF8F3] disabled:opacity-50"
                       >
                         {addNoteMutation.isPending ? 'Guardando...' : 'Guardar'}
                       </button>
@@ -983,21 +973,21 @@ export const StudentsPage: React.FC = () => {
             label="Fotografía del estudiante"
           />
 
-          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-4 border-t border-[#173C32]/14">
+          <div className="flex justify-end gap-3 pt-4 border-t border-[#173C32]/14">
             <button
               type="button"
               onClick={() => {
                 setModalOpen(false);
                 setEditingStudentId(null);
               }}
-              className="w-full sm:w-auto min-h-[44px] px-4 py-2 text-sm rounded-lg border border-[#252A28]/25 bg-white text-[#252A28] hover:bg-[#EFE9DA]"
+              className="px-4 py-2 text-sm rounded-md border border-[#252A28]/25 bg-white text-[#252A28] hover:bg-[#EFE9DA]"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={saveMutation.isPending}
-              className="w-full sm:w-auto min-h-[44px] px-5 py-2 text-sm font-medium rounded-lg bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-60"
+              className="px-5 py-2 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-60"
             >
               {saveMutation.isPending
                 ? 'Guardando...'

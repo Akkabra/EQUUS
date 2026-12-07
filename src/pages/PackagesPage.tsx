@@ -528,45 +528,45 @@ export const PackagesPage: React.FC = () => {
 
       {/* Segmented Filter Control */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 rounded-md border border-[#173C32]/15 bg-[#EFE9DA]/80">
+        <div className="inline-flex items-center gap-1 p-1 rounded-md border border-[#173C32]/15 bg-[#EFE9DA]/80 self-start">
           <button
             type="button"
             onClick={() => setTab('plans')}
-            className={`px-3 py-2 sm:px-3.5 sm:py-1.5 min-h-[40px] sm:min-h-0 text-xs font-medium rounded transition-all duration-150 active:scale-[0.98] truncate ${
+            className={`px-3.5 py-1.5 text-xs font-medium rounded transition-all duration-150 active:scale-[0.98] ${
               tab === 'plans' ? 'bg-[#173C32] text-[#FAF8F3] shadow-2xs' : 'text-[#465850] hover:text-[#102B25]'
             }`}
           >
-            Catálogo ({plans.length})
+            Catálogo de planes ({plans.length})
           </button>
           <button
             type="button"
             onClick={() => setTab('packages')}
-            className={`px-3 py-2 sm:px-3.5 sm:py-1.5 min-h-[40px] sm:min-h-0 text-xs font-medium rounded transition-all duration-150 active:scale-[0.98] truncate ${
+            className={`px-3.5 py-1.5 text-xs font-medium rounded transition-all duration-150 active:scale-[0.98] ${
               tab === 'packages'
                 ? 'bg-[#173C32] text-[#FAF8F3] shadow-2xs'
                 : 'text-[#465850] hover:text-[#102B25]'
             }`}
           >
-            Paquetes ({packages.length})
+            Paquetes de estudiantes ({packages.length})
           </button>
         </div>
 
         {tab === 'packages' ? (
-          <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
-            <div className="relative flex-1 sm:flex-initial">
+          <div className="flex flex-col sm:flex-row gap-2">
+            <div className="relative">
               <Search className="w-4 h-4 text-[#465850] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="search"
                 value={pkgSearch}
                 onChange={(e) => setPkgSearch(e.target.value)}
                 placeholder="Buscar estudiante o plan..."
-                className="w-full sm:w-56 min-h-[44px] sm:min-h-0 rounded-md border border-[#252A28]/25 bg-white pl-9 pr-3 py-2 sm:py-1.5 text-sm sm:text-xs text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
+                className="w-full sm:w-56 rounded-md border border-[#252A28]/25 bg-white pl-9 pr-3 py-1.5 text-xs text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
               />
             </div>
             <select
               value={pkgStatusFilter}
               onChange={(e) => setPkgStatusFilter(e.target.value)}
-              className="min-h-[44px] sm:min-h-0 rounded-md border border-[#252A28]/25 bg-white px-3 py-2 sm:py-1.5 text-sm sm:text-xs text-[#1B221F] focus:outline-none focus:border-[#173C32]"
+              className="rounded-md border border-[#252A28]/25 bg-white px-3 py-1.5 text-xs text-[#1B221F] focus:outline-none focus:border-[#173C32]"
             >
               <option value="">Todos los estados</option>
               <option value="active">Activos</option>
@@ -613,7 +613,7 @@ export const PackagesPage: React.FC = () => {
                 >
                   <div className="flex-1 flex flex-col">
                     {/* Thematic Header Band with Level Kicker & Direct Purchase Icon */}
-                    <div className={`px-5 sm:px-6 py-4 flex items-start justify-between gap-3 ${theme.headerBandClass}`}>
+                    <div className={`px-6 py-4 flex items-start justify-between gap-3 ${theme.headerBandClass}`}>
                       <div className="min-w-0">
                         <p className={`text-xs font-semibold tracking-wide ${theme.kickerClass}`}>
                           {pl.active ? highlight : 'Plan inactivo'}
@@ -629,14 +629,14 @@ export const PackagesPage: React.FC = () => {
                           onClick={() => openDirectPurchase(pl)}
                           title={`Comprar ${pl.name} directamente`}
                           aria-label={`Comprar ${pl.name} directamente`}
-                          className={`w-11 h-11 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 transition-all duration-150 hover:scale-105 active:scale-95 cursor-pointer ${theme.iconBtnClass}`}
+                          className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all duration-150 hover:scale-105 active:scale-95 cursor-pointer ${theme.iconBtnClass}`}
                         >
                           <ShoppingBag className="w-4 h-4" />
                         </button>
                       )}
                     </div>
 
-                    <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                    <div className="p-6 flex-1 flex flex-col justify-between">
                       <div>
                         {/* Plan Title */}
                         <h3 className={`font-serif text-2xl font-semibold leading-snug ${theme.titleClass}`}>
@@ -710,7 +710,7 @@ export const PackagesPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => openDirectPurchase(pl)}
-                            className={`w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-medium transition-all duration-150 active:scale-[0.98] cursor-pointer ${theme.ctaBtnClass}`}
+                            className={`w-full inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-medium transition-all duration-150 active:scale-[0.98] cursor-pointer ${theme.ctaBtnClass}`}
                           >
                             <ShoppingBag className="w-4 h-4 shrink-0" />
                             <span>Comprar plan ahora</span>
@@ -763,176 +763,90 @@ export const PackagesPage: React.FC = () => {
           }
         />
       ) : (
-        <SurfaceCard className="equus-page-enter overflow-hidden">
-          {/* Mobile Card List */}
-          <div className="md:hidden divide-y divide-[#173C32]/12">
-            {filteredPackages.map((p) => {
-              const isExpired = p.expiresAt < todayStr && p.status === 'active';
-              const matchingPlan = plans.find((pl) => pl.id === p.planId && pl.active);
-              const statusText =
-                p.status === 'pending_payment'
-                  ? 'Pendiente verificación'
-                  : p.status === 'cancelled'
-                    ? 'Cancelado'
-                    : isExpired
-                      ? 'Vencido'
-                      : p.status === 'exhausted'
-                        ? 'Agotado'
-                        : 'Activo';
-
-              return (
-                <div key={p.id} className="p-4 space-y-3">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="font-medium text-sm text-[#102B25] truncate">{p.studentName}</p>
-                      <p className="text-xs text-[#465850] truncate mt-0.5">{p.planName}</p>
-                    </div>
-                    <div className="text-right shrink-0 tabular-nums">
-                      <p className="font-serif text-lg font-semibold text-[#173C32] leading-tight">
-                        {p.remainingSessions} / {p.totalSessions}
-                      </p>
-                      <p className="text-[11px] text-[#465850]">
-                        {p.usedSessions} {p.usedSessions === 1 ? 'usada' : 'usadas'}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-2 text-xs tabular-nums">
-                    <span className="text-[#465850]">Vence: {formatDate(p.expiresAt)}</span>
-                    <span
-                      className={
-                        isExpired || p.status === 'cancelled'
-                          ? 'text-[#9E2A2B] font-semibold'
-                          : p.status === 'pending_payment'
-                            ? 'text-[#7A5E26] font-semibold'
-                            : 'text-[#173C32] font-semibold'
-                      }
-                    >
-                      {statusText}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2 pt-1">
-                    {canPurchase && matchingPlan && (
-                      <button
-                        type="button"
-                        onClick={() => openDirectPurchase(matchingPlan, p.studentId)}
-                        className="inline-flex items-center justify-center gap-1.5 rounded-md border border-[#B89A5A]/50 bg-[#FAF8F3] px-3 py-2 min-h-[40px] text-xs font-semibold text-[#7A5E26] active:scale-[0.98]"
+        <SurfaceCard className="overflow-x-auto equus-page-enter">
+          <table className="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr className="border-b border-[#173C32]/14 bg-[#EFE9DA]/45 text-xs text-[#465850]">
+                <th className="py-3.5 px-5 font-medium">Estudiante</th>
+                <th className="py-3.5 px-5 font-medium">Plan</th>
+                <th className="py-3.5 px-5 font-medium text-right">Disponibles</th>
+                <th className="py-3.5 px-5 font-medium text-right">Consumidas</th>
+                <th className="py-3.5 px-5 font-medium">Vigencia</th>
+                <th className="py-3.5 px-5 font-medium text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#173C32]/10">
+              {filteredPackages.map((p) => {
+                const isExpired = p.expiresAt < todayStr && p.status === 'active';
+                const matchingPlan = plans.find((pl) => pl.id === p.planId && pl.active);
+                return (
+                  <tr key={p.id} className="hover:bg-[#EFE9DA]/55 transition-colors">
+                    <td className="py-3.5 px-5 font-medium text-[#102B25]">{p.studentName}</td>
+                    <td className="py-3.5 px-5 text-[#252A28]">{p.planName}</td>
+                    <td className="py-3.5 px-5 text-right tabular-nums font-semibold text-[#102B25]">
+                      {p.remainingSessions} / {p.totalSessions}
+                    </td>
+                    <td className="py-3.5 px-5 text-right tabular-nums text-[#465850]">
+                      {p.usedSessions}
+                    </td>
+                    <td className="py-3.5 px-5 text-xs tabular-nums">
+                      <span
+                        className={
+                          isExpired || p.status === 'cancelled'
+                            ? 'text-[#9E2A2B] font-medium'
+                            : p.status === 'pending_payment'
+                              ? 'text-[#7A5E26] font-semibold'
+                              : 'text-[#465850]'
+                        }
                       >
-                        <ShoppingBag className="w-3.5 h-3.5" />
-                        <span>Comprar</span>
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => setHistoryPkg(p)}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-md border border-[#173C32]/20 bg-white px-3 py-2 min-h-[40px] text-xs font-medium text-[#173C32] active:scale-[0.98]"
-                    >
-                      <History className="w-3.5 h-3.5" />
-                      <span>Movimientos</span>
-                    </button>
-                    {canManage && (
-                      <button
-                        type="button"
-                        onClick={() => setAdjustPkg(p)}
-                        className="inline-flex items-center justify-center gap-1.5 rounded-md border border-[#173C32]/20 bg-white px-3 py-2 min-h-[40px] text-xs text-[#465850] active:scale-[0.98]"
-                      >
-                        <SlidersHorizontal className="w-3.5 h-3.5" />
-                        <span>Ajustar</span>
-                      </button>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Desktop Table */}
-          <div className="hidden md:block overflow-x-auto">
-            <table className="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-[#173C32]/14 bg-[#EFE9DA]/45 text-xs text-[#465850]">
-                  <th className="py-3.5 px-5 font-medium">Estudiante</th>
-                  <th className="py-3.5 px-5 font-medium">Plan</th>
-                  <th className="py-3.5 px-5 font-medium text-right">Disponibles</th>
-                  <th className="py-3.5 px-5 font-medium text-right">Consumidas</th>
-                  <th className="py-3.5 px-5 font-medium">Vigencia</th>
-                  <th className="py-3.5 px-5 font-medium text-right">Acciones</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#173C32]/10">
-                {filteredPackages.map((p) => {
-                  const isExpired = p.expiresAt < todayStr && p.status === 'active';
-                  const matchingPlan = plans.find((pl) => pl.id === p.planId && pl.active);
-                  return (
-                    <tr key={p.id} className="hover:bg-[#EFE9DA]/55 transition-colors">
-                      <td className="py-3.5 px-5 font-medium text-[#102B25]">{p.studentName}</td>
-                      <td className="py-3.5 px-5 text-[#252A28]">{p.planName}</td>
-                      <td className="py-3.5 px-5 text-right tabular-nums font-semibold text-[#102B25]">
-                        {p.remainingSessions} / {p.totalSessions}
-                      </td>
-                      <td className="py-3.5 px-5 text-right tabular-nums text-[#465850]">
-                        {p.usedSessions}
-                      </td>
-                      <td className="py-3.5 px-5 text-xs tabular-nums">
-                        <span
-                          className={
-                            isExpired || p.status === 'cancelled'
-                              ? 'text-[#9E2A2B] font-medium'
-                              : p.status === 'pending_payment'
-                                ? 'text-[#7A5E26] font-semibold'
-                                : 'text-[#465850]'
-                          }
-                        >
-                          {formatDate(p.expiresAt)}{' '}
-                          {p.status === 'pending_payment'
-                            ? '· Pendiente verificación'
-                            : p.status === 'cancelled'
-                              ? '· Cancelado'
-                              : isExpired
-                                ? '· Vencido'
-                                : p.status === 'exhausted'
-                                  ? '· Agotado'
-                                  : '· Activo'}
-                        </span>
-                      </td>
-                      <td className="py-3.5 px-5 text-right space-x-3 whitespace-nowrap">
-                        {canPurchase && matchingPlan && (
-                          <button
-                            type="button"
-                            onClick={() => openDirectPurchase(matchingPlan, p.studentId)}
-                            title="Comprar este plan nuevamente"
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#7A5E26] hover:text-[#102B25]"
-                          >
-                            <ShoppingBag className="w-3.5 h-3.5" />
-                            <span>Comprar</span>
-                          </button>
-                        )}
+                        {formatDate(p.expiresAt)}{' '}
+                        {p.status === 'pending_payment'
+                          ? '· Pendiente verificación'
+                          : p.status === 'cancelled'
+                            ? '· Cancelado'
+                            : isExpired
+                              ? '· Vencido'
+                              : p.status === 'exhausted'
+                                ? '· Agotado'
+                                : '· Activo'}
+                      </span>
+                    </td>
+                    <td className="py-3.5 px-5 text-right space-x-3 whitespace-nowrap">
+                      {canPurchase && matchingPlan && (
                         <button
                           type="button"
-                          onClick={() => setHistoryPkg(p)}
-                          className="inline-flex items-center gap-1 text-xs font-medium text-[#173C32] hover:underline"
+                          onClick={() => openDirectPurchase(matchingPlan, p.studentId)}
+                          title="Comprar este plan nuevamente"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#7A5E26] hover:text-[#102B25]"
                         >
-                          <History className="w-3.5 h-3.5" />
-                          <span>Movimientos</span>
+                          <ShoppingBag className="w-3.5 h-3.5" />
+                          <span>Comprar</span>
                         </button>
-                        {canManage && (
-                          <button
-                            type="button"
-                            onClick={() => setAdjustPkg(p)}
-                            className="inline-flex items-center gap-1 text-xs text-[#465850] hover:text-[#102B25]"
-                          >
-                            <SlidersHorizontal className="w-3.5 h-3.5" />
-                            <span>Ajustar</span>
-                          </button>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setHistoryPkg(p)}
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#173C32] hover:underline"
+                      >
+                        <History className="w-3.5 h-3.5" />
+                        <span>Movimientos</span>
+                      </button>
+                      {canManage && (
+                        <button
+                          type="button"
+                          onClick={() => setAdjustPkg(p)}
+                          className="inline-flex items-center gap-1 text-xs text-[#465850] hover:text-[#102B25]"
+                        >
+                          <SlidersHorizontal className="w-3.5 h-3.5" />
+                          <span>Ajustar</span>
+                        </button>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </SurfaceCard>
       )}
 
@@ -1282,11 +1196,11 @@ export const PackagesPage: React.FC = () => {
                   </>
                 )}
 
-                <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-2">
+                <div className="flex justify-end gap-3 pt-2">
                   <button
                     type="button"
                     onClick={() => setBuyPlan(null)}
-                    className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 text-sm rounded-md border border-[#173C32]/25 bg-white text-[#102B25] hover:bg-[#EFE9DA]"
+                    className="px-4 py-2 text-sm rounded-md border border-[#173C32]/25 bg-white text-[#102B25] hover:bg-[#EFE9DA]"
                   >
                     Cancelar
                   </button>
@@ -1296,9 +1210,9 @@ export const PackagesPage: React.FC = () => {
                       !purchaseForm.studentId || missingStudentProof || purchaseMutation.isPending
                     }
                     onClick={() => purchaseMutation.mutate()}
-                    className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
+                    className="inline-flex items-center gap-2 px-5 py-2 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
                   >
-                    <CreditCard className="w-4 h-4 text-[#D4B46A] shrink-0" />
+                    <CreditCard className="w-4 h-4 text-[#D4B46A]" />
                     <span>
                       {purchaseMutation.isPending
                         ? 'Enviando...'
@@ -1348,7 +1262,7 @@ export const PackagesPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-3 gap-3">
             <div>
               <label className="block text-xs font-medium text-[#102B25] mb-1">Precio (COP)</label>
               <input
@@ -1443,14 +1357,14 @@ export const PackagesPage: React.FC = () => {
               className="w-full rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F] focus:outline-none focus:border-[#173C32]"
             />
           </div>
-          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-2">
+          <div className="flex justify-end gap-3 pt-2">
             <button
               type="button"
               onClick={() => {
                 setPlanModal(false);
                 setEditingPlanId(null);
               }}
-              className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 text-sm rounded-md border border-[#173C32]/25 bg-white text-[#102B25] hover:bg-[#EFE9DA]"
+              className="px-4 py-2 text-sm rounded-md border border-[#173C32]/25 bg-white text-[#102B25] hover:bg-[#EFE9DA]"
             >
               Cancelar
             </button>
@@ -1458,7 +1372,7 @@ export const PackagesPage: React.FC = () => {
               type="button"
               disabled={!planForm.name.trim() || savePlanMutation.isPending}
               onClick={() => savePlanMutation.mutate()}
-              className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
+              className="px-5 py-2 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
             >
               {savePlanMutation.isPending
                 ? 'Guardando...'
@@ -1510,11 +1424,11 @@ export const PackagesPage: React.FC = () => {
                 ))}
             </select>
           </div>
-          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-2">
+          <div className="flex justify-end gap-3 pt-2">
             <button
               type="button"
               onClick={() => setAssignModal(false)}
-              className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 text-sm rounded-md border border-[#173C32]/25 bg-white text-[#102B25] hover:bg-[#EFE9DA]"
+              className="px-4 py-2 text-sm rounded-md border border-[#173C32]/25 bg-white text-[#102B25] hover:bg-[#EFE9DA]"
             >
               Cancelar
             </button>
@@ -1522,7 +1436,7 @@ export const PackagesPage: React.FC = () => {
               type="button"
               disabled={!assignForm.studentId || !assignForm.planId || assignMutation.isPending}
               onClick={() => assignMutation.mutate()}
-              className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
+              className="px-5 py-2 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
             >
               {assignMutation.isPending ? 'Asignando...' : 'Asignar paquete'}
             </button>
@@ -1562,11 +1476,11 @@ export const PackagesPage: React.FC = () => {
               className="w-full rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
             />
           </div>
-          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-2">
+          <div className="flex justify-end gap-3 pt-2">
             <button
               type="button"
               onClick={() => setAdjustPkg(null)}
-              className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 text-sm rounded-md border border-[#173C32]/25 bg-white text-[#102B25] hover:bg-[#EFE9DA]"
+              className="px-4 py-2 text-sm rounded-md border border-[#173C32]/25 bg-white text-[#102B25] hover:bg-[#EFE9DA]"
             >
               Cancelar
             </button>
@@ -1574,7 +1488,7 @@ export const PackagesPage: React.FC = () => {
               type="button"
               disabled={adjustForm.reason.trim().length < 4 || adjustMutation.isPending}
               onClick={() => adjustMutation.mutate()}
-              className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
+              className="px-5 py-2 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
             >
               {adjustMutation.isPending ? 'Aplicando...' : 'Aplicar ajuste'}
             </button>

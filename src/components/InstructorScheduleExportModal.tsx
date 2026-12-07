@@ -499,7 +499,7 @@ export const InstructorScheduleExportModal: React.FC<Props> = ({
                 <span className="block text-xs font-medium text-[#465850]">
                   Rango del calendario
                 </span>
-                <div className="flex overflow-x-auto max-w-full equus-scrollbar-none sm:flex-wrap items-center gap-1.5 pb-0.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   {(
                     [
                       ['week', 'Esta semana'],
@@ -512,7 +512,7 @@ export const InstructorScheduleExportModal: React.FC<Props> = ({
                       key={key}
                       type="button"
                       onClick={() => applyPreset(key)}
-                      className={`min-h-[38px] sm:min-h-0 px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         preset === key
                           ? 'bg-[#173C32] text-[#FAF8F3]'
                           : 'border border-[#173C32]/20 bg-white text-[#252A28] hover:bg-[#EFE9DA]'
@@ -524,7 +524,7 @@ export const InstructorScheduleExportModal: React.FC<Props> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5 sm:gap-3 items-end">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
                 <div>
                   <label className="block text-xs font-medium text-[#465850] mb-1">
                     Desde
@@ -536,7 +536,7 @@ export const InstructorScheduleExportModal: React.FC<Props> = ({
                       setPreset('custom');
                       setFromDate(e.target.value);
                     }}
-                    className="w-full min-h-[42px] sm:min-h-0 rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-xs text-[#1B221F] focus:outline-none focus:border-[#173C32]"
+                    className="w-full rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-xs text-[#1B221F] focus:outline-none focus:border-[#173C32]"
                   />
                 </div>
                 <div>
@@ -550,17 +550,17 @@ export const InstructorScheduleExportModal: React.FC<Props> = ({
                       setPreset('custom');
                       setToDate(e.target.value);
                     }}
-                    className="w-full min-h-[42px] sm:min-h-0 rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-xs text-[#1B221F] focus:outline-none focus:border-[#173C32]"
+                    className="w-full rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-xs text-[#1B221F] focus:outline-none focus:border-[#173C32]"
                   />
                 </div>
               </div>
 
-              <label className="inline-flex items-center gap-2.5 min-h-[40px] text-xs text-[#252A28] cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-xs text-[#252A28] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={includeCancelled}
                   onChange={(e) => setIncludeCancelled(e.target.checked)}
-                  className="h-4 w-4 accent-[#173C32]"
+                  className="accent-[#173C32]"
                 />
                 <span>Incluir clases canceladas en la descarga</span>
               </label>
@@ -629,16 +629,16 @@ export const InstructorScheduleExportModal: React.FC<Props> = ({
             </div>
 
             {/* Export Action Buttons */}
-            <div className="border-t border-[#173C32]/12 pt-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3">
+            <div className="border-t border-[#173C32]/12 pt-4 flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs text-[#465850]">
                 Elige el formato de descarga para tu dispositivo o app de calendario:
               </p>
-              <div className="w-full sm:w-auto grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   disabled={!data || isLoading}
                   onClick={handleDownloadPDF}
-                  className="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#173C32] px-3.5 py-2 text-xs font-medium text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#173C32] px-3.5 py-2 text-xs font-medium text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer min-h-[38px]"
                 >
                   <FileText className="w-3.5 h-3.5 text-[#D4B46A]" />
                   <span>PDF completo</span>
@@ -647,7 +647,7 @@ export const InstructorScheduleExportModal: React.FC<Props> = ({
                   type="button"
                   disabled={!data || isLoading || icsDownloading}
                   onClick={handleDownloadICS}
-                  className="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#173C32]/25 bg-white px-3.5 py-2 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#173C32]/25 bg-white px-3.5 py-2 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer min-h-[38px]"
                 >
                   <Calendar className="w-3.5 h-3.5 text-[#7A5E26]" />
                   <span>{icsDownloading ? 'Generando...' : 'Calendario (.ics)'}</span>
@@ -656,7 +656,7 @@ export const InstructorScheduleExportModal: React.FC<Props> = ({
                   type="button"
                   disabled={!data || isLoading}
                   onClick={handleDownloadExcel}
-                  className="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#173C32]/25 bg-white px-3.5 py-2 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#173C32]/25 bg-white px-3.5 py-2 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer min-h-[38px]"
                 >
                   <FileSpreadsheet className="w-3.5 h-3.5 text-[#173C32]" />
                   <span>Excel (.xlsx)</span>
@@ -665,7 +665,7 @@ export const InstructorScheduleExportModal: React.FC<Props> = ({
                   type="button"
                   disabled={!data || isLoading}
                   onClick={handleDownloadCSV}
-                  className="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#173C32]/25 bg-white px-3.5 py-2 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#173C32]/25 bg-white px-3.5 py-2 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer min-h-[38px]"
                 >
                   <Download className="w-3.5 h-3.5 text-[#465850]" />
                   <span>CSV</span>
