@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-forest: #173C32;
+  --color-forest-deep: #102B25;
+  --color-ivory: #F4F0E6;
+  --color-ivory-surface: #FAF8F3;
+  --color-gold: #B89A5A;
+  --color-gold-accessible: #7A5E26;
+  --color-graphite: #252A28;
+  --color-sage: #465850;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F4F0E6;
+    color: #252A28;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #173C32;
+    color: #FAF8F3;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* FullCalendar v7 EQUUS Editorial Theme Overrides (Marfil + Verde Bosque + Dorado Suave) */
+.equus-calendar {
+  --fc-breezy-primary: #173C32;
+  --fc-breezy-primary-over: #102B25;
+  --fc-breezy-primary-foreground: #FAF8F3;
+
+  --fc-breezy-secondary: #EFE9DA;
+  --fc-breezy-secondary-over: #E5DEC9;
+  --fc-breezy-secondary-border: rgba(23, 60, 50, 0.22);
+  --fc-breezy-secondary-foreground: #102B25;
+  --fc-breezy-secondary-icon: #465850;
+  --fc-breezy-secondary-icon-over: #102B25;
+
+  --fc-breezy-event: #173C32;
+  --fc-breezy-event-contrast: #FAF8F3;
+  --fc-breezy-background-event: #465850;
+  --fc-breezy-highlight: rgba(184, 154, 90, 0.2);
+  --fc-breezy-now: #9E2A2B;
+
+  --fc-breezy-selected: rgba(23, 60, 50, 0.14);
+  --fc-breezy-popover: #FAF8F3;
+  --fc-breezy-popover-border: rgba(23, 60, 50, 0.2);
+
+  --fc-breezy-background: #FAF8F3;
+  --fc-breezy-faint: rgba(23, 60, 50, 0.03);
+  --fc-breezy-muted: #EFE9DA;
+  --fc-breezy-strong: rgba(23, 60, 50, 0.08);
+  --fc-breezy-stronger: rgba(23, 60, 50, 0.16);
+  --fc-breezy-strongest: rgba(23, 60, 50, 0.24);
+
+  --fc-breezy-foreground: #252A28;
+  --fc-breezy-faint-foreground: #465850;
+  --fc-breezy-muted-foreground: #465850;
+  --fc-breezy-strong-foreground: #102B25;
+
+  --fc-breezy-border: rgba(23, 60, 50, 0.15);
+  --fc-breezy-muted-border: rgba(23, 60, 50, 0.09);
+  --fc-breezy-strong-border: rgba(23, 60, 50, 0.25);
+
+  font-family: var(--font-sans);
+}
+
+.equus-calendar h2 {
+  font-family: var(--font-serif);
+  color: #102B25;
+  font-weight: 600;
+  text-transform: capitalize;
+  letter-spacing: -0.01em;
+}
+
+.equus-calendar td,
+.equus-calendar th {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe area padding for mobile PWA */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ==========================================================================
+   EQUUS Fluid Motion System (GPU-composited transform & opacity only)
+   ========================================================================== */
+
+@keyframes equusFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes equusBackdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes equusModalDesktopIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes equusModalSheetUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes equusDrawerSlideIn {
+  from {
+    opacity: 0.7;
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes equusDropdownIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes equusToastIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.equus-page-enter {
+  animation: equusFadeSlideUp 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.equus-backdrop-enter {
+  animation: equusBackdropFade 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.equus-modal-enter {
+  animation: equusModalSheetUp 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (min-width: 640px) {
+  .equus-modal-enter {
+    animation: equusModalDesktopIn 230ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+.equus-drawer-enter {
+  animation: equusDrawerSlideIn 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.equus-dropdown-enter {
+  transform-origin: top right;
+  animation: equusDropdownIn 170ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.equus-toast-enter {
+  animation: equusToastIn 210ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.equus-stagger-item {
+  animation: equusFadeSlideUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--stagger-index, 0) * 55ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .equus-page-enter,
+  .equus-backdrop-enter,
+  .equus-modal-enter,
+  .equus-drawer-enter,
+  .equus-dropdown-enter,
+  .equus-toast-enter,
+  .equus-stagger-item {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+

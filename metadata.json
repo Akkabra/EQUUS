@@ -1,0 +1,6 @@
+{
+  "name": "EQUUS — Gestión Ecuestre Inteligente",
+  "description": "Plataforma profesional de gestión administrativa para escuelas ecuestres, clubes hípicos y centros de formación en equitación.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
