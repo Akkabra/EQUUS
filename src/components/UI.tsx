@@ -46,23 +46,32 @@ export const EquusModal: React.FC<{
       aria-modal="true"
     >
       <div
-        className={`w-full ${maxWidth} max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-lg border border-[#173C32]/20 bg-[#FAF8F3] text-[#252A28] shadow-xl equus-modal-enter`}
+        className={`w-full ${maxWidth} max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-xl border border-[#173C32]/20 bg-[#FAF8F3] text-[#252A28] shadow-2xl equus-modal-enter`}
       >
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#173C32]/14 bg-[#FAF8F3] px-6 py-4">
-          <div>
-            <h2 className="font-serif text-2xl font-semibold text-[#102B25]">{title}</h2>
-            {subtitle && <p className="mt-0.5 text-xs text-[#465850]">{subtitle}</p>}
+        <div className="sticky top-0 z-10 bg-[#FAF8F3] border-b border-[#173C32]/14">
+          <div className="sm:hidden flex justify-center pt-2.5 pb-1" aria-hidden="true">
+            <span className="w-10 h-1 rounded-full bg-[#173C32]/20" />
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-md text-[#465850] hover:bg-[#EFE9DA] hover:text-[#102B25] transition-all duration-150 active:scale-95"
-            aria-label="Cerrar ventana"
-          >
-            <X className="w-4 h-4" />
-          </button>
+          <div className="flex items-start justify-between gap-3 px-5 sm:px-6 pt-2 sm:pt-4 pb-3.5 sm:pb-4">
+            <div className="min-w-0">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#102B25] leading-snug">
+                {title}
+              </h2>
+              {subtitle && <p className="mt-0.5 text-xs text-[#465850]">{subtitle}</p>}
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              className="min-h-[44px] min-w-[44px] -mr-2 -mt-1 flex items-center justify-center rounded-lg text-[#465850] hover:bg-[#EFE9DA] hover:text-[#102B25] transition-all duration-150 active:scale-95 shrink-0"
+              aria-label="Cerrar ventana"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
         </div>
-        <div className="p-6">{children}</div>
+        <div className="px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] sm:p-6">
+          {children}
+        </div>
       </div>
     </div>
   );
@@ -98,12 +107,12 @@ export const ConfirmDialog: React.FC<{
         />
         <p className="text-sm text-[#252A28] leading-relaxed">{description}</p>
       </div>
-      <div className="mt-6 flex items-center justify-end gap-3">
+      <div className="mt-6 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3">
         <button
           type="button"
           onClick={onClose}
           disabled={loading}
-          className="px-4 py-2 text-sm font-medium rounded-md border border-[#252A28]/25 bg-white text-[#252A28] hover:bg-[#EFE9DA] transition-colors min-h-[40px]"
+          className="w-full sm:w-auto px-4 py-2.5 sm:py-2 text-sm font-medium rounded-lg border border-[#252A28]/25 bg-white text-[#252A28] hover:bg-[#EFE9DA] transition-colors min-h-[44px]"
         >
           Cancelar
         </button>
@@ -111,7 +120,7 @@ export const ConfirmDialog: React.FC<{
           type="button"
           onClick={onConfirm}
           disabled={loading}
-          className={`px-4 py-2 text-sm font-medium rounded-md text-[#FAF8F3] transition-colors min-h-[40px] disabled:opacity-60 ${
+          className={`w-full sm:w-auto px-4 py-2.5 sm:py-2 text-sm font-medium rounded-lg text-[#FAF8F3] transition-colors min-h-[44px] disabled:opacity-60 ${
             danger
               ? 'bg-[#9E2A2B] hover:bg-[#7F1D1D]'
               : 'bg-[#173C32] hover:bg-[#102B25]'
@@ -315,7 +324,7 @@ export const PhotoUploadField: React.FC<{
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={processing}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#173C32]/30 bg-white px-3 py-1.5 text-xs font-medium text-[#102B25] hover:bg-[#FAF8F3] hover:border-[#173C32] transition-colors disabled:opacity-60 min-h-[34px]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#173C32]/30 bg-white px-3 py-2 text-xs font-medium text-[#102B25] hover:bg-[#FAF8F3] hover:border-[#173C32] transition-colors disabled:opacity-60 min-h-[42px]"
             >
               <Camera className="w-3.5 h-3.5 text-[#7A5E26]" />
               <span>{processing ? 'Procesando...' : 'Elegir foto del dispositivo'}</span>
@@ -327,7 +336,7 @@ export const PhotoUploadField: React.FC<{
                   onChange('');
                   setError(null);
                 }}
-                className="inline-flex items-center gap-1 rounded-md border border-[#9E2A2B]/25 bg-white px-2.5 py-1.5 text-xs font-medium text-[#9E2A2B] hover:bg-[#9E2A2B]/8 transition-colors min-h-[34px]"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#9E2A2B]/25 bg-white px-2.5 py-2 text-xs font-medium text-[#9E2A2B] hover:bg-[#9E2A2B]/8 transition-colors min-h-[42px]"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Quitar foto</span>
@@ -337,7 +346,7 @@ export const PhotoUploadField: React.FC<{
               <button
                 type="button"
                 onClick={() => setShowUrlField((v) => !v)}
-                className="inline-flex items-center gap-1 text-xs font-medium text-[#465850] hover:text-[#102B25] underline-offset-2 hover:underline px-1"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#465850] hover:text-[#102B25] underline-offset-2 hover:underline px-2 min-h-[42px]"
               >
                 <Link2 className="w-3 h-3" />
                 <span>{showUrlField ? 'Ocultar enlace' : 'O usar URL'}</span>

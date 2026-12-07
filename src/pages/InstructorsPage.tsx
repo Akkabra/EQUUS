@@ -284,8 +284,8 @@ export const InstructorsPage: React.FC = () => {
             const canEditAvail =
               canManage || (me?.role === 'instructor' && inst.profileId === me.profile.id);
             return (
-              <SurfaceCard key={inst.id} className="p-6 space-y-4">
-                <div className="flex items-start justify-between gap-4">
+              <SurfaceCard key={inst.id} className="p-4 sm:p-6 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4">
                   <div className="flex items-center gap-3.5 min-w-0">
                     <ProfileMonogram
                       name={`${inst.firstName} ${inst.lastName}`}
@@ -293,7 +293,7 @@ export const InstructorsPage: React.FC = () => {
                       size="lg"
                     />
                     <div className="min-w-0">
-                      <h2 className="font-serif text-2xl font-semibold text-[#102B25] truncate">
+                      <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#102B25] truncate">
                         {inst.firstName} {inst.lastName}
                       </h2>
                       <p className="text-xs text-[#465850] mt-0.5 truncate">
@@ -311,9 +311,9 @@ export const InstructorsPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setExportInstructorId(inst.id)}
-                        className="inline-flex items-center gap-1 rounded-md border border-[#173C32]/25 bg-white px-2.5 py-1 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] cursor-pointer whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-1.5 min-h-[38px] rounded-lg border border-[#173C32]/25 bg-white px-3 py-1.5 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] cursor-pointer whitespace-nowrap"
                       >
-                        <Download className="w-3 h-3 text-[#7A5E26]" />
+                        <Download className="w-3.5 h-3.5 text-[#7A5E26]" />
                         <span>Calendario</span>
                       </button>
                     )}
@@ -321,9 +321,9 @@ export const InstructorsPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => openEditModal(inst)}
-                        className="inline-flex items-center gap-1 rounded-md border border-[#173C32]/25 bg-white px-2.5 py-1 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] cursor-pointer whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-1.5 min-h-[38px] rounded-lg border border-[#173C32]/25 bg-white px-3 py-1.5 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] cursor-pointer whitespace-nowrap"
                       >
-                        <Pencil className="w-3 h-3" />
+                        <Pencil className="w-3.5 h-3.5" />
                         <span>Editar</span>
                       </button>
                     )}
@@ -466,21 +466,21 @@ export const InstructorsPage: React.FC = () => {
             <label className="block text-xs font-medium text-[#465850] mb-1">Reseña profesional</label>
             <textarea rows={2} {...form.register('bio')} className="w-full rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F]" />
           </div>
-          <div className="flex justify-end gap-3 pt-4 border-t border-[#173C32]/12">
+          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-4 border-t border-[#173C32]/12">
             <button
               type="button"
               onClick={() => {
                 setModalOpen(false);
                 setEditingInstructorId(null);
               }}
-              className="px-4 py-2 text-sm rounded-md border border-[#252A28]/25 bg-white text-[#252A28] hover:bg-[#EFE9DA]"
+              className="w-full sm:w-auto min-h-[44px] px-4 py-2 text-sm rounded-lg border border-[#252A28]/25 bg-white text-[#252A28] hover:bg-[#EFE9DA]"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={saveMutation.isPending}
-              className="px-5 py-2 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-60"
+              className="w-full sm:w-auto min-h-[44px] px-5 py-2 text-sm font-medium rounded-lg bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-60"
             >
               {saveMutation.isPending
                 ? 'Guardando...'
@@ -512,7 +512,7 @@ export const InstructorsPage: React.FC = () => {
             <label className="block text-xs font-medium text-[#465850] mb-1">Código / Licencia</label>
             <input value={certCode} onChange={(e) => setCertCode(e.target.value)} className="w-full rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F]" />
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-medium text-[#465850] mb-1">Fecha expedición</label>
               <input type="date" value={certIssuedDate} onChange={(e) => setCertIssuedDate(e.target.value)} className="w-full rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F]" />
@@ -522,13 +522,13 @@ export const InstructorsPage: React.FC = () => {
               <input type="date" value={certExpiresDate} onChange={(e) => setCertExpiresDate(e.target.value)} className="w-full rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F]" />
             </div>
           </div>
-          <div className="flex justify-end gap-3 pt-2">
-            <button type="button" onClick={() => setCertInstructorId(null)} className="px-4 py-2 text-sm rounded-md border border-[#252A28]/25 bg-white text-[#252A28] hover:bg-[#EFE9DA]">Cancelar</button>
+          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-2">
+            <button type="button" onClick={() => setCertInstructorId(null)} className="w-full sm:w-auto min-h-[44px] px-4 py-2 text-sm rounded-lg border border-[#252A28]/25 bg-white text-[#252A28] hover:bg-[#EFE9DA]">Cancelar</button>
             <button
               type="button"
               disabled={!certTitle.trim() || !certIssuer.trim() || addCertMutation.isPending}
               onClick={() => addCertMutation.mutate()}
-              className="px-5 py-2 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
+              className="w-full sm:w-auto min-h-[44px] px-5 py-2 text-sm font-medium rounded-lg bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
             >
               {addCertMutation.isPending ? 'Guardando...' : 'Guardar'}
             </button>
@@ -547,9 +547,9 @@ export const InstructorsPage: React.FC = () => {
           {availSlots.map((slot, idx) => (
             <div
               key={slot.dayOfWeek}
-              className="flex flex-wrap items-center justify-between gap-3 py-2 border-b border-[#173C32]/12 text-sm"
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 py-2.5 border-b border-[#173C32]/12 text-sm"
             >
-              <label className="flex items-center gap-2.5 w-32 font-medium text-[#102B25] cursor-pointer">
+              <label className="flex items-center gap-3 min-h-[38px] font-medium text-[#102B25] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={slot.isAvailable}
@@ -558,7 +558,7 @@ export const InstructorsPage: React.FC = () => {
                     next[idx] = { ...slot, isAvailable: e.target.checked };
                     setAvailSlots(next);
                   }}
-                  className="accent-[#173C32]"
+                  className="h-4 w-4 accent-[#173C32]"
                 />
                 <span>{DAY_NAMES[slot.dayOfWeek]}</span>
               </label>
@@ -572,7 +572,7 @@ export const InstructorsPage: React.FC = () => {
                     next[idx] = { ...slot, startTime: e.target.value };
                     setAvailSlots(next);
                   }}
-                  className="rounded-md border border-[#252A28]/25 bg-white px-2.5 py-1.5 text-xs text-[#1B221F] disabled:opacity-40"
+                  className="flex-1 sm:flex-initial min-h-[40px] rounded-lg border border-[#252A28]/25 bg-white px-2.5 py-1.5 text-xs text-[#1B221F] disabled:opacity-40"
                 />
                 <span className="text-xs text-[#465850]">a</span>
                 <input
@@ -584,17 +584,17 @@ export const InstructorsPage: React.FC = () => {
                     next[idx] = { ...slot, endTime: e.target.value };
                     setAvailSlots(next);
                   }}
-                  className="rounded-md border border-[#252A28]/25 bg-white px-2.5 py-1.5 text-xs text-[#1B221F] disabled:opacity-40"
+                  className="flex-1 sm:flex-initial min-h-[40px] rounded-lg border border-[#252A28]/25 bg-white px-2.5 py-1.5 text-xs text-[#1B221F] disabled:opacity-40"
                 />
               </div>
             </div>
           ))}
 
-          <div className="flex justify-end gap-3 pt-4">
+          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-4">
             <button
               type="button"
               onClick={() => setAvailInstructor(null)}
-              className="px-4 py-2 text-sm rounded-md border border-[#252A28]/25 bg-white text-[#252A28] hover:bg-[#EFE9DA]"
+              className="w-full sm:w-auto min-h-[44px] px-4 py-2 text-sm rounded-lg border border-[#252A28]/25 bg-white text-[#252A28] hover:bg-[#EFE9DA]"
             >
               Cancelar
             </button>
@@ -602,7 +602,7 @@ export const InstructorsPage: React.FC = () => {
               type="button"
               disabled={saveAvailabilityMutation.isPending}
               onClick={() => saveAvailabilityMutation.mutate()}
-              className="px-5 py-2 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-60"
+              className="w-full sm:w-auto min-h-[44px] px-5 py-2 text-sm font-medium rounded-lg bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-60"
             >
               {saveAvailabilityMutation.isPending ? 'Guardando...' : 'Guardar horario'}
             </button>

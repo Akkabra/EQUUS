@@ -207,31 +207,33 @@ export const PaymentsPage: React.FC = () => {
         <FeedbackBanner message={(error as Error)?.message || 'Error al cargar los pagos.'} type="error" />
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
         <StatCell label="Total recaudado" value={formatCurrency(totalPaid)} tone="accent" />
         <StatCell
           label="Saldo pendiente / vencido"
           value={formatCurrency(totalPending)}
           tone={totalPending > 0 ? 'alert' : 'default'}
         />
-        <StatCell label="Movimientos registrados" value={allPayments.length} />
+        <div className="col-span-2 sm:col-span-1">
+          <StatCell label="Movimientos registrados" value={allPayments.length} />
+        </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-3">
+      <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
         <div className="relative flex-1 max-w-md">
           <Search className="w-4 h-4 text-[#465850] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Buscar por estudiante, concepto, recibo o referencia..."
-            className="w-full rounded-md border border-[#252A28]/25 bg-white pl-9 pr-3 py-2 text-sm text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
+            placeholder="Buscar por estudiante, concepto, recibo..."
+            className="w-full min-h-[44px] sm:min-h-0 rounded-md border border-[#252A28]/25 bg-white pl-9 pr-3 py-2 text-sm text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
           />
         </div>
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F] focus:outline-none focus:border-[#173C32]"
+          className="min-h-[44px] sm:min-h-0 rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F] focus:outline-none focus:border-[#173C32]"
         >
           <option value="">Todos los estados</option>
           <option value="paid">Pagado</option>
@@ -249,82 +251,77 @@ export const PaymentsPage: React.FC = () => {
           description="Registra un pago o mensualidad para generar su comprobante numerado."
         />
       ) : (
-        <SurfaceCard className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-[#173C32]/14 bg-[#EFE9DA]/45 text-xs text-[#465850]">
-                <th className="py-3.5 px-5 font-medium">Fecha</th>
-                <th className="py-3.5 px-5 font-medium">Estudiante</th>
-                <th className="py-3.5 px-5 font-medium">Concepto</th>
-                <th className="py-3.5 px-5 font-medium">Método</th>
-                <th className="py-3.5 px-5 font-medium text-right">Valor</th>
-                <th className="py-3.5 px-5 font-medium">Estado</th>
-                <th className="py-3.5 px-5 font-medium text-right">Comprobante</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#173C32]/10">
-              {filtered.map((p) => (
-                <tr key={p.id} className="hover:bg-[#EFE9DA]/55 transition-colors">
-                  <td className="py-3.5 px-5 text-xs text-[#465850] tabular-nums whitespace-nowrap">
-                    <p>{formatDate(p.paymentDate)}</p>
-                    {p.dueDate && p.status !== 'paid' && (
-                      <p className="text-[11px] text-[#9E2A2B]">Vence: {formatDate(p.dueDate)}</p>
-                    )}
-                  </td>
-                  <td className="py-3.5 px-5 font-medium text-[#102B25]">{p.studentName}</td>
-                  <td className="py-3.5 px-5 text-xs text-[#252A28]">
-                    <p>{p.concept}</p>
-                    {p.referenceCode && (
-                      <p className="text-[11px] text-[#465850] font-mono">Ref: {p.referenceCode}</p>
-                    )}
-                    {p.proofNotes && (
-                      <p className="text-[11px] text-[#465850]">{p.proofNotes}</p>
-                    )}
-                  </td>
-                  <td className="py-3.5 px-5 text-xs text-[#465850]">
-                    {PAYMENT_METHOD_LABELS[p.paymentMethod] || p.paymentMethod}
-                  </td>
-                  <td className="py-3.5 px-5 text-right tabular-nums font-semibold text-[#102B25]">
+        <SurfaceCard className="overflow-hidden">
+          {/* Mobile Payment Cards */}
+          <div className="md:hidden divide-y divide-[#173C32]/12">
+            {filtered.map((p) => (
+              <div key={p.id} className="p-4 space-y-2.5">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="font-medium text-sm text-[#102B25] truncate">{p.studentName}</p>
+                    <p className="text-xs text-[#252A28] line-clamp-2 mt-0.5">{p.concept}</p>
+                  </div>
+                  <p className="font-serif text-lg font-semibold text-[#173C32] tabular-nums shrink-0 leading-tight">
                     {formatCurrency(p.amountCents)}
-                  </td>
-                  <td className="py-3.5 px-5 text-xs">
-                    {canManage && p.status !== 'paid' ? (
-                      <select
-                        value={p.status}
-                        onChange={(e) => statusMutation.mutate({ id: p.id, status: e.target.value })}
-                        className="rounded border border-[#252A28]/25 bg-white px-2 py-1 text-xs text-[#1B221F] focus:outline-none focus:border-[#173C32]"
-                      >
-                        <option value="pending">Pendiente</option>
-                        <option value="overdue">Vencido</option>
-                        <option value="paid">Aprobar / Pagado</option>
-                        <option value="void">Anulado</option>
-                      </select>
-                    ) : (
-                      <span
-                        className={
-                          p.status === 'paid'
-                            ? 'text-[#173C32] font-medium'
-                            : p.status === 'overdue'
-                              ? 'text-[#9E2A2B] font-medium'
-                              : 'text-[#465850]'
-                        }
-                      >
-                        {PAYMENT_STATUS_LABELS[p.status] || p.status}
-                      </span>
-                    )}
-                  </td>
-                  <td className="py-3.5 px-5 text-right whitespace-nowrap space-x-3">
+                  </p>
+                </div>
+
+                {(p.referenceCode || p.proofNotes) && (
+                  <div className="text-[11px] text-[#465850] space-y-0.5">
+                    {p.referenceCode && <p className="font-mono">Ref: {p.referenceCode}</p>}
+                    {p.proofNotes && <p>{p.proofNotes}</p>}
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#465850] tabular-nums">
+                  <span>
+                    {formatDate(p.paymentDate)} · {PAYMENT_METHOD_LABELS[p.paymentMethod] || p.paymentMethod}
+                  </span>
+                  {p.dueDate && p.status !== 'paid' && (
+                    <span className="text-[11px] text-[#9E2A2B] font-medium">
+                      Vence: {formatDate(p.dueDate)}
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  {canManage && p.status !== 'paid' ? (
+                    <select
+                      value={p.status}
+                      onChange={(e) => statusMutation.mutate({ id: p.id, status: e.target.value })}
+                      className="min-h-[40px] rounded-md border border-[#252A28]/25 bg-white px-2.5 py-1.5 text-xs text-[#1B221F] focus:outline-none focus:border-[#173C32]"
+                    >
+                      <option value="pending">Pendiente</option>
+                      <option value="overdue">Vencido</option>
+                      <option value="paid">Aprobar / Pagado</option>
+                      <option value="void">Anulado</option>
+                    </select>
+                  ) : (
+                    <span
+                      className={`text-xs ${
+                        p.status === 'paid'
+                          ? 'text-[#173C32] font-semibold'
+                          : p.status === 'overdue'
+                            ? 'text-[#9E2A2B] font-semibold'
+                            : 'text-[#465850]'
+                      }`}
+                    >
+                      {PAYMENT_STATUS_LABELS[p.status] || p.status}
+                    </span>
+                  )}
+
+                  <div className="flex flex-wrap items-center gap-2">
                     {(p.proofUrl || (canManage && p.status === 'pending')) && (
                       <button
                         type="button"
                         onClick={() => setInspectPayment(p)}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#7A5E26] hover:text-[#102B25]"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-md border border-[#B89A5A]/50 bg-[#FAF8F3] px-3 py-1.5 min-h-[40px] text-xs font-semibold text-[#7A5E26] active:scale-[0.98]"
                       >
                         <Eye className="w-3.5 h-3.5" />
-                        <span>{p.proofUrl ? 'Ver comprobante' : 'Verificar'}</span>
+                        <span>{p.proofUrl ? 'Comprobante' : 'Verificar'}</span>
                       </button>
                     )}
-                    {p.receiptNumber ? (
+                    {p.receiptNumber && (
                       <button
                         type="button"
                         onClick={() =>
@@ -339,19 +336,123 @@ export const PaymentsPage: React.FC = () => {
                             referenceCode: p.referenceCode,
                           })
                         }
-                        className="inline-flex items-center gap-1 text-xs font-medium text-[#173C32] hover:underline"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-md border border-[#173C32]/25 bg-white px-3 py-1.5 min-h-[40px] text-xs font-medium text-[#173C32] active:scale-[0.98]"
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span className="font-mono">{p.receiptNumber}</span>
                       </button>
-                    ) : !p.proofUrl && !(canManage && p.status === 'pending') ? (
-                      <span className="text-xs text-[#465850]">—</span>
-                    ) : null}
-                  </td>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Payments Table */}
+          <div className="hidden md:block overflow-x-auto">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-[#173C32]/14 bg-[#EFE9DA]/45 text-xs text-[#465850]">
+                  <th className="py-3.5 px-5 font-medium">Fecha</th>
+                  <th className="py-3.5 px-5 font-medium">Estudiante</th>
+                  <th className="py-3.5 px-5 font-medium">Concepto</th>
+                  <th className="py-3.5 px-5 font-medium">Método</th>
+                  <th className="py-3.5 px-5 font-medium text-right">Valor</th>
+                  <th className="py-3.5 px-5 font-medium">Estado</th>
+                  <th className="py-3.5 px-5 font-medium text-right">Comprobante</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-[#173C32]/10">
+                {filtered.map((p) => (
+                  <tr key={p.id} className="hover:bg-[#EFE9DA]/55 transition-colors">
+                    <td className="py-3.5 px-5 text-xs text-[#465850] tabular-nums whitespace-nowrap">
+                      <p>{formatDate(p.paymentDate)}</p>
+                      {p.dueDate && p.status !== 'paid' && (
+                        <p className="text-[11px] text-[#9E2A2B]">Vence: {formatDate(p.dueDate)}</p>
+                      )}
+                    </td>
+                    <td className="py-3.5 px-5 font-medium text-[#102B25]">{p.studentName}</td>
+                    <td className="py-3.5 px-5 text-xs text-[#252A28]">
+                      <p>{p.concept}</p>
+                      {p.referenceCode && (
+                        <p className="text-[11px] text-[#465850] font-mono">Ref: {p.referenceCode}</p>
+                      )}
+                      {p.proofNotes && (
+                        <p className="text-[11px] text-[#465850]">{p.proofNotes}</p>
+                      )}
+                    </td>
+                    <td className="py-3.5 px-5 text-xs text-[#465850]">
+                      {PAYMENT_METHOD_LABELS[p.paymentMethod] || p.paymentMethod}
+                    </td>
+                    <td className="py-3.5 px-5 text-right tabular-nums font-semibold text-[#102B25]">
+                      {formatCurrency(p.amountCents)}
+                    </td>
+                    <td className="py-3.5 px-5 text-xs">
+                      {canManage && p.status !== 'paid' ? (
+                        <select
+                          value={p.status}
+                          onChange={(e) => statusMutation.mutate({ id: p.id, status: e.target.value })}
+                          className="rounded border border-[#252A28]/25 bg-white px-2 py-1 text-xs text-[#1B221F] focus:outline-none focus:border-[#173C32]"
+                        >
+                          <option value="pending">Pendiente</option>
+                          <option value="overdue">Vencido</option>
+                          <option value="paid">Aprobar / Pagado</option>
+                          <option value="void">Anulado</option>
+                        </select>
+                      ) : (
+                        <span
+                          className={
+                            p.status === 'paid'
+                              ? 'text-[#173C32] font-medium'
+                              : p.status === 'overdue'
+                                ? 'text-[#9E2A2B] font-medium'
+                                : 'text-[#465850]'
+                          }
+                        >
+                          {PAYMENT_STATUS_LABELS[p.status] || p.status}
+                        </span>
+                      )}
+                    </td>
+                    <td className="py-3.5 px-5 text-right whitespace-nowrap space-x-3">
+                      {(p.proofUrl || (canManage && p.status === 'pending')) && (
+                        <button
+                          type="button"
+                          onClick={() => setInspectPayment(p)}
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#7A5E26] hover:text-[#102B25]"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>{p.proofUrl ? 'Ver comprobante' : 'Verificar'}</span>
+                        </button>
+                      )}
+                      {p.receiptNumber ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            generatePaymentReceiptPDF({
+                              schoolName: me?.school.name || 'EQUUS',
+                              receiptNumber: p.receiptNumber!,
+                              studentName: p.studentName,
+                              concept: p.concept,
+                              amountCents: p.amountCents,
+                              paymentDate: p.paymentDate,
+                              paymentMethod: p.paymentMethod,
+                              referenceCode: p.referenceCode,
+                            })
+                          }
+                          className="inline-flex items-center gap-1 text-xs font-medium text-[#173C32] hover:underline"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                          <span className="font-mono">{p.receiptNumber}</span>
+                        </button>
+                      ) : !p.proofUrl && !(canManage && p.status === 'pending') ? (
+                        <span className="text-xs text-[#465850]">—</span>
+                      ) : null}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </SurfaceCard>
       )}
 
@@ -474,13 +575,19 @@ export const PaymentsPage: React.FC = () => {
               className="w-full rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
             />
           </div>
-          <div className="flex justify-end gap-3 pt-2">
-            <button type="button" onClick={() => setModalOpen(false)} className="px-4 py-2 text-sm rounded-md border border-[#173C32]/25 bg-white text-[#102B25] hover:bg-[#EFE9DA]">Cancelar</button>
+          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-2">
+            <button
+              type="button"
+              onClick={() => setModalOpen(false)}
+              className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 text-sm rounded-md border border-[#173C32]/25 bg-white text-[#102B25] hover:bg-[#EFE9DA]"
+            >
+              Cancelar
+            </button>
             <button
               type="button"
               disabled={!form.studentId || Number(form.amountCop) <= 0 || !form.concept.trim() || createMutation.isPending}
               onClick={() => createMutation.mutate()}
-              className="px-5 py-2 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
+              className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
             >
               {createMutation.isPending ? 'Guardando...' : 'Guardar movimiento'}
             </button>
@@ -540,14 +647,14 @@ export const PaymentsPage: React.FC = () => {
             )}
 
             {canManage && inspectPayment.status !== 'paid' && (
-              <div className="flex flex-col sm:flex-row justify-end gap-2.5 pt-2">
+              <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 pt-2">
                 <button
                   type="button"
                   disabled={statusMutation.isPending}
                   onClick={() =>
                     statusMutation.mutate({ id: inspectPayment.id, status: 'void' })
                   }
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-medium rounded-md border border-[#9E2A2B]/35 bg-white text-[#9E2A2B] hover:bg-[#9E2A2B]/8 disabled:opacity-50"
+                  className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-medium rounded-md border border-[#9E2A2B]/35 bg-white text-[#9E2A2B] hover:bg-[#9E2A2B]/8 disabled:opacity-50"
                 >
                   <XCircle className="w-4 h-4" />
                   <span>Rechazar</span>
@@ -558,7 +665,7 @@ export const PaymentsPage: React.FC = () => {
                   onClick={() =>
                     statusMutation.mutate({ id: inspectPayment.id, status: 'paid' })
                   }
-                  className="inline-flex items-center justify-center gap-1.5 px-5 py-2 text-xs font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
+                  className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-5 py-2.5 text-xs font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
                 >
                   <CheckCircle2 className="w-4 h-4 text-[#D4B46A]" />
                   <span>

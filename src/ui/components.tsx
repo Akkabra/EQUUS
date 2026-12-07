@@ -346,12 +346,15 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     const checkId = id || autoId;
 
     return (
-      <label htmlFor={checkId} className={`flex items-start gap-2.5 cursor-pointer select-none ${className}`}>
+      <label
+        htmlFor={checkId}
+        className={`flex items-start gap-3 py-1 min-h-[40px] cursor-pointer select-none ${className}`}
+      >
         <input
           ref={ref}
           id={checkId}
           type="checkbox"
-          className="mt-0.5 h-4 w-4 rounded border-[#252A28]/30 text-[#173C32] accent-[#173C32] focus:ring-[#173C32]"
+          className="mt-0.5 h-5 w-5 sm:h-4 sm:w-4 shrink-0 rounded border-[#252A28]/30 text-[#173C32] accent-[#173C32] focus:ring-[#173C32]"
           {...props}
         />
         <span className="leading-snug">
@@ -388,8 +391,8 @@ const CARD_VARIANTS: Record<CardVariant, string> = {
 const CARD_PADDINGS: Record<CardPadding, string> = {
   none: '',
   sm: 'p-4',
-  md: 'p-5 sm:p-6',
-  lg: 'p-6 sm:p-8',
+  md: 'p-4 sm:p-6',
+  lg: 'p-5 sm:p-8',
 };
 
 export const Card = forwardRef<HTMLDivElement, CardProps>(
@@ -412,10 +415,10 @@ export const CardHeader: React.FC<{
   className?: string;
 }> = ({ title, subtitle, action, className = '' }) => (
   <div
-    className={`px-6 py-4 border-b border-[#173C32]/14 flex items-center justify-between gap-4 ${className}`}
+    className={`px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#173C32]/14 flex flex-wrap items-center justify-between gap-3 ${className}`}
   >
-    <div className="min-w-0">
-      <h2 className="font-serif text-xl font-semibold text-[#102B25] leading-snug truncate">
+    <div className="min-w-0 flex-1">
+      <h2 className="font-serif text-lg sm:text-xl font-semibold text-[#102B25] leading-snug truncate">
         {title}
       </h2>
       {subtitle && <p className="mt-0.5 font-sans text-xs text-[#465850]">{subtitle}</p>}
@@ -427,14 +430,14 @@ export const CardHeader: React.FC<{
 export const CardContent: React.FC<{
   children: React.ReactNode;
   className?: string;
-}> = ({ children, className = '' }) => <div className={`p-6 ${className}`}>{children}</div>;
+}> = ({ children, className = '' }) => <div className={`p-4 sm:p-6 ${className}`}>{children}</div>;
 
 export const CardFooter: React.FC<{
   children: React.ReactNode;
   className?: string;
 }> = ({ children, className = '' }) => (
   <div
-    className={`px-6 py-4 border-t border-[#173C32]/14 flex items-center justify-end gap-3 ${className}`}
+    className={`px-4 sm:px-6 py-3.5 sm:py-4 border-t border-[#173C32]/14 flex flex-wrap items-center justify-end gap-2.5 sm:gap-3 ${className}`}
   >
     {children}
   </div>
@@ -453,7 +456,7 @@ export const MetricCard: React.FC<{
     padding="md"
     className={`transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-12px_rgba(16,43,37,0.16)] ${className}`}
   >
-    <div className="flex items-center justify-between gap-3">
+    <div className="flex items-center justify-between gap-2 sm:gap-3">
       <p className="font-sans text-xs font-medium text-[#465850]">{label}</p>
       {icon && (
         <span className="w-8 h-8 rounded-lg bg-[#EFE9DA] text-[#7A5E26] flex items-center justify-center shrink-0">
@@ -462,7 +465,7 @@ export const MetricCard: React.FC<{
       )}
     </div>
     <p
-      className={`mt-2.5 font-serif text-3xl font-semibold tabular-nums tracking-tight ${
+      className={`mt-2 sm:mt-2.5 font-serif text-2xl sm:text-3xl font-semibold tabular-nums tracking-tight ${
         tone === 'alert'
           ? 'text-[#9E2A2B]'
           : tone === 'accent'
@@ -472,7 +475,7 @@ export const MetricCard: React.FC<{
     >
       {value}
     </p>
-    {hint && <p className="mt-1.5 font-sans text-xs text-[#465850] tabular-nums">{hint}</p>}
+    {hint && <p className="mt-1 sm:mt-1.5 font-sans text-xs text-[#465850] tabular-nums">{hint}</p>}
   </Card>
 );
 
@@ -483,15 +486,15 @@ export const SectionHeading: React.FC<{
   className?: string;
 }> = ({ title, subtitle, action, className = '' }) => (
   <div
-    className={`flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[#173C32]/15 ${className}`}
+    className={`flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 pb-4 sm:pb-5 border-b border-[#173C32]/15 ${className}`}
   >
-    <div>
-      <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#102B25] text-balance">
+    <div className="min-w-0">
+      <h1 className="font-serif text-2xl sm:text-4xl font-semibold tracking-tight text-[#102B25] text-balance leading-tight">
         {title}
       </h1>
-      {subtitle && <p className="mt-1.5 font-sans text-sm text-[#465850] max-w-2xl">{subtitle}</p>}
+      {subtitle && <p className="mt-1 sm:mt-1.5 font-sans text-xs sm:text-sm text-[#465850] max-w-2xl leading-relaxed">{subtitle}</p>}
     </div>
-    {action && <div className="flex items-center gap-2.5 shrink-0">{action}</div>}
+    {action && <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">{action}</div>}
   </div>
 );
 

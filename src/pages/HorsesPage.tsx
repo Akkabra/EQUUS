@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ExternalLink, FileText, Pencil, Plus, Search } from 'lucide-react';
+import { ArrowLeft, ExternalLink, FileText, Pencil, Plus, Search } from 'lucide-react';
 import { apiRequest } from '../lib/api.ts';
 import { useAuth } from '../context/AuthContext.tsx';
 import {
@@ -357,21 +357,21 @@ export const HorsesPage: React.FC = () => {
         <FeedbackBanner message={(error as Error)?.message || 'Error al cargar caballos.'} type="error" />
       )}
 
-      <div className="flex flex-col sm:flex-row gap-3">
+      <div className={`flex-col sm:flex-row gap-2.5 sm:gap-3 ${selectedId ? 'hidden lg:flex' : 'flex'}`}>
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-[#465850] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#465850] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Buscar por nombre, raza o código..."
-            className="w-full rounded-md border border-[#252A28]/25 bg-white pl-9 pr-3 py-2 text-sm text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
+            className="w-full min-h-[44px] rounded-lg border border-[#252A28]/25 bg-white pl-9 pr-3 py-2 text-sm text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
           />
         </div>
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F] focus:outline-none focus:border-[#173C32]"
+          className="min-h-[44px] rounded-lg border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F] focus:outline-none focus:border-[#173C32]"
         >
           <option value="">Todos los estados</option>
           <option value="available">Disponible</option>
@@ -382,7 +382,7 @@ export const HorsesPage: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className={selectedId ? 'lg:col-span-5' : 'lg:col-span-12'}>
+        <div className={selectedId ? 'hidden lg:block lg:col-span-5' : 'lg:col-span-12'}>
           {isLoading ? (
             <SkeletonRows rows={5} />
           ) : horses.length === 0 ? (
@@ -439,37 +439,45 @@ export const HorsesPage: React.FC = () => {
         </div>
 
         {selectedId && (
-          <SurfaceCard className="lg:col-span-7 p-6 space-y-6">
+          <SurfaceCard className="lg:col-span-7 p-4 sm:p-6 space-y-6">
+            <button
+              type="button"
+              onClick={() => setSearchParams({})}
+              className="lg:hidden inline-flex items-center gap-2 min-h-[42px] px-3 -ml-1 rounded-lg text-xs font-semibold text-[#173C32] bg-[#EFE9DA]/80 hover:bg-[#EFE9DA] transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Volver a caballos</span>
+            </button>
             {detailLoading || !detail ? (
               <SkeletonRows rows={4} />
             ) : (
               <>
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#173C32]/14 pb-5">
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
                     <ProfileMonogram name={detail.horse.name} photoUrl={detail.horse.photoUrl} size="lg" />
-                    <div>
-                      <h2 className="font-serif text-2xl font-semibold text-[#102B25]">
+                    <div className="min-w-0">
+                      <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#102B25] truncate">
                         {detail.horse.name}
                       </h2>
-                      <p className="text-xs text-[#465850] mt-1">
+                      <p className="text-xs text-[#465850] mt-1 leading-relaxed">
                         {detail.horse.breed} · {detail.horse.sex} · Capa {detail.horse.coatColor || 'N/D'} · Máx.{' '}
                         {detail.horse.maxDailyHours}h/día
                       </p>
                       {detail.horse.microchip && (
-                        <p className="text-xs text-[#465850] font-mono mt-0.5">
+                        <p className="text-xs text-[#465850] font-mono mt-0.5 truncate">
                           Microchip: {detail.horse.microchip}
                         </p>
                       )}
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
                     {canManage && (
                       <>
                         <button
                           type="button"
                           onClick={() => openEditModal(detail.horse)}
-                          className="inline-flex items-center gap-1 rounded-md border border-[#173C32]/25 bg-white px-2.5 py-1.5 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] whitespace-nowrap"
+                          className="inline-flex items-center justify-center gap-1.5 min-h-[40px] rounded-lg border border-[#173C32]/25 bg-white px-3 py-1.5 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] whitespace-nowrap"
                         >
                           <Pencil className="w-3.5 h-3.5" />
                           <span>Editar</span>
@@ -479,7 +487,7 @@ export const HorsesPage: React.FC = () => {
                           onChange={(e) =>
                             statusMutation.mutate({ id: detail.horse.id, status: e.target.value })
                           }
-                          className="rounded-md border border-[#252A28]/25 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1B221F]"
+                          className="min-h-[40px] rounded-lg border border-[#252A28]/25 bg-white px-3 py-1.5 text-xs font-medium text-[#1B221F]"
                         >
                           <option value="available">Disponible</option>
                           <option value="resting">En descanso</option>
@@ -491,7 +499,7 @@ export const HorsesPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setSearchParams({})}
-                      className="text-xs text-[#465850] hover:text-[#102B25] ml-1"
+                      className="hidden lg:inline-flex items-center min-h-[40px] px-2 text-xs text-[#465850] hover:text-[#102B25] ml-1"
                     >
                       Cerrar
                     </button>
@@ -504,7 +512,7 @@ export const HorsesPage: React.FC = () => {
 
                 {/* Administrative Health Records */}
                 <div className="pt-4 border-t border-[#173C32]/14 space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                     <div>
                       <h3 className="text-sm font-semibold text-[#102B25]">
                         Historial administrativo de salud
@@ -517,7 +525,7 @@ export const HorsesPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setHealthOpen(true)}
-                        className="rounded-md border border-[#173C32]/30 bg-white px-3 py-1.5 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA]"
+                        className="self-start sm:self-auto min-h-[40px] rounded-lg border border-[#173C32]/30 bg-white px-3 py-1.5 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] whitespace-nowrap"
                       >
                         Agregar registro
                       </button>
@@ -655,12 +663,12 @@ export const HorsesPage: React.FC = () => {
                         value={docTitle}
                         onChange={(e) => setDocTitle(e.target.value)}
                         placeholder="Título documento"
-                        className="rounded-md border border-[#252A28]/25 bg-white px-2.5 py-1.5 text-xs text-[#1B221F] placeholder:text-[#55665E]"
+                        className="min-h-[42px] rounded-lg border border-[#252A28]/25 bg-white px-3 py-2 text-xs text-[#1B221F] placeholder:text-[#55665E]"
                       />
                       <select
                         value={docType}
                         onChange={(e) => setDocType(e.target.value)}
-                        className="rounded-md border border-[#252A28]/25 bg-white px-2.5 py-1.5 text-xs text-[#1B221F]"
+                        className="min-h-[42px] rounded-lg border border-[#252A28]/25 bg-white px-3 py-2 text-xs text-[#1B221F]"
                       >
                         {HORSE_DOC_TYPES.map((t) => (
                           <option key={t} value={t}>
@@ -673,13 +681,13 @@ export const HorsesPage: React.FC = () => {
                         value={docUrl}
                         onChange={(e) => setDocUrl(e.target.value)}
                         placeholder="https://... archivo"
-                        className="rounded-md border border-[#252A28]/25 bg-white px-2.5 py-1.5 text-xs text-[#1B221F] placeholder:text-[#55665E]"
+                        className="min-h-[42px] rounded-lg border border-[#252A28]/25 bg-white px-3 py-2 text-xs text-[#1B221F] placeholder:text-[#55665E]"
                       />
                       <button
                         type="button"
                         disabled={!docTitle.trim() || !docUrl.trim() || addDocMutation.isPending}
                         onClick={() => addDocMutation.mutate()}
-                        className="rounded-md border border-[#173C32]/30 bg-white px-3 py-1.5 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] disabled:opacity-50 whitespace-nowrap"
+                        className="min-h-[42px] rounded-lg border border-[#173C32]/30 bg-white px-3 py-2 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] disabled:opacity-50 whitespace-nowrap"
                       >
                         {addDocMutation.isPending ? 'Guardando...' : 'Agregar doc.'}
                       </button>
@@ -817,21 +825,21 @@ export const HorsesPage: React.FC = () => {
             <label className="block text-xs font-medium text-[#465850] mb-1">Observaciones</label>
             <textarea rows={2} {...form.register('observations')} className="w-full rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F]" />
           </div>
-          <div className="flex justify-end gap-3 pt-4 border-t border-[#173C32]/14">
+          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-4 border-t border-[#173C32]/14">
             <button
               type="button"
               onClick={() => {
                 setModalOpen(false);
                 setEditingHorseId(null);
               }}
-              className="px-4 py-2 text-sm rounded-md border border-[#252A28]/25 bg-white text-[#252A28] hover:bg-[#EFE9DA]"
+              className="w-full sm:w-auto min-h-[44px] px-4 py-2 text-sm rounded-lg border border-[#252A28]/25 bg-white text-[#252A28] hover:bg-[#EFE9DA]"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={saveMutation.isPending}
-              className="px-5 py-2 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-60"
+              className="w-full sm:w-auto min-h-[44px] px-5 py-2 text-sm font-medium rounded-lg bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-60"
             >
               {saveMutation.isPending
                 ? 'Guardando...'
@@ -917,13 +925,13 @@ export const HorsesPage: React.FC = () => {
               className="w-full rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F]"
             />
           </div>
-          <div className="flex justify-end gap-3 pt-2">
-            <button type="button" onClick={() => setHealthOpen(false)} className="px-4 py-2 text-sm rounded-md border border-[#252A28]/25 bg-white text-[#252A28] hover:bg-[#EFE9DA]">Cancelar</button>
+          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-2">
+            <button type="button" onClick={() => setHealthOpen(false)} className="w-full sm:w-auto min-h-[44px] px-4 py-2 text-sm rounded-lg border border-[#252A28]/25 bg-white text-[#252A28] hover:bg-[#EFE9DA]">Cancelar</button>
             <button
               type="button"
               disabled={!healthForm.title.trim() || addHealthMutation.isPending}
               onClick={() => addHealthMutation.mutate()}
-              className="px-5 py-2 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
+              className="w-full sm:w-auto min-h-[44px] px-5 py-2 text-sm font-medium rounded-lg bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
             >
               {addHealthMutation.isPending ? 'Guardando...' : 'Guardar registro'}
             </button>
@@ -951,7 +959,7 @@ export const HorsesPage: React.FC = () => {
               className="w-full rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F]"
             />
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-medium text-[#465850] mb-1">Peso máximo jinete (kg)</label>
               <input
@@ -970,13 +978,13 @@ export const HorsesPage: React.FC = () => {
               />
             </div>
           </div>
-          <div className="flex justify-end gap-3 pt-2">
-            <button type="button" onClick={() => setRestrictionOpen(false)} className="px-4 py-2 text-sm rounded-md border border-[#252A28]/25 bg-white text-[#252A28] hover:bg-[#EFE9DA]">Cancelar</button>
+          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-2">
+            <button type="button" onClick={() => setRestrictionOpen(false)} className="w-full sm:w-auto min-h-[44px] px-4 py-2 text-sm rounded-lg border border-[#252A28]/25 bg-white text-[#252A28] hover:bg-[#EFE9DA]">Cancelar</button>
             <button
               type="button"
               disabled={!restrictionForm.description.trim() || addRestrictionMutation.isPending}
               onClick={() => addRestrictionMutation.mutate()}
-              className="px-5 py-2 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
+              className="w-full sm:w-auto min-h-[44px] px-5 py-2 text-sm font-medium rounded-lg bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
             >
               {addRestrictionMutation.isPending ? 'Guardando...' : 'Guardar restricción'}
             </button>
