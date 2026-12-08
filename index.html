@@ -19,6 +19,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      window.__equusInstallPrompt = null;
+      window.__equusAppInstalled = false;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.__equusInstallPrompt = e;
+        window.dispatchEvent(new CustomEvent('equus:install-prompt-ready'));
+      });
+      window.addEventListener('appinstalled', function () {
+        window.__equusInstallPrompt = null;
+        window.__equusAppInstalled = true;
+        window.dispatchEvent(new CustomEvent('equus:app-installed'));
+      });
+    </script>
   </head>
   <body class="bg-[#F4F0E6] text-[#252A28] antialiased selection:bg-[#173C32] selection:text-[#FAF8F3]">
     <div id="root"></div>
