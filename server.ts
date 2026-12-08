@@ -50,6 +50,23 @@ app.use('/api', (_req, res) => {
   res.status(404).json({ error: 'Ruta de API no encontrada.' });
 });
 
+app.use(
+  '/api',
+  (
+    err: unknown,
+    _req: express.Request,
+    res: express.Response,
+    _next: express.NextFunction
+  ) => {
+    console.error('Unhandled /api error:', err);
+    const msg =
+      err instanceof Error && typeof err.message === 'string' && err.message.trim()
+        ? err.message
+        : 'Error interno del servidor.';
+    res.status(500).json({ error: msg });
+  }
+);
+
 async function startServer() {
   const httpServer = http.createServer(app);
 
