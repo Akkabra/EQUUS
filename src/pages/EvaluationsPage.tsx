@@ -251,7 +251,7 @@ export const EvaluationsPage: React.FC = () => {
         title="Evaluaciones y Progreso"
         subtitle="Rúbricas técnicas personalizables, niveles formativos y evolución histórica del jinete."
         action={
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             {isAdmin && (
               <button
                 type="button"
@@ -268,7 +268,7 @@ export const EvaluationsPage: React.FC = () => {
                   });
                   setTemplateModal(true);
                 }}
-                className="inline-flex items-center gap-2 rounded-md border border-[#173C32]/25 bg-white px-4 py-2.5 text-sm font-medium text-[#102B25] hover:bg-[#EFE9DA] whitespace-nowrap transition-colors"
+                className="flex-1 sm:flex-initial min-h-[42px] inline-flex items-center justify-center gap-2 rounded-md border border-[#173C32]/25 bg-white px-4 py-2 text-sm font-medium text-[#102B25] hover:bg-[#EFE9DA] whitespace-nowrap transition-colors"
               >
                 <Plus className="w-4 h-4 text-[#7A5E26]" />
                 <span>Nueva rúbrica</span>
@@ -292,7 +292,7 @@ export const EvaluationsPage: React.FC = () => {
                   });
                   setEvalModal(true);
                 }}
-                className="inline-flex items-center gap-2 rounded-md bg-[#173C32] px-4 py-2.5 text-sm font-medium text-[#FAF8F3] hover:bg-[#102B25] whitespace-nowrap transition-colors"
+                className="flex-1 sm:flex-initial min-h-[42px] inline-flex items-center justify-center gap-2 rounded-md bg-[#173C32] px-4 py-2 text-sm font-medium text-[#FAF8F3] hover:bg-[#102B25] whitespace-nowrap transition-colors"
               >
                 <Plus className="w-4 h-4 text-[#D4B46A]" />
                 <span>Nueva evaluación</span>
@@ -321,13 +321,13 @@ export const EvaluationsPage: React.FC = () => {
         />
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         {isAdmin && (
-          <div className="flex gap-1 p-1 rounded-md border border-[#173C32]/15 bg-[#EFE9DA]/80">
+          <div className="flex flex-nowrap overflow-x-auto max-w-full equus-scrollbar-none gap-1 p-1 rounded-md border border-[#173C32]/15 bg-[#EFE9DA]/80 w-full sm:w-fit">
             <button
               type="button"
               onClick={() => setTab('evaluations')}
-              className={`px-3 py-1.5 text-xs font-medium rounded whitespace-nowrap transition-colors ${
+              className={`flex-1 sm:flex-initial px-3 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-medium rounded whitespace-nowrap transition-colors ${
                 tab === 'evaluations' ? 'bg-[#173C32] text-[#FAF8F3]' : 'text-[#465850] hover:text-[#102B25]'
               }`}
             >
@@ -336,7 +336,7 @@ export const EvaluationsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setTab('templates')}
-              className={`px-3 py-1.5 text-xs font-medium rounded whitespace-nowrap transition-colors ${
+              className={`flex-1 sm:flex-initial px-3 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-medium rounded whitespace-nowrap transition-colors ${
                 tab === 'templates' ? 'bg-[#173C32] text-[#FAF8F3]' : 'text-[#465850] hover:text-[#102B25]'
               }`}
             >
@@ -349,7 +349,7 @@ export const EvaluationsPage: React.FC = () => {
           <select
             value={selectedStudentId}
             onChange={(e) => setSelectedStudentId(e.target.value)}
-            className="rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F] focus:outline-none focus:border-[#173C32]"
+            className="w-full sm:w-auto min-h-[44px] sm:min-h-0 rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F] focus:outline-none focus:border-[#173C32]"
           >
             <option value="">Todos los estudiantes</option>
             {studentsData?.students.map((s) => (
@@ -364,8 +364,8 @@ export const EvaluationsPage: React.FC = () => {
       {tab === 'evaluations' ? (
         <>
           {progressSeries.length > 0 && (
-            <SurfaceCard className="p-6">
-              <h2 className="font-serif text-xl font-semibold text-[#102B25]">
+            <SurfaceCard className="p-4 sm:p-6">
+              <h2 className="font-serif text-lg sm:text-xl font-semibold text-[#102B25]">
                 Evolución de desempeño (escala /10)
               </h2>
               <p className="text-xs text-[#465850] mb-4">
@@ -413,10 +413,10 @@ export const EvaluationsPage: React.FC = () => {
           ) : (
             <div className="space-y-4">
               {filteredEvals.map((ev) => (
-                <SurfaceCard key={ev.id} className="p-6 space-y-4">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#173C32]/12 pb-4">
+                <SurfaceCard key={ev.id} className="p-4 sm:p-6 space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#173C32]/12 pb-3 sm:pb-4">
                     <div>
-                      <h3 className="font-serif text-2xl font-semibold text-[#102B25]">
+                      <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#102B25]">
                         {ev.studentName}
                       </h3>
                       <p className="text-xs text-[#465850] mt-0.5">
@@ -466,10 +466,10 @@ export const EvaluationsPage: React.FC = () => {
             />
           ) : (
             templates.map((tpl) => (
-              <SurfaceCard key={tpl.id} className="p-6 space-y-4">
+              <SurfaceCard key={tpl.id} className="p-4 sm:p-6 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#173C32]/12 pb-3">
                   <div>
-                    <h3 className="font-serif text-2xl font-semibold text-[#102B25]">{tpl.name}</h3>
+                    <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#102B25]">{tpl.name}</h3>
                     <p className="text-xs text-[#465850] mt-0.5">
                       Nivel objetivo: {tpl.level} · {tpl.active !== false ? 'Activa' : 'Inactiva'} ·{' '}
                       {tpl.criteria.length} criterios
@@ -484,7 +484,7 @@ export const EvaluationsPage: React.FC = () => {
                     onClick={() =>
                       toggleTemplateMutation.mutate({ id: tpl.id, active: tpl.active === false })
                     }
-                    className="rounded-md border border-[#173C32]/25 bg-white px-3 py-1.5 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] whitespace-nowrap self-start sm:self-center"
+                    className="min-h-[40px] sm:min-h-0 rounded-md border border-[#173C32]/25 bg-white px-3.5 py-2 sm:py-1.5 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] whitespace-nowrap self-start sm:self-center"
                   >
                     {tpl.active !== false ? 'Desactivar' : 'Activar'}
                   </button>
@@ -639,13 +639,14 @@ export const EvaluationsPage: React.FC = () => {
                     ))}
                   </select>
                 </div>
-                <div className="flex items-end pb-2">
-                  <label className="flex items-center gap-2 text-xs text-[#252A28]">
+                <div className="flex items-end pb-1">
+                  <label className="flex items-center gap-2.5 text-xs text-[#252A28] min-h-[40px] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={form.promoteStudentLevel}
                       disabled={!form.recommendedLevel}
                       onChange={(e) => setForm({ ...form, promoteStudentLevel: e.target.checked })}
+                      className="h-4 w-4 accent-[#173C32]"
                     />
                     <span>Actualizar nivel del estudiante al nivel recomendado</span>
                   </label>
@@ -662,11 +663,11 @@ export const EvaluationsPage: React.FC = () => {
                 />
               </div>
 
-              <div className="flex justify-end gap-3 pt-2">
+              <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => setEvalModal(false)}
-                  className="px-4 py-2 text-sm rounded-md border border-[#173C32]/25 bg-white text-[#102B25] hover:bg-[#EFE9DA]"
+                  className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 text-sm rounded-md border border-[#173C32]/25 bg-white text-[#102B25] hover:bg-[#EFE9DA]"
                 >
                   Cancelar
                 </button>
@@ -679,7 +680,7 @@ export const EvaluationsPage: React.FC = () => {
                     createMutation.isPending
                   }
                   onClick={() => createMutation.mutate()}
-                  className="px-5 py-2 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50 whitespace-nowrap"
+                  className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50 whitespace-nowrap"
                 >
                   {createMutation.isPending ? 'Guardando...' : 'Guardar evaluación'}
                 </button>
@@ -755,7 +756,10 @@ export const EvaluationsPage: React.FC = () => {
             </div>
 
             {templateForm.criteria.map((crit, idx) => (
-              <div key={idx} className="grid grid-cols-12 gap-2 items-center">
+              <div
+                key={idx}
+                className="rounded-lg border border-[#173C32]/12 bg-[#EFE9DA]/35 sm:bg-transparent sm:border-0 p-2.5 sm:p-0 grid grid-cols-12 gap-2 items-center"
+              >
                 <input
                   value={crit.name}
                   onChange={(e) => {
@@ -764,7 +768,7 @@ export const EvaluationsPage: React.FC = () => {
                     setTemplateForm({ ...templateForm, criteria: next });
                   }}
                   placeholder="Criterio *"
-                  className="col-span-5 rounded-md border border-[#252A28]/25 bg-white px-2.5 py-1.5 text-xs text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
+                  className="col-span-12 sm:col-span-5 min-h-[40px] sm:min-h-0 rounded-md border border-[#252A28]/25 bg-white px-2.5 py-2 sm:py-1.5 text-xs text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
                 />
                 <input
                   value={crit.category}
@@ -774,7 +778,7 @@ export const EvaluationsPage: React.FC = () => {
                     setTemplateForm({ ...templateForm, criteria: next });
                   }}
                   placeholder="Categoría *"
-                  className="col-span-3 rounded-md border border-[#252A28]/25 bg-white px-2.5 py-1.5 text-xs text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
+                  className="col-span-5 sm:col-span-3 min-h-[40px] sm:min-h-0 rounded-md border border-[#252A28]/25 bg-white px-2.5 py-2 sm:py-1.5 text-xs text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
                 />
                 <input
                   type="number"
@@ -787,7 +791,7 @@ export const EvaluationsPage: React.FC = () => {
                     setTemplateForm({ ...templateForm, criteria: next });
                   }}
                   title="Puntaje máximo"
-                  className="col-span-2 rounded-md border border-[#252A28]/25 bg-white px-2 py-1.5 text-xs text-center text-[#1B221F] tabular-nums focus:outline-none focus:border-[#173C32]"
+                  className="col-span-3 sm:col-span-2 min-h-[40px] sm:min-h-0 rounded-md border border-[#252A28]/25 bg-white px-2 py-2 sm:py-1.5 text-xs text-center text-[#1B221F] tabular-nums focus:outline-none focus:border-[#173C32]"
                 />
                 <input
                   type="number"
@@ -801,7 +805,7 @@ export const EvaluationsPage: React.FC = () => {
                     setTemplateForm({ ...templateForm, criteria: next });
                   }}
                   title="Peso"
-                  className="col-span-1 rounded-md border border-[#252A28]/25 bg-white px-1.5 py-1.5 text-xs text-center text-[#1B221F] tabular-nums focus:outline-none focus:border-[#173C32]"
+                  className="col-span-3 sm:col-span-1 min-h-[40px] sm:min-h-0 rounded-md border border-[#252A28]/25 bg-white px-1.5 py-2 sm:py-1.5 text-xs text-center text-[#1B221F] tabular-nums focus:outline-none focus:border-[#173C32]"
                 />
                 <button
                   type="button"
@@ -812,20 +816,20 @@ export const EvaluationsPage: React.FC = () => {
                       criteria: templateForm.criteria.filter((_, i) => i !== idx),
                     });
                   }}
-                  className="col-span-1 flex justify-center text-[#9E2A2B] disabled:opacity-30"
+                  className="col-span-1 min-h-[40px] sm:min-h-0 flex items-center justify-center text-[#9E2A2B] disabled:opacity-30"
                   title="Eliminar criterio"
                 >
-                  <Trash2 className="w-3.5 h-3.5" />
+                  <Trash2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                 </button>
               </div>
             ))}
           </div>
 
-          <div className="flex justify-end gap-3 pt-2">
+          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-2">
             <button
               type="button"
               onClick={() => setTemplateModal(false)}
-              className="px-4 py-2 text-sm rounded-md border border-[#173C32]/25 bg-white text-[#102B25] hover:bg-[#EFE9DA]"
+              className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 text-sm rounded-md border border-[#173C32]/25 bg-white text-[#102B25] hover:bg-[#EFE9DA]"
             >
               Cancelar
             </button>
@@ -833,7 +837,7 @@ export const EvaluationsPage: React.FC = () => {
               type="button"
               disabled={!canSubmitTemplate || createTemplateMutation.isPending}
               onClick={() => createTemplateMutation.mutate()}
-              className="px-5 py-2 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50 whitespace-nowrap"
+              className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50 whitespace-nowrap"
             >
               {createTemplateMutation.isPending ? 'Guardando...' : 'Guardar rúbrica'}
             </button>

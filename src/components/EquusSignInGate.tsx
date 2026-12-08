@@ -28,6 +28,8 @@ const GoogleMark: React.FC = () => (
 export const EquusSignInGate: React.FC = () => {
   const { signInWithGoogle, meError } = useAuth();
   const [signingIn, setSigningIn] = useState(false);
+  const isQrCheckInFlow =
+    typeof window !== 'undefined' && window.location.pathname.startsWith('/asistencia-qr');
 
   const handleLogin = async () => {
     setSigningIn(true);
@@ -85,10 +87,12 @@ export const EquusSignInGate: React.FC = () => {
                 id="equus-signin-title"
                 className="font-serif text-[32px] font-semibold tracking-tight text-[#102B25] leading-[1.15] text-balance"
               >
-                Iniciar sesión
+                {isQrCheckInFlow ? 'Confirmar asistencia' : 'Iniciar sesión'}
               </h1>
               <p className="mt-2 font-sans text-sm text-[#465850] leading-relaxed">
-                Accede con tu cuenta autorizada al entorno privado de tu escuela ecuestre.
+                {isQrCheckInFlow
+                  ? 'Inicia sesión con tu cuenta de estudiante o acudiente para registrar tu llegada mediante código QR.'
+                  : 'Accede con tu cuenta autorizada al entorno privado de tu escuela ecuestre.'}
               </p>
             </div>
 

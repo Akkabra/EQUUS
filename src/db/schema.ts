@@ -833,6 +833,30 @@ export const pushTokens = pgTable(
   ]
 );
 
+// 42. ATTENDANCE_QR_SESSIONS (Unique rotating QR tokens for student mobile check-in)
+export const attendanceQrSessions = pgTable(
+  'attendance_qr_sessions',
+  {
+    id: serial('id').primaryKey(),
+    schoolId: integer('school_id')
+      .references(() => schools.id, { onDelete: 'cascade' })
+      .notNull(),
+    lessonId: integer('lesson_id').references(() => lessons.id, { onDelete: 'cascade' }),
+    createdByProfileId: integer('created_by_profile_id').references(() => profiles.id, {
+      onDelete: 'set null',
+    }),
+    token: text('token').notNull().unique(),
+    sessionDate: date('session_date').notNull(),
+    expiresAt: timestamp('expires_at').notNull(),
+    active: boolean('active').default(true).notNull(),
+    scansCount: integer('scans_count').default(0).notNull(),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+  },
+  (table) => [
+    index('attendance_qr_school_active_idx').on(table.schoolId, table.active, table.expiresAt),
+  ]
+);
+
 // RELATIONS
 export const schoolsRelations = relations(schools, ({ one, many }) => ({
   settings: one(schoolSettings, {

@@ -158,12 +158,12 @@ export const ReportsPage: React.FC = () => {
         title="Reportes e Informes"
         subtitle="Análisis operativo y financiero calculado desde PostgreSQL con exportación a PDF, Excel y CSV."
         action={
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
             <button
               type="button"
               onClick={() => handleExport('pdf')}
               disabled={!data}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#173C32] px-3.5 py-2 text-xs font-medium text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50 whitespace-nowrap transition-colors"
+              className="min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-md bg-[#173C32] px-3.5 py-2 text-xs font-medium text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50 whitespace-nowrap transition-colors"
             >
               <Download className="w-3.5 h-3.5 text-[#D4B46A]" />
               <span>PDF</span>
@@ -172,7 +172,7 @@ export const ReportsPage: React.FC = () => {
               type="button"
               onClick={() => handleExport('excel')}
               disabled={!data}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#173C32]/25 bg-white px-3.5 py-2 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] disabled:opacity-50 whitespace-nowrap transition-colors"
+              className="min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-md border border-[#173C32]/25 bg-white px-3.5 py-2 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] disabled:opacity-50 whitespace-nowrap transition-colors"
             >
               <Download className="w-3.5 h-3.5 text-[#7A5E26]" />
               <span>Excel</span>
@@ -181,7 +181,7 @@ export const ReportsPage: React.FC = () => {
               type="button"
               onClick={() => handleExport('csv')}
               disabled={!data}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#173C32]/25 bg-white px-3.5 py-2 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] disabled:opacity-50 whitespace-nowrap transition-colors"
+              className="min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-md border border-[#173C32]/25 bg-white px-3.5 py-2 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] disabled:opacity-50 whitespace-nowrap transition-colors"
             >
               <Download className="w-3.5 h-3.5 text-[#7A5E26]" />
               <span>CSV</span>
@@ -198,24 +198,24 @@ export const ReportsPage: React.FC = () => {
       )}
 
       {/* Date Range Filters & Quick Presets */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-2 text-xs">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5 sm:gap-3">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 text-xs">
             <span className="text-[#465850] font-medium">Desde:</span>
             <input
               type="date"
               value={from}
               onChange={(e) => setFrom(e.target.value)}
-              className="rounded-md border border-[#252A28]/25 bg-white px-3 py-1.5 text-sm text-[#1B221F] focus:outline-none focus:border-[#173C32]"
+              className="w-full min-h-[42px] sm:min-h-0 rounded-md border border-[#252A28]/25 bg-white px-3 py-1.5 text-sm text-[#1B221F] focus:outline-none focus:border-[#173C32]"
             />
           </div>
-          <div className="flex items-center gap-2 text-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 text-xs">
             <span className="text-[#465850] font-medium">Hasta:</span>
             <input
               type="date"
               value={to}
               onChange={(e) => setTo(e.target.value)}
-              className="rounded-md border border-[#252A28]/25 bg-white px-3 py-1.5 text-sm text-[#1B221F] focus:outline-none focus:border-[#173C32]"
+              className="w-full min-h-[42px] sm:min-h-0 rounded-md border border-[#252A28]/25 bg-white px-3 py-1.5 text-sm text-[#1B221F] focus:outline-none focus:border-[#173C32]"
             />
           </div>
         </div>
@@ -224,21 +224,21 @@ export const ReportsPage: React.FC = () => {
           <button
             type="button"
             onClick={() => applyPreset('this_month')}
-            className="rounded-md border border-[#173C32]/25 bg-white px-3 py-1.5 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] whitespace-nowrap transition-colors"
+            className="min-h-[38px] sm:min-h-0 rounded-md border border-[#173C32]/25 bg-white px-3 py-1.5 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] whitespace-nowrap transition-colors"
           >
             Este mes
           </button>
           <button
             type="button"
             onClick={() => applyPreset('prev_month')}
-            className="rounded-md border border-[#173C32]/25 bg-white px-3 py-1.5 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] whitespace-nowrap transition-colors"
+            className="min-h-[38px] sm:min-h-0 rounded-md border border-[#173C32]/25 bg-white px-3 py-1.5 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] whitespace-nowrap transition-colors"
           >
             Mes anterior
           </button>
           <button
             type="button"
             onClick={() => applyPreset('last_90')}
-            className="rounded-md border border-[#173C32]/25 bg-white px-3 py-1.5 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] whitespace-nowrap transition-colors"
+            className="min-h-[38px] sm:min-h-0 rounded-md border border-[#173C32]/25 bg-white px-3 py-1.5 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] whitespace-nowrap transition-colors"
           >
             Últimos 90 días
           </button>
@@ -249,7 +249,7 @@ export const ReportsPage: React.FC = () => {
         <SkeletonRows rows={6} />
       ) : (
         <>
-          <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
             <StatCell label="Estudiantes" value={data.summary.totalStudents} />
             <StatCell label="Clases período" value={data.summary.totalLessons} />
             <StatCell label="Ocupación" value={`${data.summary.occupancyRate}%`} tone="accent" />
@@ -258,11 +258,13 @@ export const ReportsPage: React.FC = () => {
               value={formatCurrency(data.summary.paidRevenueCents, currency)}
               tone="accent"
             />
-            <StatCell
-              label="Saldo pendiente"
-              value={formatCurrency(data.summary.pendingCents, currency)}
-              tone={data.summary.pendingCents > 0 ? 'alert' : 'default'}
-            />
+            <div className="col-span-2 lg:col-span-1">
+              <StatCell
+                label="Saldo pendiente"
+                value={formatCurrency(data.summary.pendingCents, currency)}
+                tone={data.summary.pendingCents > 0 ? 'alert' : 'default'}
+              />
+            </div>
           </div>
 
           {totalAttendanceRecords > 0 && (
@@ -288,7 +290,7 @@ export const ReportsPage: React.FC = () => {
             </SurfaceCard>
           )}
 
-          <div className="flex flex-wrap gap-1 p-1 rounded-md border border-[#173C32]/15 bg-[#EFE9DA]/80 w-fit">
+          <div className="flex flex-nowrap overflow-x-auto max-w-full equus-scrollbar-none gap-1 p-1 rounded-md border border-[#173C32]/15 bg-[#EFE9DA]/80 w-full sm:w-fit">
             {(
               [
                 ['payments', 'Pagos e ingresos'],
@@ -302,7 +304,7 @@ export const ReportsPage: React.FC = () => {
                 key={key}
                 type="button"
                 onClick={() => setActiveTab(key)}
-                className={`px-3 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap ${
+                className={`px-3 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 ${
                   activeTab === key
                     ? 'bg-[#173C32] text-[#FAF8F3]'
                     : 'text-[#465850] hover:text-[#102B25]'
@@ -321,7 +323,7 @@ export const ReportsPage: React.FC = () => {
                   <thead>
                     <tr className="border-b border-[#173C32]/14 bg-[#EFE9DA]/45 text-xs text-[#465850]">
                       {ds.headers.map((h) => (
-                        <th key={h} className="py-3.5 px-5 font-medium">
+                        <th key={h} className="py-3.5 px-3.5 sm:px-5 font-medium whitespace-nowrap">
                           {h}
                         </th>
                       ))}
@@ -341,7 +343,7 @@ export const ReportsPage: React.FC = () => {
                       ds.rows.map((row, idx) => (
                         <tr key={idx} className="hover:bg-[#EFE9DA]/55 transition-colors">
                           {row.map((cell, cIdx) => (
-                            <td key={cIdx} className="py-3 px-5 text-xs text-[#252A28] tabular-nums">
+                            <td key={cIdx} className="py-3 px-3.5 sm:px-5 text-xs text-[#252A28] tabular-nums">
                               {cell}
                             </td>
                           ))}

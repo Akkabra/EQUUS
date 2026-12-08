@@ -429,11 +429,11 @@ export const UsersPage: React.FC = () => {
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex flex-wrap gap-1 p-1 rounded-md border border-[#173C32]/15 bg-[#EFE9DA]/80 w-fit">
+      <div className="flex flex-nowrap overflow-x-auto max-w-full equus-scrollbar-none gap-1 p-1 rounded-md border border-[#173C32]/15 bg-[#EFE9DA]/80 w-full sm:w-fit">
         <button
           type="button"
           onClick={() => setTab('users')}
-          className={`px-3 py-1.5 text-xs font-medium rounded whitespace-nowrap transition-colors ${
+          className={`px-3 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-medium rounded whitespace-nowrap shrink-0 transition-colors ${
             tab === 'users'
               ? 'bg-[#173C32] text-[#FAF8F3] shadow-xs'
               : 'text-[#465850] hover:text-[#102B25]'
@@ -444,7 +444,7 @@ export const UsersPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setTab('invitations')}
-          className={`px-3 py-1.5 text-xs font-medium rounded whitespace-nowrap transition-colors ${
+          className={`px-3 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-medium rounded whitespace-nowrap shrink-0 transition-colors ${
             tab === 'invitations'
               ? 'bg-[#173C32] text-[#FAF8F3] shadow-xs'
               : 'text-[#465850] hover:text-[#102B25]'
@@ -455,7 +455,7 @@ export const UsersPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setTab('permissions')}
-          className={`px-3 py-1.5 text-xs font-medium rounded whitespace-nowrap transition-colors ${
+          className={`px-3 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-medium rounded whitespace-nowrap shrink-0 transition-colors ${
             tab === 'permissions'
               ? 'bg-[#173C32] text-[#FAF8F3] shadow-xs'
               : 'text-[#465850] hover:text-[#102B25]'
@@ -469,38 +469,40 @@ export const UsersPage: React.FC = () => {
         <SkeletonRows rows={6} />
       ) : tab === 'users' ? (
         <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row gap-3">
+          <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
             <div className="relative flex-1 max-w-md">
-              <Search className="w-4 h-4 text-[#465850] absolute left-3 top-2.5" />
+              <Search className="w-4 h-4 text-[#465850] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Buscar por nombre, correo o teléfono..."
-                className="w-full rounded-md border border-[#252A28]/25 bg-white pl-9 pr-3 py-2 text-sm text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
+                className="w-full min-h-[44px] sm:min-h-0 rounded-md border border-[#252A28]/25 bg-white pl-9 pr-3 py-2 text-sm text-[#1B221F] placeholder:text-[#55665E] focus:outline-none focus:border-[#173C32]"
               />
             </div>
-            <select
-              value={roleFilter}
-              onChange={(e) => setRoleFilter(e.target.value)}
-              className="rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F] focus:outline-none focus:border-[#173C32]"
-            >
-              <option value="">Todos los roles</option>
-              <option value="owner">Propietario</option>
-              <option value="admin">Administrador</option>
-              <option value="instructor">Instructor</option>
-              <option value="student">Estudiante</option>
-              <option value="guardian">Acudiente</option>
-            </select>
-            <select
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              className="rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F] focus:outline-none focus:border-[#173C32]"
-            >
-              <option value="">Todos los estados</option>
-              <option value="active">Activos</option>
-              <option value="suspended">Suspendidos</option>
-            </select>
+            <div className="grid grid-cols-2 sm:flex gap-2.5 sm:gap-3">
+              <select
+                value={roleFilter}
+                onChange={(e) => setRoleFilter(e.target.value)}
+                className="min-h-[44px] sm:min-h-0 rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F] focus:outline-none focus:border-[#173C32]"
+              >
+                <option value="">Todos los roles</option>
+                <option value="owner">Propietario</option>
+                <option value="admin">Administrador</option>
+                <option value="instructor">Instructor</option>
+                <option value="student">Estudiante</option>
+                <option value="guardian">Acudiente</option>
+              </select>
+              <select
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                className="min-h-[44px] sm:min-h-0 rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F] focus:outline-none focus:border-[#173C32]"
+              >
+                <option value="">Todos los estados</option>
+                <option value="active">Activos</option>
+                <option value="suspended">Suspendidos</option>
+              </select>
+            </div>
           </div>
 
           {filteredUsers.length === 0 ? (
@@ -509,8 +511,130 @@ export const UsersPage: React.FC = () => {
               description="Ajusta los filtros o registra un nuevo usuario en el directorio."
             />
           ) : (
-            <SurfaceCard className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-sm">
+            <SurfaceCard className="overflow-hidden">
+              {/* Mobile Users Directory Cards */}
+              <div className="md:hidden divide-y divide-[#173C32]/12">
+                {filteredUsers.map((u) => {
+                  const isSelf = u.profileId === me?.profile.id;
+                  const canManageTarget =
+                    !isSelf && (isOwner || (u.role !== 'owner' && u.role !== 'admin'));
+                  const canEditProfile =
+                    isSelf || isOwner || (u.role !== 'owner' && u.role !== 'admin');
+                  const summary = describeLinkedSummary(u);
+
+                  return (
+                    <div key={u.membershipId} className="p-4 space-y-3">
+                      <div className="flex items-start gap-3">
+                        <ProfileMonogram
+                          name={u.fullName}
+                          photoUrl={u.avatarUrl}
+                          size="sm"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-start justify-between gap-2">
+                            <p className="font-medium text-sm text-[#102B25] truncate">
+                              {u.fullName}
+                              {isSelf ? ' (Tú)' : ''}
+                            </p>
+                            <span className="text-[11px] text-[#465850] tabular-nums shrink-0">
+                              {formatDate(u.createdAt)}
+                            </span>
+                          </div>
+                          <p className="text-xs text-[#465850] truncate">
+                            {u.email}
+                            {u.phone ? ` · ${u.phone}` : ''}
+                          </p>
+                          <p
+                            className={`text-xs mt-1 ${
+                              summary.needsAttention ? 'text-[#9E2A2B] font-medium' : 'text-[#252A28]'
+                            }`}
+                          >
+                            {summary.text}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2">
+                        {canManageTarget ? (
+                          <select
+                            value={u.role}
+                            disabled={updateRoleMutation.isPending}
+                            onChange={(e) =>
+                              updateRoleMutation.mutate({
+                                membershipId: u.membershipId,
+                                role: e.target.value,
+                                status: u.status as 'active' | 'suspended',
+                              })
+                            }
+                            className="min-h-[40px] rounded-md border border-[#252A28]/25 bg-white px-2.5 py-1.5 text-xs text-[#1B221F]"
+                          >
+                            {isOwner && <option value="owner">Propietario</option>}
+                            {isOwner && <option value="admin">Administrador</option>}
+                            <option value="instructor">Instructor</option>
+                            <option value="student">Estudiante</option>
+                            <option value="guardian">Acudiente</option>
+                          </select>
+                        ) : (
+                          <span className="text-xs font-medium text-[#102B25] flex items-center">
+                            {ROLE_LABELS[u.role] || u.role}
+                          </span>
+                        )}
+
+                        {canManageTarget ? (
+                          <select
+                            value={u.status}
+                            disabled={updateRoleMutation.isPending}
+                            onChange={(e) =>
+                              updateRoleMutation.mutate({
+                                membershipId: u.membershipId,
+                                role: u.role,
+                                status: e.target.value as 'active' | 'suspended',
+                              })
+                            }
+                            className="min-h-[40px] rounded-md border border-[#252A28]/25 bg-white px-2.5 py-1.5 text-xs text-[#1B221F]"
+                          >
+                            <option value="active">Activo</option>
+                            <option value="suspended">Suspendido</option>
+                          </select>
+                        ) : (
+                          <span
+                            className={`text-xs font-semibold flex items-center justify-end ${
+                              u.status === 'active' ? 'text-[#173C32]' : 'text-[#9E2A2B]'
+                            }`}
+                          >
+                            {u.status === 'active' ? 'Activo' : 'Suspendido'}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        {canEditProfile && (
+                          <button
+                            type="button"
+                            onClick={() => openEditProfileModal(u)}
+                            className="flex-1 min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-md border border-[#173C32]/20 bg-white px-3 py-1.5 text-xs font-medium text-[#102B25] active:scale-[0.98]"
+                          >
+                            <Pencil className="w-3.5 h-3.5 text-[#7A5E26]" />
+                            <span>Editar</span>
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => openLinkModal(u)}
+                          className="flex-1 min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-md border border-[#173C32]/20 bg-white px-3 py-1.5 text-xs font-medium text-[#102B25] active:scale-[0.98]"
+                        >
+                          <Link2 className="w-3.5 h-3.5 text-[#173C32]" />
+                          <span>Vincular ficha</span>
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Desktop Users Table */}
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full text-left border-collapse text-sm">
                 <thead>
                   <tr className="border-b border-[#173C32]/15 bg-[#EFE9DA]/45 text-xs text-[#465850]">
                     <th className="py-3.5 px-5 font-semibold">Usuario</th>
@@ -646,11 +770,12 @@ export const UsersPage: React.FC = () => {
                   })}
                 </tbody>
               </table>
+              </div>
             </SurfaceCard>
           )}
         </div>
       ) : tab === 'invitations' ? (
-        <SurfaceCard className="overflow-x-auto">
+        <SurfaceCard className="overflow-hidden">
           {invitations.length === 0 ? (
             <div className="p-8 text-center space-y-2">
               <MailPlus className="w-6 h-6 text-[#7A5E26] mx-auto" />
@@ -661,67 +786,117 @@ export const UsersPage: React.FC = () => {
               </p>
             </div>
           ) : (
-            <table className="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-[#173C32]/15 bg-[#EFE9DA]/45 text-xs text-[#465850]">
-                  <th className="py-3.5 px-5 font-semibold">Correo invitado</th>
-                  <th className="py-3.5 px-5 font-semibold">Nombre</th>
-                  <th className="py-3.5 px-5 font-semibold">Rol asignado</th>
-                  <th className="py-3.5 px-5 font-semibold">Ficha pre-vinculada</th>
-                  <th className="py-3.5 px-5 font-semibold">Estado</th>
-                  <th className="py-3.5 px-5 font-semibold">Fecha</th>
-                  <th className="py-3.5 px-5 font-semibold text-right">Acciones</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#173C32]/10">
+            <>
+              {/* Mobile Invitations Cards */}
+              <div className="md:hidden divide-y divide-[#173C32]/12">
                 {invitations.map((inv) => (
-                  <tr key={inv.id} className="hover:bg-[#EFE9DA]/55">
-                    <td className="py-3.5 px-5 font-medium text-[#102B25]">{inv.email}</td>
-                    <td className="py-3.5 px-5 text-xs text-[#252A28]">{inv.fullName || '—'}</td>
-                    <td className="py-3.5 px-5 text-xs text-[#252A28]">
-                      {ROLE_LABELS[inv.role] || inv.role}
-                    </td>
-                    <td className="py-3.5 px-5 text-xs text-[#465850]">
-                      {describeInvitedEntity(inv)}
-                    </td>
-                    <td className="py-3.5 px-5 text-xs">
+                  <div key={inv.id} className="p-4 space-y-2 text-xs">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="font-medium text-sm text-[#102B25] truncate">{inv.email}</p>
+                        {inv.fullName && <p className="text-[#252A28] mt-0.5">{inv.fullName}</p>}
+                      </div>
                       <span
-                        className={
+                        className={`shrink-0 ${
                           inv.status === 'accepted'
                             ? 'text-[#173C32] font-semibold'
                             : inv.status === 'revoked'
                             ? 'text-[#465850]'
                             : 'text-[#7A5E26] font-semibold'
-                        }
+                        }`}
                       >
                         {INVITATION_STATUS_LABELS[inv.status] || inv.status}
                       </span>
-                    </td>
-                    <td className="py-3.5 px-5 text-xs text-[#465850] tabular-nums whitespace-nowrap">
-                      {formatDate(inv.createdAt)}
-                    </td>
-                    <td className="py-3.5 px-5 text-right">
-                      {inv.status === 'pending' && (isOwner || inv.role !== 'admin') ? (
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[#465850]">
+                      <span>
+                        {ROLE_LABELS[inv.role] || inv.role} · {describeInvitedEntity(inv)}
+                      </span>
+                      <span className="tabular-nums">{formatDate(inv.createdAt)}</span>
+                    </div>
+
+                    {inv.status === 'pending' && (isOwner || inv.role !== 'admin') && (
+                      <div className="pt-1">
                         <button
                           type="button"
                           onClick={() => setRevokeInvTarget(inv)}
-                          className="inline-flex items-center gap-1 text-xs font-medium text-[#9E2A2B] hover:underline whitespace-nowrap"
+                          className="min-h-[38px] inline-flex items-center gap-1.5 rounded-md border border-[#9E2A2B]/30 bg-white px-3 py-1.5 text-xs font-medium text-[#9E2A2B] active:scale-[0.98]"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
-                          <span>Revocar</span>
+                          <span>Revocar invitación</span>
                         </button>
-                      ) : (
-                        <span className="text-xs text-[#465850]">—</span>
-                      )}
-                    </td>
-                  </tr>
+                      </div>
+                    )}
+                  </div>
                 ))}
-              </tbody>
-            </table>
+              </div>
+
+              {/* Desktop Invitations Table */}
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr className="border-b border-[#173C32]/15 bg-[#EFE9DA]/45 text-xs text-[#465850]">
+                      <th className="py-3.5 px-5 font-semibold">Correo invitado</th>
+                      <th className="py-3.5 px-5 font-semibold">Nombre</th>
+                      <th className="py-3.5 px-5 font-semibold">Rol asignado</th>
+                      <th className="py-3.5 px-5 font-semibold">Ficha pre-vinculada</th>
+                      <th className="py-3.5 px-5 font-semibold">Estado</th>
+                      <th className="py-3.5 px-5 font-semibold">Fecha</th>
+                      <th className="py-3.5 px-5 font-semibold text-right">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#173C32]/10">
+                    {invitations.map((inv) => (
+                      <tr key={inv.id} className="hover:bg-[#EFE9DA]/55">
+                        <td className="py-3.5 px-5 font-medium text-[#102B25]">{inv.email}</td>
+                        <td className="py-3.5 px-5 text-xs text-[#252A28]">{inv.fullName || '—'}</td>
+                        <td className="py-3.5 px-5 text-xs text-[#252A28]">
+                          {ROLE_LABELS[inv.role] || inv.role}
+                        </td>
+                        <td className="py-3.5 px-5 text-xs text-[#465850]">
+                          {describeInvitedEntity(inv)}
+                        </td>
+                        <td className="py-3.5 px-5 text-xs">
+                          <span
+                            className={
+                              inv.status === 'accepted'
+                                ? 'text-[#173C32] font-semibold'
+                                : inv.status === 'revoked'
+                                ? 'text-[#465850]'
+                                : 'text-[#7A5E26] font-semibold'
+                            }
+                          >
+                            {INVITATION_STATUS_LABELS[inv.status] || inv.status}
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-5 text-xs text-[#465850] tabular-nums whitespace-nowrap">
+                          {formatDate(inv.createdAt)}
+                        </td>
+                        <td className="py-3.5 px-5 text-right">
+                          {inv.status === 'pending' && (isOwner || inv.role !== 'admin') ? (
+                            <button
+                              type="button"
+                              onClick={() => setRevokeInvTarget(inv)}
+                              className="inline-flex items-center gap-1 text-xs font-medium text-[#9E2A2B] hover:underline whitespace-nowrap"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                              <span>Revocar</span>
+                            </button>
+                          ) : (
+                            <span className="text-xs text-[#465850]">—</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )}
         </SurfaceCard>
       ) : (
-        <SurfaceCard className="p-6 space-y-4">
+        <SurfaceCard className="p-4 sm:p-6 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#173C32]/15 pb-3">
             <div className="flex items-start gap-2.5">
               <Shield className="w-4 h-4 text-[#7A5E26] mt-1 shrink-0" />
@@ -741,7 +916,7 @@ export const UsersPage: React.FC = () => {
               onChange={(e) =>
                 setPermRoleFilter(e.target.value as 'admin' | 'instructor' | 'student' | 'guardian')
               }
-              className="rounded-md border border-[#252A28]/25 bg-white px-3 py-1.5 text-xs font-medium text-[#102B25]"
+              className="min-h-[42px] sm:min-h-0 rounded-md border border-[#252A28]/25 bg-white px-3 py-2 sm:py-1.5 text-sm sm:text-xs font-medium text-[#102B25]"
             >
               <option value="admin">Administrador</option>
               <option value="instructor">Instructor</option>
@@ -754,12 +929,12 @@ export const UsersPage: React.FC = () => {
             <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="border-b border-[#173C32]/15 text-[#465850]">
-                  <th className="py-2.5 pr-4 font-semibold">Módulo</th>
-                  <th className="py-2.5 px-3 font-semibold text-center">Leer</th>
-                  <th className="py-2.5 px-3 font-semibold text-center">Crear</th>
-                  <th className="py-2.5 px-3 font-semibold text-center">Editar</th>
-                  <th className="py-2.5 px-3 font-semibold text-center">Eliminar</th>
-                  <th className="py-2.5 px-3 font-semibold text-center">Exportar</th>
+                  <th className="py-2.5 pr-4 font-semibold whitespace-nowrap">Módulo</th>
+                  <th className="py-2.5 px-2.5 sm:px-3 font-semibold text-center whitespace-nowrap">Leer</th>
+                  <th className="py-2.5 px-2.5 sm:px-3 font-semibold text-center whitespace-nowrap">Crear</th>
+                  <th className="py-2.5 px-2.5 sm:px-3 font-semibold text-center whitespace-nowrap">Editar</th>
+                  <th className="py-2.5 px-2.5 sm:px-3 font-semibold text-center whitespace-nowrap">Eliminar</th>
+                  <th className="py-2.5 px-2.5 sm:px-3 font-semibold text-center whitespace-nowrap">Exportar</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#173C32]/10">
@@ -793,17 +968,19 @@ export const UsersPage: React.FC = () => {
 
                   return (
                     <tr key={mod.key} className="hover:bg-[#EFE9DA]/55">
-                      <td className="py-2.5 pr-4 font-medium text-[#102B25]">{mod.label}</td>
+                      <td className="py-2 pr-4 font-medium text-[#102B25] whitespace-nowrap">{mod.label}</td>
                       {(['canRead', 'canCreate', 'canUpdate', 'canDelete', 'canExport'] as const).map(
                         (f) => (
-                          <td key={f} className="py-2.5 px-3 text-center">
-                            <input
-                              type="checkbox"
-                              checked={row[f]}
-                              disabled={!isOwner || updatePermMutation.isPending}
-                              onChange={() => toggleField(f)}
-                              className="accent-[#173C32]"
-                            />
+                          <td key={f} className="py-1.5 px-2 text-center">
+                            <label className="inline-flex items-center justify-center min-w-[36px] min-h-[36px] cursor-pointer">
+                              <input
+                                type="checkbox"
+                                checked={row[f]}
+                                disabled={!isOwner || updatePermMutation.isPending}
+                                onChange={() => toggleField(f)}
+                                className="h-4 w-4 accent-[#173C32]"
+                              />
+                            </label>
                           </td>
                         )
                       )}
@@ -828,24 +1005,24 @@ export const UsersPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setModalMode('register')}
-              className={`flex-1 py-1.5 text-xs font-medium rounded transition-colors ${
+              className={`flex-1 min-h-[40px] sm:min-h-0 py-2 sm:py-1.5 px-2 text-xs font-medium rounded transition-colors ${
                 modalMode === 'register'
                   ? 'bg-[#173C32] text-[#FAF8F3]'
                   : 'text-[#465850] hover:text-[#102B25]'
               }`}
             >
-              Registro completo (con foto)
+              Registro completo
             </button>
             <button
               type="button"
               onClick={() => setModalMode('invite')}
-              className={`flex-1 py-1.5 text-xs font-medium rounded transition-colors ${
+              className={`flex-1 min-h-[40px] sm:min-h-0 py-2 sm:py-1.5 px-2 text-xs font-medium rounded transition-colors ${
                 modalMode === 'invite'
                   ? 'bg-[#173C32] text-[#FAF8F3]'
                   : 'text-[#465850] hover:text-[#102B25]'
               }`}
             >
-              Solo pre-autorizar correo
+              Pre-autorizar correo
             </button>
           </div>
 
@@ -962,11 +1139,11 @@ export const UsersPage: React.FC = () => {
               : 'Cuando la persona inicie sesión con Google usando este correo electrónico, recibirá automáticamente el rol y la ficha configurada.'}
           </p>
 
-          <div className="flex justify-end gap-3 pt-2">
+          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-2">
             <button
               type="button"
               onClick={() => setRegisterOpen(false)}
-              className="px-4 py-2 text-sm rounded-md border border-[#252A28]/25 bg-white text-[#252A28] hover:bg-[#EFE9DA]"
+              className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 text-sm rounded-md border border-[#252A28]/25 bg-white text-[#252A28] hover:bg-[#EFE9DA]"
             >
               Cancelar
             </button>
@@ -974,7 +1151,7 @@ export const UsersPage: React.FC = () => {
               type="button"
               disabled={!canSubmitRegisterOrInvite}
               onClick={() => registerOrInviteMutation.mutate()}
-              className="px-5 py-2 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50 whitespace-nowrap"
+              className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50 whitespace-nowrap"
             >
               {registerOrInviteMutation.isPending
                 ? 'Guardando...'
@@ -1019,11 +1196,11 @@ export const UsersPage: React.FC = () => {
                 className="w-full rounded-md border border-[#252A28]/25 bg-white px-3 py-2 text-sm text-[#1B221F] placeholder:text-[#55665E]"
               />
             </div>
-            <div className="flex justify-end gap-3 pt-2">
+            <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => setEditingUser(null)}
-                className="px-4 py-2 text-sm rounded-md border border-[#252A28]/25 bg-white text-[#252A28] hover:bg-[#EFE9DA]"
+                className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 text-sm rounded-md border border-[#252A28]/25 bg-white text-[#252A28] hover:bg-[#EFE9DA]"
               >
                 Cancelar
               </button>
@@ -1031,7 +1208,7 @@ export const UsersPage: React.FC = () => {
                 type="button"
                 disabled={editProfileForm.fullName.trim().length < 2 || editProfileMutation.isPending}
                 onClick={() => editProfileMutation.mutate()}
-                className="px-5 py-2 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
+                className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
               >
                 {editProfileMutation.isPending ? 'Guardando...' : 'Guardar cambios'}
               </button>
@@ -1120,11 +1297,11 @@ export const UsersPage: React.FC = () => {
                     return (
                       <label
                         key={stu.id}
-                        className={`flex items-center justify-between px-3 py-2 text-xs ${
+                        className={`flex items-center justify-between px-3 py-2.5 min-h-[44px] text-xs ${
                           takenByOther ? 'opacity-50' : 'cursor-pointer hover:bg-[#EFE9DA]/60'
                         }`}
                       >
-                        <span className="flex items-center gap-2">
+                        <span className="flex items-center gap-2.5">
                           <input
                             type="checkbox"
                             checked={checked}
@@ -1137,7 +1314,7 @@ export const UsersPage: React.FC = () => {
                                   : prev.studentIds.filter((id) => id !== stu.id),
                               }));
                             }}
-                            className="accent-[#173C32]"
+                            className="h-4 w-4 accent-[#173C32]"
                           />
                           <span className="font-medium text-[#102B25]">{stu.name}</span>
                         </span>
@@ -1151,11 +1328,11 @@ export const UsersPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex justify-end gap-3 pt-2">
+            <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => setLinkingUser(null)}
-                className="px-4 py-2 text-sm rounded-md border border-[#252A28]/25 bg-white text-[#252A28] hover:bg-[#EFE9DA]"
+                className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 text-sm rounded-md border border-[#252A28]/25 bg-white text-[#252A28] hover:bg-[#EFE9DA]"
               >
                 Cancelar
               </button>
@@ -1163,7 +1340,7 @@ export const UsersPage: React.FC = () => {
                 type="button"
                 disabled={linkMutation.isPending}
                 onClick={() => linkMutation.mutate()}
-                className="px-5 py-2 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50 whitespace-nowrap"
+                className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 text-sm font-medium rounded-md bg-[#173C32] text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50 whitespace-nowrap"
               >
                 {linkMutation.isPending ? 'Guardando...' : 'Guardar vinculación'}
               </button>

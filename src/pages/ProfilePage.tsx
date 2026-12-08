@@ -209,7 +209,7 @@ export const ProfilePage: React.FC = () => {
           (me.role === 'owner' || me.role === 'admin') && (
             <Link
               to="/usuarios"
-              className="inline-flex items-center gap-2 rounded-md border border-[#173C32]/25 bg-white px-4 py-2 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] whitespace-nowrap"
+              className="w-full sm:w-auto min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-2 rounded-md border border-[#173C32]/25 bg-white px-4 py-2 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] whitespace-nowrap"
             >
               <span>Gestionar usuarios y roles →</span>
             </Link>
@@ -225,9 +225,9 @@ export const ProfilePage: React.FC = () => {
         />
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
         {/* Personal Info Form */}
-        <SurfaceCard className="lg:col-span-7 p-6 space-y-5">
+        <SurfaceCard className="lg:col-span-7 p-4 sm:p-6 space-y-5">
           <div className="flex items-center gap-4 pb-4 border-b border-[#173C32]/14">
             <ProfileMonogram
               name={form.fullName || me.profile.fullName}
@@ -235,7 +235,7 @@ export const ProfilePage: React.FC = () => {
               size="lg"
             />
             <div className="min-w-0">
-              <h2 className="font-serif text-2xl font-semibold text-[#102B25] truncate">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#102B25] truncate">
                 {me.profile.fullName}
               </h2>
               <p className="text-xs text-[#465850] truncate">
@@ -279,7 +279,7 @@ export const ProfilePage: React.FC = () => {
             type="button"
             disabled={form.fullName.trim().length < 2 || saveProfileMutation.isPending}
             onClick={() => saveProfileMutation.mutate()}
-            className="inline-flex items-center gap-2 rounded-md bg-[#173C32] px-5 py-2.5 text-sm font-medium text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
+            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-md bg-[#173C32] px-5 py-2.5 text-sm font-medium text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
           >
             <Save className="w-4 h-4 text-[#D4B46A]" />
             <span>{saveProfileMutation.isPending ? 'Guardando...' : 'Guardar perfil'}</span>
@@ -287,8 +287,8 @@ export const ProfilePage: React.FC = () => {
         </SurfaceCard>
 
         {/* Linked Dossier & Notification Preferences */}
-        <div className="lg:col-span-5 space-y-6">
-          <SurfaceCard className="p-6 space-y-4">
+        <div className="lg:col-span-5 space-y-5 sm:space-y-6">
+          <SurfaceCard className="p-4 sm:p-6 space-y-4">
             <div className="flex items-center gap-2 text-[#102B25]">
               <UserCheck className="w-4 h-4 text-[#7A5E26]" />
               <h3 className="font-serif text-xl font-semibold">Vinculación en la escuela</h3>
@@ -366,7 +366,7 @@ export const ProfilePage: React.FC = () => {
             const activeDevices = pushStatus?.activeDevicesCount ?? 0;
 
             return (
-              <SurfaceCard className="p-6 space-y-4">
+              <SurfaceCard className="p-4 sm:p-6 space-y-4">
                 <div className="flex items-center gap-2 text-[#102B25]">
                   <BellRing className="w-4 h-4 text-[#7A5E26]" />
                   <h3 className="font-serif text-xl font-semibold">
@@ -386,14 +386,14 @@ export const ProfilePage: React.FC = () => {
                   ).map(([field, label]) => (
                     <label
                       key={field}
-                      className="flex items-center justify-between gap-3 text-xs py-2 border-b border-[#173C32]/10 last:border-b-0"
+                      className="flex items-center justify-between gap-3 text-xs py-2.5 min-h-[44px] border-b border-[#173C32]/10 last:border-b-0 cursor-pointer"
                     >
                       <span className="text-[#252A28]">{label}</span>
                       <input
                         type="checkbox"
                         checked={Boolean(prefs[field])}
                         onChange={(e) => savePrefsMutation.mutate({ [field]: e.target.checked })}
-                        className="accent-[#173C32]"
+                        className="h-4 w-4 accent-[#173C32] shrink-0"
                       />
                     </label>
                   ))}
@@ -435,7 +435,7 @@ export const ProfilePage: React.FC = () => {
                     </p>
                   )}
 
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
                     {pushEnv.supported &&
                       pushEnv.permission !== 'denied' &&
                       hasVapidKey &&
@@ -444,7 +444,7 @@ export const ProfilePage: React.FC = () => {
                           type="button"
                           disabled={enablePushMutation.isPending}
                           onClick={() => enablePushMutation.mutate()}
-                          className="inline-flex items-center justify-center rounded-md bg-[#173C32] px-3.5 py-2 text-xs font-medium text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
+                          className="w-full sm:w-auto min-h-[42px] inline-flex items-center justify-center rounded-md bg-[#173C32] px-3.5 py-2 text-xs font-medium text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
                         >
                           {enablePushMutation.isPending
                             ? 'Activando...'
@@ -457,7 +457,7 @@ export const ProfilePage: React.FC = () => {
                         type="button"
                         disabled={disablePushMutation.isPending}
                         onClick={() => disablePushMutation.mutate()}
-                        className="inline-flex items-center justify-center rounded-md border border-[#173C32]/25 bg-white px-3.5 py-2 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] disabled:opacity-50"
+                        className="w-full sm:w-auto min-h-[42px] inline-flex items-center justify-center rounded-md border border-[#173C32]/25 bg-white px-3.5 py-2 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] disabled:opacity-50"
                       >
                         {disablePushMutation.isPending
                           ? 'Desactivando...'
@@ -469,7 +469,7 @@ export const ProfilePage: React.FC = () => {
                       type="button"
                       disabled={testPushMutation.isPending}
                       onClick={() => testPushMutation.mutate()}
-                      className="inline-flex items-center justify-center rounded-md border border-[#B89A5A]/55 bg-[#FAF8F3] px-3.5 py-2 text-xs font-medium text-[#7A5E26] hover:bg-[#EFE9DA] disabled:opacity-50"
+                      className="w-full sm:w-auto min-h-[42px] inline-flex items-center justify-center rounded-md border border-[#B89A5A]/55 bg-[#FAF8F3] px-3.5 py-2 text-xs font-medium text-[#7A5E26] hover:bg-[#EFE9DA] disabled:opacity-50"
                     >
                       {testPushMutation.isPending ? 'Enviando...' : 'Enviar prueba'}
                     </button>
@@ -479,7 +479,7 @@ export const ProfilePage: React.FC = () => {
             );
           })()}
 
-          <SurfaceCard className="p-6 space-y-3">
+          <SurfaceCard className="p-4 sm:p-6 space-y-3">
             <div className="flex items-center gap-2 text-[#102B25]">
               <Smartphone className="w-4 h-4 text-[#7A5E26]" />
               <h3 className="font-serif text-xl font-semibold">App móvil EQUUS</h3>
@@ -496,7 +496,7 @@ export const ProfilePage: React.FC = () => {
       </div>
 
       {/* Effective Permissions Summary */}
-      <SurfaceCard className="p-6 space-y-3">
+      <SurfaceCard className="p-4 sm:p-6 space-y-3">
         <div className="flex items-center gap-2 text-[#102B25]">
           <Shield className="w-4 h-4 text-[#7A5E26]" />
           <h3 className="font-serif text-xl font-semibold">

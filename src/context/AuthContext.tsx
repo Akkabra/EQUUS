@@ -121,8 +121,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       await signInWithPopup(auth, googleAuthProvider);
     } catch (err: unknown) {
-      const e = err as { message?: string };
-      setAuthActionError(e.message || 'No se pudo completar el inicio de sesión con Google.');
+      const e = err as { code?: string; message?: string };
+      let friendlyMessage = e.message || 'No se pudo completar el inicio de sesión con Google.';
+
+      if (e.code === 'auth/unauthorized-domain') {
+        const host = typeof window !== 'undefined' ? window.location.hostname : '';
+        friendlyMessage = `El dominio actual (${host}) no está autorizado en Firebase Authentication. Agrégalo en Authentication → Settings → Authorized domains o recarga la aplicación tras autorizarlo.`;
+      } else if (e.code === 'auth/popup-blocked') {
+        friendlyMessage =
+          'El navegador bloqueó la ventana emergente de Google. Permite las ventanas emergentes para continuar.';
+      } else if (e.code === 'auth/popup-closed-by-user') {
+        friendlyMessage = 'Se cerró la ventana de inicio de sesión antes de completar el acceso.';
+      }
+
+      setAuthActionError(friendlyMessage);
       throw err;
     }
   };

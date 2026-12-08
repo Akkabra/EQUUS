@@ -299,13 +299,13 @@ export const SettingsPage: React.FC = () => {
         />
       )}
 
-      <div className="flex flex-wrap gap-1 p-1 rounded-md border border-[#173C32]/15 bg-[#EFE9DA]/80 w-fit">
+      <div className="flex flex-nowrap overflow-x-auto max-w-full equus-scrollbar-none gap-1 p-1 rounded-md border border-[#173C32]/15 bg-[#EFE9DA]/80 w-full sm:w-fit">
         {isAdmin && (
           <>
             <button
               type="button"
               onClick={() => setTab('school')}
-              className={`px-3 py-1.5 text-xs font-medium rounded whitespace-nowrap transition-colors ${
+              className={`px-3 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-medium rounded whitespace-nowrap shrink-0 transition-colors ${
                 tab === 'school' ? 'bg-[#173C32] text-[#FAF8F3]' : 'text-[#465850] hover:text-[#102B25]'
               }`}
             >
@@ -314,7 +314,7 @@ export const SettingsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setTab('users')}
-              className={`px-3 py-1.5 text-xs font-medium rounded whitespace-nowrap transition-colors ${
+              className={`px-3 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-medium rounded whitespace-nowrap shrink-0 transition-colors ${
                 tab === 'users' ? 'bg-[#173C32] text-[#FAF8F3]' : 'text-[#465850] hover:text-[#102B25]'
               }`}
             >
@@ -323,7 +323,7 @@ export const SettingsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setTab('audit')}
-              className={`px-3 py-1.5 text-xs font-medium rounded whitespace-nowrap transition-colors ${
+              className={`px-3 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-medium rounded whitespace-nowrap shrink-0 transition-colors ${
                 tab === 'audit' ? 'bg-[#173C32] text-[#FAF8F3]' : 'text-[#465850] hover:text-[#102B25]'
               }`}
             >
@@ -334,7 +334,7 @@ export const SettingsPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setTab('prefs')}
-          className={`px-3 py-1.5 text-xs font-medium rounded whitespace-nowrap transition-colors ${
+          className={`px-3 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-medium rounded whitespace-nowrap shrink-0 transition-colors ${
             tab === 'prefs' ? 'bg-[#173C32] text-[#FAF8F3]' : 'text-[#465850] hover:text-[#102B25]'
           }`}
         >
@@ -343,9 +343,9 @@ export const SettingsPage: React.FC = () => {
       </div>
 
       {tab === 'school' && isAdmin && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <SurfaceCard className="lg:col-span-8 p-6 space-y-5">
-            <h2 className="font-serif text-2xl font-semibold text-[#102B25]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+          <SurfaceCard className="lg:col-span-8 p-4 sm:p-6 space-y-5">
+            <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#102B25]">
               Datos de la escuela y operación
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -450,12 +450,12 @@ export const SettingsPage: React.FC = () => {
               </div>
             </div>
 
-            <label className="flex items-center gap-2 text-sm text-[#252A28]">
+            <label className="flex items-start sm:items-center gap-2.5 text-sm text-[#252A28] py-1 cursor-pointer">
               <input
                 type="checkbox"
                 checked={schoolForm.allowWaitlist}
                 onChange={(e) => setSchoolForm({ ...schoolForm, allowWaitlist: e.target.checked })}
-                className="accent-[#173C32]"
+                className="h-4 w-4 mt-0.5 sm:mt-0 accent-[#173C32] shrink-0"
               />
               <span>Habilitar lista de espera automática cuando una clase alcance cupo máximo</span>
             </label>
@@ -482,7 +482,7 @@ export const SettingsPage: React.FC = () => {
               </div>
               <div className="divide-y divide-[#173C32]/10 border border-[#173C32]/15 rounded-md bg-white">
                 {schoolForm.equestrianLevelsJson.map((lvl, idx) => (
-                  <div key={`${lvl}-${idx}`} className="px-3 py-2 flex items-center justify-between text-xs">
+                  <div key={`${lvl}-${idx}`} className="px-3 py-2.5 flex items-center justify-between text-xs min-h-[42px]">
                     <span className="font-medium text-[#102B25]">
                       {idx + 1}. {lvl}
                     </span>
@@ -495,7 +495,7 @@ export const SettingsPage: React.FC = () => {
                           equestrianLevelsJson: schoolForm.equestrianLevelsJson.filter((_, i) => i !== idx),
                         })
                       }
-                      className="text-[#9E2A2B] hover:underline disabled:opacity-30 inline-flex items-center gap-1"
+                      className="text-[#9E2A2B] hover:underline disabled:opacity-30 inline-flex items-center gap-1 min-h-[34px] px-1.5"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       <span>Quitar</span>
@@ -503,12 +503,12 @@ export const SettingsPage: React.FC = () => {
                   </div>
                 ))}
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-col sm:flex-row gap-2">
                 <input
                   value={newLevelText}
                   onChange={(e) => setNewLevelText(e.target.value)}
                   placeholder="Agregar nivel (ej. Pre-competitivo)"
-                  className="flex-1 rounded-md border border-[#252A28]/25 bg-white px-3 py-1.5 text-xs text-[#1B221F] placeholder:text-[#55665E]"
+                  className="flex-1 min-h-[42px] sm:min-h-0 rounded-md border border-[#252A28]/25 bg-white px-3 py-2 sm:py-1.5 text-sm sm:text-xs text-[#1B221F] placeholder:text-[#55665E]"
                 />
                 <button
                   type="button"
@@ -522,7 +522,7 @@ export const SettingsPage: React.FC = () => {
                     });
                     setNewLevelText('');
                   }}
-                  className="inline-flex items-center gap-1 rounded-md border border-[#173C32]/25 bg-white px-3 py-1.5 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] disabled:opacity-40 whitespace-nowrap"
+                  className="min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1 rounded-md border border-[#173C32]/25 bg-white px-3.5 py-2 sm:py-1.5 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] disabled:opacity-40 whitespace-nowrap"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Añadir nivel</span>
@@ -706,15 +706,15 @@ export const SettingsPage: React.FC = () => {
               type="button"
               onClick={() => saveSchoolMutation.mutate()}
               disabled={!schoolForm.name.trim() || saveSchoolMutation.isPending}
-              className="inline-flex items-center gap-2 rounded-md bg-[#173C32] px-5 py-2.5 text-sm font-medium text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
+              className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-md bg-[#173C32] px-5 py-2.5 text-sm font-medium text-[#FAF8F3] hover:bg-[#102B25] disabled:opacity-50"
             >
               <Save className="w-4 h-4 text-[#D4B46A]" />
               <span>{saveSchoolMutation.isPending ? 'Guardando...' : 'Guardar cambios'}</span>
             </button>
           </SurfaceCard>
 
-          <div className="lg:col-span-4 space-y-6">
-            <SurfaceCard className="p-6 space-y-3">
+          <div className="lg:col-span-4 space-y-5 sm:space-y-6">
+            <SurfaceCard className="p-4 sm:p-6 space-y-3">
               <div className="flex items-center gap-2 text-[#102B25]">
                 <Shield className="w-4 h-4 text-[#7A5E26]" />
                 <h3 className="font-serif text-xl font-semibold">Licencia Anual EQUUS</h3>
@@ -732,7 +732,7 @@ export const SettingsPage: React.FC = () => {
             </SurfaceCard>
 
             {isOwner && (
-              <SurfaceCard className="p-6 space-y-3">
+              <SurfaceCard className="p-4 sm:p-6 space-y-3">
                 <div className="flex items-center gap-2 text-[#102B25]">
                   <Database className="w-4 h-4 text-[#7A5E26]" />
                   <h3 className="font-serif text-xl font-semibold">Datos y almacenamiento</h3>
@@ -747,7 +747,7 @@ export const SettingsPage: React.FC = () => {
                   type="button"
                   disabled={seedSampleMutation.isPending}
                   onClick={() => seedSampleMutation.mutate()}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-md border border-[#173C32]/25 bg-white px-3.5 py-2 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] disabled:opacity-50"
+                  className="w-full min-h-[42px] inline-flex items-center justify-center gap-2 rounded-md border border-[#173C32]/25 bg-white px-3.5 py-2 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] disabled:opacity-50"
                 >
                   <span>
                     {seedSampleMutation.isPending
@@ -770,88 +770,163 @@ export const SettingsPage: React.FC = () => {
             </p>
             <Link
               to="/usuarios"
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#173C32] px-3.5 py-2 text-xs font-medium text-[#FAF8F3] hover:bg-[#102B25] whitespace-nowrap shrink-0"
+              className="min-h-[42px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 rounded-md bg-[#173C32] px-3.5 py-2 text-xs font-medium text-[#FAF8F3] hover:bg-[#102B25] whitespace-nowrap shrink-0"
             >
               <span>Abrir módulo de Usuarios →</span>
             </Link>
           </SurfaceCard>
-          <SurfaceCard className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-[#173C32]/15 bg-[#EFE9DA]/45 text-xs text-[#465850]">
-                  <th className="py-3.5 px-5 font-semibold">Usuario</th>
-                  <th className="py-3.5 px-5 font-semibold">Correo</th>
-                  <th className="py-3.5 px-5 font-semibold">Rol asignado</th>
-                  <th className="py-3.5 px-5 font-semibold">Estado</th>
-                  <th className="py-3.5 px-5 font-semibold">Ingreso</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#173C32]/10">
-                {(usersData?.users || []).map((u) => {
-                  const isSelf = u.profileId === me?.profile.id;
-                  return (
-                    <tr key={u.membershipId} className="hover:bg-[#EFE9DA]/55">
-                      <td className="py-3.5 px-5 font-medium text-[#102B25]">
-                        {u.fullName}
-                        {isSelf ? ' (Tú)' : ''}
-                      </td>
-                      <td className="py-3.5 px-5 text-xs text-[#465850]">{u.email}</td>
-                      <td className="py-3.5 px-5 text-xs">
-                        {isOwner ? (
-                          <select
-                            value={u.role}
-                            disabled={isSelf || updateRoleMutation.isPending}
-                            onChange={(e) =>
-                              updateRoleMutation.mutate({
-                                membershipId: u.membershipId,
-                                role: e.target.value,
-                                status: u.status as 'active' | 'suspended',
-                              })
-                            }
-                            className="rounded border border-[#252A28]/25 bg-white px-2.5 py-1 text-xs text-[#1B221F] disabled:opacity-60"
-                          >
-                            <option value="owner">Propietario</option>
-                            <option value="admin">Administrador</option>
-                            <option value="instructor">Instructor</option>
-                            <option value="student">Estudiante</option>
-                            <option value="guardian">Acudiente</option>
-                          </select>
-                        ) : (
-                          <span>{ROLE_LABELS[u.role] || u.role}</span>
-                        )}
-                      </td>
-                      <td className="py-3.5 px-5 text-xs">
-                        {isOwner ? (
-                          <select
-                            value={u.status}
-                            disabled={isSelf || updateRoleMutation.isPending}
-                            onChange={(e) =>
-                              updateRoleMutation.mutate({
-                                membershipId: u.membershipId,
-                                role: u.role,
-                                status: e.target.value as 'active' | 'suspended',
-                              })
-                            }
-                            className="rounded border border-[#252A28]/25 bg-white px-2.5 py-1 text-xs text-[#1B221F] disabled:opacity-60"
-                          >
-                            <option value="active">Activo</option>
-                            <option value="suspended">Suspendido</option>
-                          </select>
-                        ) : (
-                          <span>{u.status === 'active' ? 'Activo' : 'Suspendido'}</span>
-                        )}
-                      </td>
-                      <td className="py-3.5 px-5 text-xs text-[#465850] tabular-nums">
+          <SurfaceCard className="overflow-hidden">
+            {/* Mobile Users List */}
+            <div className="md:hidden divide-y divide-[#173C32]/12">
+              {(usersData?.users || []).map((u) => {
+                const isSelf = u.profileId === me?.profile.id;
+                return (
+                  <div key={u.membershipId} className="p-4 space-y-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="font-medium text-sm text-[#102B25] truncate">
+                          {u.fullName}
+                          {isSelf ? ' (Tú)' : ''}
+                        </p>
+                        <p className="text-xs text-[#465850] truncate">{u.email}</p>
+                      </div>
+                      <span className="text-[11px] text-[#465850] tabular-nums shrink-0">
                         {formatDate(u.createdAt)}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2">
+                      {isOwner ? (
+                        <select
+                          value={u.role}
+                          disabled={isSelf || updateRoleMutation.isPending}
+                          onChange={(e) =>
+                            updateRoleMutation.mutate({
+                              membershipId: u.membershipId,
+                              role: e.target.value,
+                              status: u.status as 'active' | 'suspended',
+                            })
+                          }
+                          className="min-h-[40px] rounded-md border border-[#252A28]/25 bg-white px-2.5 py-1.5 text-xs text-[#1B221F] disabled:opacity-60"
+                        >
+                          <option value="owner">Propietario</option>
+                          <option value="admin">Administrador</option>
+                          <option value="instructor">Instructor</option>
+                          <option value="student">Estudiante</option>
+                          <option value="guardian">Acudiente</option>
+                        </select>
+                      ) : (
+                        <span className="text-xs font-medium text-[#102B25] flex items-center">
+                          {ROLE_LABELS[u.role] || u.role}
+                        </span>
+                      )}
+
+                      {isOwner ? (
+                        <select
+                          value={u.status}
+                          disabled={isSelf || updateRoleMutation.isPending}
+                          onChange={(e) =>
+                            updateRoleMutation.mutate({
+                              membershipId: u.membershipId,
+                              role: u.role,
+                              status: e.target.value as 'active' | 'suspended',
+                            })
+                          }
+                          className="min-h-[40px] rounded-md border border-[#252A28]/25 bg-white px-2.5 py-1.5 text-xs text-[#1B221F] disabled:opacity-60"
+                        >
+                          <option value="active">Activo</option>
+                          <option value="suspended">Suspendido</option>
+                        </select>
+                      ) : (
+                        <span className="text-xs text-[#465850] flex items-center justify-end">
+                          {u.status === 'active' ? 'Activo' : 'Suspendido'}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Users Table */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-[#173C32]/15 bg-[#EFE9DA]/45 text-xs text-[#465850]">
+                    <th className="py-3.5 px-5 font-semibold">Usuario</th>
+                    <th className="py-3.5 px-5 font-semibold">Correo</th>
+                    <th className="py-3.5 px-5 font-semibold">Rol asignado</th>
+                    <th className="py-3.5 px-5 font-semibold">Estado</th>
+                    <th className="py-3.5 px-5 font-semibold">Ingreso</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#173C32]/10">
+                  {(usersData?.users || []).map((u) => {
+                    const isSelf = u.profileId === me?.profile.id;
+                    return (
+                      <tr key={u.membershipId} className="hover:bg-[#EFE9DA]/55">
+                        <td className="py-3.5 px-5 font-medium text-[#102B25]">
+                          {u.fullName}
+                          {isSelf ? ' (Tú)' : ''}
+                        </td>
+                        <td className="py-3.5 px-5 text-xs text-[#465850]">{u.email}</td>
+                        <td className="py-3.5 px-5 text-xs">
+                          {isOwner ? (
+                            <select
+                              value={u.role}
+                              disabled={isSelf || updateRoleMutation.isPending}
+                              onChange={(e) =>
+                                updateRoleMutation.mutate({
+                                  membershipId: u.membershipId,
+                                  role: e.target.value,
+                                  status: u.status as 'active' | 'suspended',
+                                })
+                              }
+                              className="rounded border border-[#252A28]/25 bg-white px-2.5 py-1 text-xs text-[#1B221F] disabled:opacity-60"
+                            >
+                              <option value="owner">Propietario</option>
+                              <option value="admin">Administrador</option>
+                              <option value="instructor">Instructor</option>
+                              <option value="student">Estudiante</option>
+                              <option value="guardian">Acudiente</option>
+                            </select>
+                          ) : (
+                            <span>{ROLE_LABELS[u.role] || u.role}</span>
+                          )}
+                        </td>
+                        <td className="py-3.5 px-5 text-xs">
+                          {isOwner ? (
+                            <select
+                              value={u.status}
+                              disabled={isSelf || updateRoleMutation.isPending}
+                              onChange={(e) =>
+                                updateRoleMutation.mutate({
+                                  membershipId: u.membershipId,
+                                  role: u.role,
+                                  status: e.target.value as 'active' | 'suspended',
+                                })
+                              }
+                              className="rounded border border-[#252A28]/25 bg-white px-2.5 py-1 text-xs text-[#1B221F] disabled:opacity-60"
+                            >
+                              <option value="active">Activo</option>
+                              <option value="suspended">Suspendido</option>
+                            </select>
+                          ) : (
+                            <span>{u.status === 'active' ? 'Activo' : 'Suspendido'}</span>
+                          )}
+                        </td>
+                        <td className="py-3.5 px-5 text-xs text-[#465850] tabular-nums">
+                          {formatDate(u.createdAt)}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           </SurfaceCard>
 
-          <SurfaceCard className="p-6 space-y-4">
+          <SurfaceCard className="p-4 sm:p-6 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#173C32]/14 pb-3">
               <div>
                 <h3 className="font-serif text-xl font-semibold text-[#102B25]">
@@ -868,7 +943,7 @@ export const SettingsPage: React.FC = () => {
                 onChange={(e) =>
                   setPermRoleFilter(e.target.value as 'admin' | 'instructor' | 'student' | 'guardian')
                 }
-                className="rounded-md border border-[#252A28]/25 bg-white px-3 py-1.5 text-xs font-medium text-[#102B25]"
+                className="min-h-[42px] sm:min-h-0 rounded-md border border-[#252A28]/25 bg-white px-3 py-2 sm:py-1.5 text-sm sm:text-xs font-medium text-[#102B25]"
               >
                 <option value="admin">Administrador</option>
                 <option value="instructor">Instructor</option>
@@ -881,12 +956,12 @@ export const SettingsPage: React.FC = () => {
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="border-b border-[#173C32]/14 text-[#465850]">
-                    <th className="py-2.5 pr-4 font-semibold">Módulo</th>
-                    <th className="py-2.5 px-3 font-semibold text-center">Leer</th>
-                    <th className="py-2.5 px-3 font-semibold text-center">Crear</th>
-                    <th className="py-2.5 px-3 font-semibold text-center">Editar</th>
-                    <th className="py-2.5 px-3 font-semibold text-center">Eliminar</th>
-                    <th className="py-2.5 px-3 font-semibold text-center">Exportar</th>
+                    <th className="py-2.5 pr-4 font-semibold whitespace-nowrap">Módulo</th>
+                    <th className="py-2.5 px-2.5 sm:px-3 font-semibold text-center whitespace-nowrap">Leer</th>
+                    <th className="py-2.5 px-2.5 sm:px-3 font-semibold text-center whitespace-nowrap">Crear</th>
+                    <th className="py-2.5 px-2.5 sm:px-3 font-semibold text-center whitespace-nowrap">Editar</th>
+                    <th className="py-2.5 px-2.5 sm:px-3 font-semibold text-center whitespace-nowrap">Eliminar</th>
+                    <th className="py-2.5 px-2.5 sm:px-3 font-semibold text-center whitespace-nowrap">Exportar</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#173C32]/10">
@@ -920,17 +995,19 @@ export const SettingsPage: React.FC = () => {
 
                     return (
                       <tr key={mod.key} className="hover:bg-[#EFE9DA]/55">
-                        <td className="py-2.5 pr-4 font-medium text-[#102B25]">{mod.label}</td>
+                        <td className="py-2 pr-4 font-medium text-[#102B25] whitespace-nowrap">{mod.label}</td>
                         {(['canRead', 'canCreate', 'canUpdate', 'canDelete', 'canExport'] as const).map(
                           (f) => (
-                            <td key={f} className="py-2.5 px-3 text-center">
-                              <input
-                                type="checkbox"
-                                checked={row[f]}
-                                disabled={!isOwner || updatePermMutation.isPending}
-                                onChange={() => toggleField(f)}
-                                className="accent-[#173C32]"
-                              />
+                            <td key={f} className="py-1.5 px-2 text-center">
+                              <label className="inline-flex items-center justify-center min-w-[36px] min-h-[36px] cursor-pointer">
+                                <input
+                                  type="checkbox"
+                                  checked={row[f]}
+                                  disabled={!isOwner || updatePermMutation.isPending}
+                                  onChange={() => toggleField(f)}
+                                  className="h-4 w-4 accent-[#173C32]"
+                                />
+                              </label>
                             </td>
                           )
                         )}
@@ -945,47 +1022,76 @@ export const SettingsPage: React.FC = () => {
       )}
 
       {tab === 'audit' && isAdmin && (
-        <SurfaceCard className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-[#173C32]/15 bg-[#EFE9DA]/45 text-xs text-[#465850]">
-                <th className="py-3.5 px-5 font-semibold">Fecha y hora</th>
-                <th className="py-3.5 px-5 font-semibold">Usuario</th>
-                <th className="py-3.5 px-5 font-semibold">Operación</th>
-                <th className="py-3.5 px-5 font-semibold">Entidad</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#173C32]/10">
-              {(auditData?.logs || []).length === 0 ? (
-                <tr>
-                  <td colSpan={4} className="py-10 text-center text-xs text-[#465850]">
-                    No existen registros de auditoría en esta escuela todavía.
-                  </td>
-                </tr>
-              ) : (
-                (auditData?.logs || []).map((log) => (
-                  <tr key={log.id} className="hover:bg-[#EFE9DA]/55">
-                    <td className="py-3 px-5 text-xs text-[#465850] tabular-nums whitespace-nowrap">
+        <SurfaceCard className="overflow-hidden">
+          {/* Mobile Audit Log List */}
+          <div className="md:hidden divide-y divide-[#173C32]/12">
+            {(auditData?.logs || []).length === 0 ? (
+              <div className="py-10 px-4 text-center text-xs text-[#465850]">
+                No existen registros de auditoría en esta escuela todavía.
+              </div>
+            ) : (
+              (auditData?.logs || []).map((log) => (
+                <div key={log.id} className="p-4 space-y-1.5 text-xs">
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="font-mono font-semibold text-[#102B25] break-all">{log.action}</p>
+                    <span className="text-[11px] text-[#465850] tabular-nums shrink-0">
                       {formatDateTime(log.createdAt)}
-                    </td>
-                    <td className="py-3 px-5 text-xs text-[#252A28]">
-                      {log.actorEmail} ({ROLE_LABELS[log.actorRole || ''] || log.actorRole})
-                    </td>
-                    <td className="py-3 px-5 text-xs font-mono text-[#102B25]">{log.action}</td>
-                    <td className="py-3 px-5 text-xs text-[#465850]">
-                      {log.entityType} {log.entityId ? `#${log.entityId}` : ''}
+                    </span>
+                  </div>
+                  <p className="text-[#252A28] truncate">
+                    {log.actorEmail} ({ROLE_LABELS[log.actorRole || ''] || log.actorRole})
+                  </p>
+                  <p className="text-[11px] text-[#465850]">
+                    {log.entityType} {log.entityId ? `#${log.entityId}` : ''}
+                  </p>
+                </div>
+              ))
+            )}
+          </div>
+
+          {/* Desktop Audit Log Table */}
+          <div className="hidden md:block overflow-x-auto">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-[#173C32]/15 bg-[#EFE9DA]/45 text-xs text-[#465850]">
+                  <th className="py-3.5 px-5 font-semibold">Fecha y hora</th>
+                  <th className="py-3.5 px-5 font-semibold">Usuario</th>
+                  <th className="py-3.5 px-5 font-semibold">Operación</th>
+                  <th className="py-3.5 px-5 font-semibold">Entidad</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#173C32]/10">
+                {(auditData?.logs || []).length === 0 ? (
+                  <tr>
+                    <td colSpan={4} className="py-10 text-center text-xs text-[#465850]">
+                      No existen registros de auditoría en esta escuela todavía.
                     </td>
                   </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+                ) : (
+                  (auditData?.logs || []).map((log) => (
+                    <tr key={log.id} className="hover:bg-[#EFE9DA]/55">
+                      <td className="py-3 px-5 text-xs text-[#465850] tabular-nums whitespace-nowrap">
+                        {formatDateTime(log.createdAt)}
+                      </td>
+                      <td className="py-3 px-5 text-xs text-[#252A28]">
+                        {log.actorEmail} ({ROLE_LABELS[log.actorRole || ''] || log.actorRole})
+                      </td>
+                      <td className="py-3 px-5 text-xs font-mono text-[#102B25]">{log.action}</td>
+                      <td className="py-3 px-5 text-xs text-[#465850]">
+                        {log.entityType} {log.entityId ? `#${log.entityId}` : ''}
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
         </SurfaceCard>
       )}
 
       {tab === 'prefs' && data?.notificationPreferences && (
-        <SurfaceCard className="p-6 max-w-lg space-y-4">
-          <h2 className="font-serif text-2xl font-semibold text-[#102B25]">
+        <SurfaceCard className="p-4 sm:p-6 max-w-lg space-y-4">
+          <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#102B25]">
             Preferencias de notificación
           </h2>
           {(
@@ -996,13 +1102,16 @@ export const SettingsPage: React.FC = () => {
               ['healthAlerts', 'Avisos administrativos de control sanitario equino'],
             ] as Array<[keyof typeof data.notificationPreferences, string]>
           ).map(([field, label]) => (
-            <label key={field} className="flex items-center justify-between gap-4 text-sm py-2 border-b border-[#173C32]/10">
+            <label
+              key={field}
+              className="flex items-center justify-between gap-4 text-sm py-2.5 min-h-[44px] border-b border-[#173C32]/10 last:border-b-0 cursor-pointer"
+            >
               <span className="text-[#252A28]">{label}</span>
               <input
                 type="checkbox"
                 checked={Boolean(data.notificationPreferences?.[field])}
                 onChange={(e) => savePrefsMutation.mutate({ [field]: e.target.checked })}
-                className="accent-[#173C32]"
+                className="h-4 w-4 accent-[#173C32] shrink-0"
               />
             </label>
           ))}

@@ -18,6 +18,7 @@ import { ReportsPage } from './pages/ReportsPage.tsx';
 import { SettingsPage } from './pages/SettingsPage.tsx';
 import { UsersPage } from './pages/UsersPage.tsx';
 import { ProfilePage } from './pages/ProfilePage.tsx';
+import { QrCheckInPage } from './pages/QrCheckInPage.tsx';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -105,6 +106,7 @@ const AuthenticatedRouter: React.FC = () => {
             </RoleGate>
           }
         />
+        <Route path="/asistencia-qr" element={<QrCheckInPage />} />
         <Route
           path="/paquetes"
           element={

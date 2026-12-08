@@ -10,6 +10,7 @@ import scheduleRouter from './src/server/routes/schedule.ts';
 import financeRouter from './src/server/routes/finance.ts';
 import evaluationsRouter from './src/server/routes/evaluations.ts';
 import settingsRouter from './src/server/routes/settings.ts';
+import qrAttendanceRouter from './src/server/routes/qrAttendance.ts';
 
 dotenv.config();
 
@@ -39,6 +40,7 @@ app.use('/api', coreRouter);
 app.use('/api', studentsRouter);
 app.use('/api', horsesRouter);
 app.use('/api', scheduleRouter);
+app.use('/api', qrAttendanceRouter);
 app.use('/api', financeRouter);
 app.use('/api', evaluationsRouter);
 app.use('/api', settingsRouter);
