@@ -40,6 +40,9 @@ function formatAuthError(err: unknown): string {
   if (code === 'auth/account-exists-with-different-credential') {
     return 'Ya existe una cuenta registrada con este correo usando otro método de acceso.';
   }
+  if (code === 'auth/invalid-credential') {
+    return 'Google rechazó o devolvió una respuesta inválida al validar el acceso (auth/invalid-credential). Intenta nuevamente, prueba en una ventana de incógnito sin bloqueadores/extensiones, o verifica en Firebase Console → Authentication → Sign-in method → Google que el Client ID y Client Secret web estén guardados correctamente.';
+  }
   if (code === 'auth/internal-error') {
     const rawDetail = extractErrorMessage(e.customData?.originalError ?? e.message, '');
     return rawDetail
