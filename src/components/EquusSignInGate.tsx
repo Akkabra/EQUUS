@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AlertTriangle, ArrowRight, ShieldCheck } from 'lucide-react';
+import { AlertTriangle, ArrowRight, ShieldCheck, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
 import { Button } from '../ui/components.tsx';
 import { PWAInstallButton } from './PWAInstallButton.tsx';
@@ -26,7 +26,7 @@ const GoogleMark: React.FC = () => (
 );
 
 export const EquusSignInGate: React.FC = () => {
-  const { signInWithGoogle, meError } = useAuth();
+  const { signInWithGoogle, meError, clearError } = useAuth();
   const [signingIn, setSigningIn] = useState(false);
   const isQrCheckInFlow =
     typeof window !== 'undefined' && window.location.pathname.startsWith('/asistencia-qr');
@@ -102,7 +102,15 @@ export const EquusSignInGate: React.FC = () => {
                 className="mt-6 rounded-lg border border-[#9E2A2B]/35 bg-[#9E2A2B]/10 px-4 py-3 text-xs text-[#7F1D1D] flex items-start gap-2.5 leading-relaxed"
               >
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#9E2A2B]" />
-                <span>{meError}</span>
+                <span className="flex-1">{meError}</span>
+                <button
+                  type="button"
+                  onClick={clearError}
+                  aria-label="Cerrar aviso"
+                  className="shrink-0 p-0.5 rounded text-[#9E2A2B]/80 hover:text-[#7F1D1D] hover:bg-[#9E2A2B]/10 transition-colors"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
               </div>
             )}
 

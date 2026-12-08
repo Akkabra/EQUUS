@@ -1,7 +1,8 @@
 import type { Request, Response, NextFunction } from 'express';
+import type { DecodedIdToken } from 'firebase-admin/auth';
 import { and, eq } from 'drizzle-orm';
 import { adminAuth } from '../lib/firebase-admin.ts';
-import { db } from '../db/index.ts';
+import { db, isDatabaseConfigured } from '../db/index.ts';
 import {
   auditLogs,
   guardians,
@@ -53,12 +54,26 @@ export const requireAuth = async (req: AuthRequest, res: Response, next: NextFun
     return res.status(401).json({ error: 'No autorizado: token vacío.' });
   }
 
+  let decoded: DecodedIdToken;
   try {
-    const decoded = await adminAuth.verifyIdToken(token);
-    if (!decoded.email) {
-      return res.status(401).json({ error: 'Cuenta sin correo electrónico verificado.' });
-    }
+    decoded = await adminAuth.verifyIdToken(token);
+  } catch (error) {
+    console.error('Error verifying Firebase ID token:', error);
+    return res.status(401).json({ error: 'Sesión inválida o expirada. Inicia sesión nuevamente.' });
+  }
 
+  if (!decoded.email) {
+    return res.status(401).json({ error: 'Cuenta sin correo electrónico verificado.' });
+  }
+
+  if (!isDatabaseConfigured()) {
+    return res.status(503).json({
+      error:
+        'La base de datos PostgreSQL no está configurada. Agrega DATABASE_URL en las variables de entorno de tu servidor.',
+    });
+  }
+
+  try {
     const synced = await getOrCreateProfileAndRole(
       decoded.uid,
       decoded.email,
@@ -90,8 +105,10 @@ export const requireAuth = async (req: AuthRequest, res: Response, next: NextFun
 
     next();
   } catch (error) {
-    console.error('Error verifying Firebase ID token:', error);
-    return res.status(401).json({ error: 'Sesión inválida o expirada. Inicia sesión nuevamente.' });
+    console.error('Error syncing user profile with PostgreSQL:', error);
+    return res.status(500).json({
+      error: 'Error conectando con la base de datos PostgreSQL. Verifica DATABASE_URL y el acceso SSL.',
+    });
   }
 };
 

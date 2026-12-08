@@ -100,11 +100,22 @@ export async function apiRequest<T>(
   }
 
   const contentType = response.headers.get('content-type') || '';
+  if (response.status === 204) {
+    return undefined as T;
+  }
+
   const data = contentType.includes('application/json') ? await response.json() : null;
 
   if (!response.ok) {
     const message = extractErrorMessage(data, `Error de servidor (${response.status})`);
     throw new ApiError(message, response.status);
+  }
+
+  if (!contentType.includes('application/json')) {
+    throw new ApiError(
+      'El servidor no devolvió una respuesta JSON válida de la API.',
+      404
+    );
   }
 
   return data as T;

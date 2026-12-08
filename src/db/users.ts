@@ -1,5 +1,6 @@
 import { and, desc, eq, isNull } from 'drizzle-orm';
 import { db } from './index.ts';
+import { ensureSchemaReady } from './bootstrapSchema.ts';
 import {
   profiles,
   schools,
@@ -108,6 +109,7 @@ export async function ensureDefaultRolePermissions(schoolId: number) {
 
 export async function ensureSchoolBootstrap() {
   try {
+    await ensureSchemaReady();
     const existingSchools = await db.select().from(schools).limit(1);
     let school = existingSchools[0];
 

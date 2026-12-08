@@ -1,12 +1,38 @@
+import fs from 'fs';
+import path from 'path';
 import { initializeApp, getApps, getApp, cert, type App } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { getMessaging } from 'firebase-admin/messaging';
-import firebaseConfig from '../../firebase-applet-config.json' with { type: 'json' };
+
+function resolveFirebaseProjectId(): string {
+  const envProjectId = (
+    process.env.FIREBASE_PROJECT_ID ||
+    process.env.VITE_FIREBASE_PROJECT_ID ||
+    ''
+  ).trim();
+  if (envProjectId) return envProjectId;
+
+  const candidatePaths = [
+    path.resolve(process.cwd(), 'firebase-applet-config.json'),
+    path.resolve(import.meta.dirname, '../../firebase-applet-config.json'),
+  ];
+  for (const configPath of candidatePaths) {
+    try {
+      if (fs.existsSync(configPath)) {
+        const parsed = JSON.parse(fs.readFileSync(configPath, 'utf8')) as { projectId?: string };
+        if (parsed.projectId) return parsed.projectId;
+      }
+    } catch {
+      // Try next candidate
+    }
+  }
+  return 'model-river-pg33w';
+}
 
 const defaultAdminApp: App = getApps().length
   ? getApp()
   : initializeApp({
-      projectId: firebaseConfig.projectId,
+      projectId: resolveFirebaseProjectId(),
     });
 
 interface ServiceAccountShape {

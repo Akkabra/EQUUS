@@ -131,12 +131,20 @@ export interface MePayload {
   };
 }
 
+function formatMeError(err: unknown): string {
+  if (err instanceof ApiError && err.status === 404) {
+    return 'No se encontró el servidor de la aplicación (/api/me). Este enlace está sirviendo solo la interfaz sin el backend activo; abre la aplicación publicada desde AI Studio o con su servidor Node conectado.';
+  }
+  return extractErrorMessage(err, 'No se pudo validar tu sesión con el servidor.');
+}
+
 interface AuthContextValue {
   firebaseUser: User | null;
   authReady: boolean;
   me: MePayload | null;
   meLoading: boolean;
   meError: string | null;
+  clearError: () => void;
   signInWithGoogle: () => Promise<void>;
   logout: () => Promise<void>;
   refreshMe: () => void;
@@ -149,6 +157,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [authActionError, setAuthActionError] = useState<string | null>(null);
+  const [hasAttemptedSignIn, setHasAttemptedSignIn] = useState(false);
   const queryClient = useQueryClient();
 
   useEffect(() => {
@@ -166,22 +175,40 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     queryKey: ['me', firebaseUser?.uid],
     queryFn: () => apiRequest<MePayload>('/api/me'),
     enabled: authReady && !!firebaseUser,
-    retry: 1,
+    retry: (failureCount, err) => {
+      if (err instanceof ApiError && (err.status === 401 || err.status === 403 || err.status === 404)) {
+        return false;
+      }
+      return failureCount < 1;
+    },
   });
 
   useEffect(() => {
-    if (error instanceof ApiError && error.status === 401 && firebaseUser) {
-      setAuthActionError(
-        extractErrorMessage(
-          error,
-          'Tu sesión anterior expiró o cambió de entorno. Inicia sesión nuevamente con Google.'
-        )
-      );
+    if (!(error instanceof ApiError) || !firebaseUser) return;
+
+    if (error.status === 401) {
+      if (hasAttemptedSignIn) {
+        setAuthActionError(
+          extractErrorMessage(
+            error,
+            'Tu sesión anterior expiró o cambió de entorno. Inicia sesión nuevamente con Google.'
+          )
+        );
+      }
+      void signOut(auth);
+      return;
+    }
+
+    if (error.status === 404) {
+      if (hasAttemptedSignIn) {
+        setAuthActionError(formatMeError(error));
+      }
       void signOut(auth);
     }
-  }, [error, firebaseUser]);
+  }, [error, firebaseUser, hasAttemptedSignIn]);
 
   const signInWithGoogle = async () => {
+    setHasAttemptedSignIn(true);
     setAuthActionError(null);
     try {
       const credential = await signInWithPopup(auth, googleAuthProvider);
@@ -196,7 +223,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  const clearError = () => {
+    setAuthActionError(null);
+    if (error) {
+      queryClient.removeQueries({ queryKey: ['me'] });
+    }
+  };
+
   const logout = async () => {
+    setHasAttemptedSignIn(false);
     setAuthActionError(null);
     await signOut(auth);
     queryClient.clear();
@@ -212,9 +247,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return Boolean(found && found[action]);
   };
 
-  const queryErrorText = error
-    ? extractErrorMessage(error, 'No se pudo validar tu sesión con el servidor.')
-    : null;
+  const isPassiveTransientFailure =
+    !hasAttemptedSignIn &&
+    error instanceof ApiError &&
+    (error.status === 401 || error.status === 404);
+
+  const queryErrorText =
+    error && !isPassiveTransientFailure ? formatMeError(error) : null;
 
   return (
     <AuthContext.Provider
@@ -224,6 +263,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         me: data || null,
         meLoading: isLoading,
         meError: authActionError || queryErrorText,
+        clearError,
         signInWithGoogle,
         logout,
         refreshMe: () => refetch(),
