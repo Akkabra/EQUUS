@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import app from '../src/server/app.ts';
+import app from './app.ts';
 
 export default function handler(req: IncomingMessage, res: ServerResponse) {
   try {
