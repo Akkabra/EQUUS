@@ -13,10 +13,10 @@ await build({
   format: 'esm',
   target: 'node20',
   packages: 'external',
-  outfile: path.join(outDir, 'index.mjs'),
+  outfile: path.join(outDir, '_bundle.mjs'),
   banner: {
     js: '// Auto-generated single-file ESM bundle for Vercel Serverless Functions\n',
   },
 });
 
-console.log('Built api/index.mjs for Vercel serverless runtime.');
+console.log('Built api/_bundle.mjs for Vercel serverless runtime.');
