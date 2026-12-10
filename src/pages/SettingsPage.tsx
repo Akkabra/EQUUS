@@ -731,7 +731,7 @@ export const SettingsPage: React.FC = () => {
               )}
             </SurfaceCard>
 
-            {isOwner && (
+            {isAdmin && (
               <SurfaceCard className="p-4 sm:p-6 space-y-3">
                 <div className="flex items-center gap-2 text-[#102B25]">
                   <Database className="w-4 h-4 text-[#7A5E26]" />
@@ -740,21 +740,29 @@ export const SettingsPage: React.FC = () => {
                 <p className="text-xs text-[#465850] leading-relaxed">
                   Toda la información operativa (estudiantes, instructores, caballos, agenda, pagos,
                   evaluaciones y fotografías) se guarda en{' '}
-                  <strong className="text-[#102B25]">PostgreSQL (Google Cloud SQL)</strong>, con acceso
-                  autenticado mediante <strong className="text-[#102B25]">Firebase Authentication</strong>.
+                  <strong className="text-[#102B25]">PostgreSQL</strong>, con respaldos automáticos en la
+                  nube y exportación integral.
                 </p>
-                <button
-                  type="button"
-                  disabled={seedSampleMutation.isPending}
-                  onClick={() => seedSampleMutation.mutate()}
-                  className="w-full min-h-[42px] inline-flex items-center justify-center gap-2 rounded-md border border-[#173C32]/25 bg-white px-3.5 py-2 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] disabled:opacity-50"
+                <Link
+                  to="/respaldos"
+                  className="w-full min-h-[42px] inline-flex items-center justify-center gap-2 rounded-md bg-[#173C32] px-3.5 py-2 text-xs font-medium text-[#FAF8F3] hover:bg-[#102B25] transition-colors"
                 >
-                  <span>
-                    {seedSampleMutation.isPending
-                      ? 'Cargando perfiles...'
-                      : 'Cargar / completar perfiles de ejemplo'}
-                  </span>
-                </button>
+                  <span>Gestionar respaldos y exportación →</span>
+                </Link>
+                {isOwner && (
+                  <button
+                    type="button"
+                    disabled={seedSampleMutation.isPending}
+                    onClick={() => seedSampleMutation.mutate()}
+                    className="w-full min-h-[42px] inline-flex items-center justify-center gap-2 rounded-md border border-[#173C32]/25 bg-white px-3.5 py-2 text-xs font-medium text-[#102B25] hover:bg-[#EFE9DA] disabled:opacity-50"
+                  >
+                    <span>
+                      {seedSampleMutation.isPending
+                        ? 'Cargando perfiles...'
+                        : 'Cargar / completar perfiles de ejemplo'}
+                    </span>
+                  </button>
+                )}
               </SurfaceCard>
             )}
           </div>

@@ -19,6 +19,8 @@ import { SettingsPage } from './pages/SettingsPage.tsx';
 import { UsersPage } from './pages/UsersPage.tsx';
 import { ProfilePage } from './pages/ProfilePage.tsx';
 import { QrCheckInPage } from './pages/QrCheckInPage.tsx';
+import { BackupsPage } from './pages/BackupsPage.tsx';
+import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -137,6 +139,16 @@ const AuthenticatedRouter: React.FC = () => {
           element={
             <RoleGate allowed={['owner', 'admin']}>
               <UsersPage />
+            </RoleGate>
+          }
+        />
+        <Route
+          path="/respaldos"
+          element={
+            <RoleGate allowed={['owner', 'admin']}>
+              <ErrorBoundary>
+                <BackupsPage />
+              </ErrorBoundary>
             </RoleGate>
           }
         />

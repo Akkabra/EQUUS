@@ -8,6 +8,7 @@ import financeRouter from './routes/finance.ts';
 import evaluationsRouter from './routes/evaluations.ts';
 import settingsRouter from './routes/settings.ts';
 import qrAttendanceRouter from './routes/qrAttendance.ts';
+import backupsRouter from './routes/backups.ts';
 
 const app = express();
 
@@ -38,6 +39,7 @@ app.use('/api', qrAttendanceRouter);
 app.use('/api', financeRouter);
 app.use('/api', evaluationsRouter);
 app.use('/api', settingsRouter);
+app.use('/api', backupsRouter);
 
 // API 404 fallback
 app.use('/api', (_req, res) => {

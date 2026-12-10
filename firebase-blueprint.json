@@ -1,0 +1,282 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized institutional administrator UID registered for EQUUS cloud backup management.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "grantedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "grantedByUid", "createdAt"]
+    },
+    "BackupConfig": {
+      "title": "BackupConfig",
+      "description": "Per-school automatic cloud backup policy, cadence, retention, and latest snapshot metadata.",
+      "type": "object",
+      "properties": {
+        "schoolKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^school_[0-9]+$"
+        },
+        "schoolId": {
+          "type": "integer"
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "autoBackupEnabled": {
+          "type": "boolean"
+        },
+        "cadenceHours": {
+          "type": "integer"
+        },
+        "retentionCount": {
+          "type": "integer"
+        },
+        "includeMediaInExports": {
+          "type": "boolean"
+        },
+        "lastBackupId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "lastBackupChecksum": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-f0-9]*$"
+        },
+        "lastBackupTrigger": {
+          "type": "string",
+          "enum": ["auto", "manual", "none"],
+          "maxLength": 16
+        },
+        "lastTotalRecords": {
+          "type": "integer"
+        },
+        "lastBackupAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "schoolKey",
+        "schoolId",
+        "schoolName",
+        "ownerUid",
+        "autoBackupEnabled",
+        "cadenceHours",
+        "retentionCount",
+        "includeMediaInExports",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CloudBackup": {
+      "title": "CloudBackup",
+      "description": "Metadata manifest for a cloud backup snapshot stored under a school backup config.",
+      "type": "object",
+      "properties": {
+        "backupId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^school_[0-9]+$"
+        },
+        "schoolId": {
+          "type": "integer"
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "trigger": {
+          "type": "string",
+          "enum": ["auto", "manual"],
+          "maxLength": 16
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "archived"],
+          "maxLength": 16
+        },
+        "createdByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "checksumSha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "chunkCount": {
+          "type": "integer"
+        },
+        "totalBytes": {
+          "type": "integer"
+        },
+        "totalRecords": {
+          "type": "integer"
+        },
+        "tableCounts": {
+          "type": "object",
+          "description": "Record counts per backed-up relational table."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "backupId",
+        "schoolKey",
+        "schoolId",
+        "schoolName",
+        "trigger",
+        "status",
+        "createdByUid",
+        "createdByName",
+        "checksumSha256",
+        "chunkCount",
+        "totalBytes",
+        "totalRecords",
+        "tableCounts",
+        "createdAt"
+      ]
+    },
+    "BackupChunk": {
+      "title": "BackupChunk",
+      "description": "Bounded native record batch belonging to a cloud backup snapshot (<= 200 rows per chunk).",
+      "type": "object",
+      "properties": {
+        "backupId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^school_[0-9]+$"
+        },
+        "tableName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_]+$"
+        },
+        "chunkIndex": {
+          "type": "integer"
+        },
+        "totalChunks": {
+          "type": "integer"
+        },
+        "createdByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "rows": {
+          "type": "array",
+          "description": "Bounded list of normalized relational records (max 200 items)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "backupId",
+        "schoolKey",
+        "tableName",
+        "chunkIndex",
+        "totalChunks",
+        "createdByUid",
+        "rows",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Authorized institutional admin UIDs permitted to manage school cloud backups."
+    },
+    "/backupConfigs/{schoolKey}": {
+      "schema": {
+        "$ref": "#/entities/BackupConfig"
+      },
+      "description": "Per-school automatic cloud backup schedule and metadata."
+    },
+    "/backupConfigs/{schoolKey}/cloudBackups/{backupId}": {
+      "schema": {
+        "$ref": "#/entities/CloudBackup"
+      },
+      "description": "Snapshot manifests for cloud backups belonging to a school."
+    },
+    "/backupConfigs/{schoolKey}/cloudBackups/{backupId}/chunks/{chunkId}": {
+      "schema": {
+        "$ref": "#/entities/BackupChunk"
+      },
+      "description": "Bounded native record chunks for a cloud backup snapshot."
+    }
+  }
+}

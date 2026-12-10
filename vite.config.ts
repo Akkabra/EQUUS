@@ -94,6 +94,23 @@ export default defineConfig(() => {
         },
       }),
       {
+        name: 'strip-pwa-hmr-dev-script',
+        apply: 'serve',
+        transformIndexHtml: {
+          order: 'post',
+          handler(html: string, ctx) {
+            const hmrDisabled = ctx.server?.config.server.hmr === false;
+            if (!hmrDisabled) {
+              return html;
+            }
+            return html.replace(
+              /<script\s+id="vite-plugin-pwa:register-dev-sw"[\s\S]*?<\/script>\s*/g,
+              ''
+            );
+          },
+        },
+      },
+      {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
         closeBundle(error?: Error): void {
@@ -124,9 +141,21 @@ export default defineConfig(() => {
       },
     },
     resolve: {
+      dedupe: ['react', 'react-dom'],
       alias: {
         '@': path.resolve(import.meta.dirname, '.'),
       },
+    },
+    optimizeDeps: {
+      include: [
+        'react',
+        'react-dom',
+        'react-dom/client',
+        'react/jsx-runtime',
+        'react/jsx-dev-runtime',
+        '@tanstack/react-query',
+        'react-router-dom',
+      ],
     },
     server: {
       hmr: process.env.DISABLE_HMR !== 'true',

@@ -7,6 +7,7 @@ import {
   CalendarDays,
   CheckSquare,
   CreditCard,
+  DatabaseBackup,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -23,6 +24,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth, type EquusRole } from '../context/AuthContext.tsx';
 import { apiRequest } from '../lib/api.ts';
 import { ROLE_LABELS, formatDateTime } from '../lib/formatters.ts';
+import { runAutoBackupIfDue } from '../lib/firestoreBackups.ts';
 import {
   sanitizeActionUrl,
   subscribeForegroundFcm,
@@ -59,6 +61,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/evaluaciones', label: 'Evaluaciones', icon: Award, roles: ['owner', 'admin', 'instructor', 'student', 'guardian'], group: 'Administración' },
   { to: '/reportes', label: 'Reportes', icon: BarChart3, roles: ['owner', 'admin'], group: 'Administración' },
   { to: '/usuarios', label: 'Usuarios', icon: UserCog, roles: ['owner', 'admin'], group: 'Administración' },
+  { to: '/respaldos', label: 'Respaldos', icon: DatabaseBackup, roles: ['owner', 'admin'], group: 'Administración' },
   { to: '/configuracion', label: 'Configuración', icon: Settings, roles: ['owner', 'admin', 'instructor', 'student', 'guardian'], group: 'Administración' },
 ];
 
@@ -133,6 +136,25 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
     pushStatus?.vapidPublicKey,
     pushStatus?.fcmWebConfig,
   ]);
+
+  useEffect(() => {
+    if (!me?.school.id || (role !== 'owner' && role !== 'admin')) return;
+    let cancelled = false;
+    void runAutoBackupIfDue({
+      schoolId: me.school.id,
+      schoolName: me.school.name,
+      userName: me.profile.fullName,
+    }).then((result) => {
+      if (!cancelled && result.ran) {
+        queryClient.invalidateQueries({ queryKey: ['cloud-backups', me.school.id] });
+        queryClient.invalidateQueries({ queryKey: ['cloud-backup-config', me.school.id] });
+        queryClient.invalidateQueries({ queryKey: ['backups-audit'] });
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [me?.school.id, me?.school.name, me?.profile.fullName, role, queryClient]);
 
   useEffect(() => {
     if (!me?.profile.id) return;

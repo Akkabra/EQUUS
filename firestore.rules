@@ -1,0 +1,295 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSchoolKey(key) {
+      return key is string && key.size() >= 8 && key.size() <= 64 && key.matches('^school_[0-9]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedEmail() && request.auth.token.email == 'bragnar.11@gmail.com';
+    }
+
+    function isAdminUser() {
+      return isBootstrappedAdmin() || (
+        isVerifiedEmail() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isSchoolBackupOperator(schoolKey) {
+      return isAdminUser() || (
+        isVerifiedEmail() &&
+        exists(/databases/$(database)/documents/backupConfigs/$(schoolKey)) &&
+        get(/databases/$(database)/documents/backupConfigs/$(schoolKey)).data.ownerUid == request.auth.uid
+      );
+    }
+
+    function isValidAdminDoc(data) {
+      return data.keys().hasAll(['uid', 'email', 'grantedByUid', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'grantedByUid', 'createdAt']) &&
+        isValidId(data.uid) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
+        isValidId(data.grantedByUid) &&
+        data.grantedByUid == request.auth.uid &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidBackupConfig(data, schoolKey) {
+      return data.keys().hasAll([
+          'schoolKey',
+          'schoolId',
+          'schoolName',
+          'ownerUid',
+          'autoBackupEnabled',
+          'cadenceHours',
+          'retentionCount',
+          'includeMediaInExports',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'schoolKey',
+          'schoolId',
+          'schoolName',
+          'ownerUid',
+          'autoBackupEnabled',
+          'cadenceHours',
+          'retentionCount',
+          'includeMediaInExports',
+          'lastBackupId',
+          'lastBackupChecksum',
+          'lastBackupTrigger',
+          'lastTotalRecords',
+          'lastBackupAt',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.schoolKey is string && data.schoolKey == schoolKey &&
+        data.schoolId is int && data.schoolId >= 1 &&
+        data.schoolName is string && data.schoolName.size() >= 1 && data.schoolName.size() <= 160 &&
+        isValidId(data.ownerUid) &&
+        data.autoBackupEnabled is bool &&
+        data.cadenceHours is int && data.cadenceHours >= 1 && data.cadenceHours <= 720 &&
+        data.retentionCount is int && data.retentionCount >= 1 && data.retentionCount <= 50 &&
+        data.includeMediaInExports is bool &&
+        (!('lastBackupId' in data) || (data.lastBackupId is string && data.lastBackupId.size() <= 128 && data.lastBackupId.matches('^[a-zA-Z0-9_\\-]*$'))) &&
+        (!('lastBackupChecksum' in data) || (data.lastBackupChecksum is string && data.lastBackupChecksum.size() <= 128 && data.lastBackupChecksum.matches('^[a-f0-9]*$'))) &&
+        (!('lastBackupTrigger' in data) || (data.lastBackupTrigger is string && data.lastBackupTrigger in ['auto', 'manual', 'none'])) &&
+        (!('lastTotalRecords' in data) || (data.lastTotalRecords is int && data.lastTotalRecords >= 0)) &&
+        (!('lastBackupAt' in data) || data.lastBackupAt is timestamp) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCloudBackup(data, schoolKey, backupId) {
+      return data.keys().hasAll([
+          'backupId',
+          'schoolKey',
+          'schoolId',
+          'schoolName',
+          'trigger',
+          'status',
+          'createdByUid',
+          'createdByName',
+          'checksumSha256',
+          'chunkCount',
+          'totalBytes',
+          'totalRecords',
+          'tableCounts',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'backupId',
+          'schoolKey',
+          'schoolId',
+          'schoolName',
+          'trigger',
+          'status',
+          'createdByUid',
+          'createdByName',
+          'checksumSha256',
+          'chunkCount',
+          'totalBytes',
+          'totalRecords',
+          'tableCounts',
+          'createdAt'
+        ]) &&
+        data.backupId is string && data.backupId == backupId &&
+        data.schoolKey is string && data.schoolKey == schoolKey &&
+        data.schoolId is int && data.schoolId >= 1 &&
+        data.schoolName is string && data.schoolName.size() >= 1 && data.schoolName.size() <= 160 &&
+        data.trigger is string && data.trigger in ['auto', 'manual'] &&
+        data.status is string && data.status in ['completed', 'archived'] &&
+        isValidId(data.createdByUid) &&
+        data.createdByUid == request.auth.uid &&
+        data.createdByName is string && data.createdByName.size() >= 1 && data.createdByName.size() <= 140 &&
+        data.checksumSha256 is string && data.checksumSha256.size() == 64 && data.checksumSha256.matches('^[a-f0-9]{64}$') &&
+        data.chunkCount is int && data.chunkCount >= 1 && data.chunkCount <= 500 &&
+        data.totalBytes is int && data.totalBytes >= 0 && data.totalBytes <= 104857600 &&
+        data.totalRecords is int && data.totalRecords >= 0 && data.totalRecords <= 250000 &&
+        data.tableCounts is map && data.tableCounts.keys().size() <= 50 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidBackupChunk(data, schoolKey, backupId) {
+      return data.keys().hasAll([
+          'backupId',
+          'schoolKey',
+          'tableName',
+          'chunkIndex',
+          'totalChunks',
+          'createdByUid',
+          'rows',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'backupId',
+          'schoolKey',
+          'tableName',
+          'chunkIndex',
+          'totalChunks',
+          'createdByUid',
+          'rows',
+          'createdAt'
+        ]) &&
+        data.backupId is string && data.backupId == backupId &&
+        data.schoolKey is string && data.schoolKey == schoolKey &&
+        data.tableName is string && data.tableName.size() >= 1 && data.tableName.size() <= 64 && data.tableName.matches('^[a-zA-Z0-9_]+$') &&
+        data.chunkIndex is int && data.chunkIndex >= 0 && data.chunkIndex < 500 &&
+        data.totalChunks is int && data.totalChunks >= 1 && data.totalChunks <= 500 &&
+        isValidId(data.createdByUid) &&
+        data.createdByUid == request.auth.uid &&
+        data.rows is list && data.rows.size() <= 200 &&
+        (data.rows.size() == 0 || data.rows[0] is map) &&
+        data.createdAt is timestamp;
+    }
+
+    match /admins/{adminUid} {
+      allow get: if isVerifiedEmail() && isValidId(adminUid) && (request.auth.uid == adminUid || isBootstrappedAdmin());
+      allow list: if isBootstrappedAdmin();
+      allow create: if isBootstrappedAdmin() && isValidId(adminUid) && isValidAdminDoc(incoming()) && incoming().uid == adminUid && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isBootstrappedAdmin() && isValidId(adminUid);
+    }
+
+    match /backupConfigs/{schoolKey} {
+      allow get: if isValidSchoolKey(schoolKey) && (isAdminUser() || (isVerifiedEmail() && existing().ownerUid == request.auth.uid));
+      allow list: if isVerifiedEmail() && (isAdminUser() || existing().ownerUid == request.auth.uid);
+
+      allow create: if isVerifiedEmail() &&
+        isValidSchoolKey(schoolKey) &&
+        isValidBackupConfig(incoming(), schoolKey) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedEmail() &&
+        isValidSchoolKey(schoolKey) &&
+        isValidBackupConfig(incoming(), schoolKey) &&
+        (isAdminUser() || existing().ownerUid == request.auth.uid) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().schoolId == existing().schoolId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'schoolName',
+              'autoBackupEnabled',
+              'cadenceHours',
+              'retentionCount',
+              'includeMediaInExports',
+              'updatedAt'
+            ])
+          ) ||
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'schoolName',
+              'lastBackupId',
+              'lastBackupChecksum',
+              'lastBackupTrigger',
+              'lastTotalRecords',
+              'lastBackupAt',
+              'updatedAt'
+            ]) &&
+            incoming().lastBackupAt == request.time
+          ) ||
+          isAdminUser()
+        );
+
+      allow delete: if false;
+
+      match /cloudBackups/{backupId} {
+        allow get: if isValidSchoolKey(schoolKey) && isValidId(backupId) && isSchoolBackupOperator(schoolKey);
+        allow list: if isValidSchoolKey(schoolKey) && isSchoolBackupOperator(schoolKey) && (isAdminUser() || existing().createdByUid == request.auth.uid || get(/databases/$(database)/documents/backupConfigs/$(schoolKey)).data.ownerUid == request.auth.uid);
+
+        allow create: if isVerifiedEmail() &&
+          isValidSchoolKey(schoolKey) &&
+          isValidId(backupId) &&
+          isValidCloudBackup(incoming(), schoolKey, backupId) &&
+          incoming().createdAt == request.time &&
+          existsAfter(/databases/$(database)/documents/backupConfigs/$(schoolKey)) &&
+          (isAdminUser() || get(/databases/$(database)/documents/backupConfigs/$(schoolKey)).data.ownerUid == request.auth.uid);
+
+        allow update: if isVerifiedEmail() &&
+          isValidSchoolKey(schoolKey) &&
+          isValidId(backupId) &&
+          isValidCloudBackup(incoming(), schoolKey, backupId) &&
+          isSchoolBackupOperator(schoolKey) &&
+          existing().status != 'archived' &&
+          incoming().backupId == existing().backupId &&
+          incoming().schoolKey == existing().schoolKey &&
+          incoming().schoolId == existing().schoolId &&
+          incoming().createdByUid == existing().createdByUid &&
+          incoming().checksumSha256 == existing().checksumSha256 &&
+          incoming().createdAt == existing().createdAt &&
+          (isAdminUser() || incoming().diff(existing()).affectedKeys().hasOnly(['status']));
+
+        allow delete: if isValidSchoolKey(schoolKey) && isValidId(backupId) && isSchoolBackupOperator(schoolKey);
+
+        match /chunks/{chunkId} {
+          allow get: if isValidSchoolKey(schoolKey) && isValidId(backupId) && isValidId(chunkId) && isSchoolBackupOperator(schoolKey);
+          allow list: if isValidSchoolKey(schoolKey) && isValidId(backupId) && isSchoolBackupOperator(schoolKey) && (isAdminUser() || existing().createdByUid == request.auth.uid || get(/databases/$(database)/documents/backupConfigs/$(schoolKey)).data.ownerUid == request.auth.uid);
+
+          allow create: if isVerifiedEmail() &&
+            isValidSchoolKey(schoolKey) &&
+            isValidId(backupId) &&
+            isValidId(chunkId) &&
+            isValidBackupChunk(incoming(), schoolKey, backupId) &&
+            incoming().createdAt == request.time &&
+            existsAfter(/databases/$(database)/documents/backupConfigs/$(schoolKey)/cloudBackups/$(backupId)) &&
+            isSchoolBackupOperator(schoolKey);
+
+          allow update: if false;
+
+          allow delete: if isValidSchoolKey(schoolKey) && isValidId(backupId) && isValidId(chunkId) && isSchoolBackupOperator(schoolKey);
+        }
+      }
+    }
+  }
+}
