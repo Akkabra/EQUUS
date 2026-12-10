@@ -135,7 +135,11 @@ function formatMeError(err: unknown): string {
   if (err instanceof ApiError && err.status === 404) {
     return 'No se encontró el servidor de la aplicación (/api/me). Este enlace está sirviendo solo la interfaz sin el backend activo; abre la aplicación publicada desde AI Studio o con su servidor Node conectado.';
   }
-  return extractErrorMessage(err, 'No se pudo validar tu sesión con el servidor.');
+  const msg = extractErrorMessage(err, 'No se pudo validar tu sesión con el servidor.');
+  if (msg === 'A server error has occurred') {
+    return 'Error interno del servidor al validar tu sesión (/api/me). Verifica que el despliegue y las variables de PostgreSQL (DATABASE_URL) estén activos e inténtalo de nuevo.';
+  }
+  return msg;
 }
 
 interface AuthContextValue {

@@ -12,10 +12,23 @@ function resolveFirebaseProjectId(): string {
   ).trim();
   if (envProjectId) return envProjectId;
 
-  const candidatePaths = [
-    path.resolve(process.cwd(), 'firebase-applet-config.json'),
-    path.resolve(import.meta.dirname, '../../firebase-applet-config.json'),
-  ];
+  const candidatePaths: string[] = [];
+  try {
+    candidatePaths.push(path.resolve(process.cwd(), 'firebase-applet-config.json'));
+  } catch {
+    // ignore cwd errors
+  }
+
+  try {
+    if (typeof __dirname === 'string' && __dirname) {
+      candidatePaths.push(path.resolve(__dirname, '../../firebase-applet-config.json'));
+    } else if (typeof import.meta !== 'undefined' && typeof import.meta.dirname === 'string') {
+      candidatePaths.push(path.resolve(import.meta.dirname, '../../firebase-applet-config.json'));
+    }
+  } catch {
+    // ignore dirname resolution errors in bundled runtimes
+  }
+
   for (const configPath of candidatePaths) {
     try {
       if (fs.existsSync(configPath)) {
